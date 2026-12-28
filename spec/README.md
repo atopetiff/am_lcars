@@ -121,3 +121,19 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Slider](components/humidity-no-caps/slider.md)
 - [Farben](components/humidity-no-caps/colors.md)
 - [Icon-Klick](components/humidity-no-caps/icon-click.md)
+
+### Slider Sensor
+
+- [Basis](components/slider-sensor/basis.md)
+- [Layout](components/slider-sensor/layout.md)
+- [Slider](components/slider-sensor/slider.md)
+- [Farben](components/slider-sensor/colors.md)
+- [Icon-Klick](components/slider-sensor/icon-click.md)
+
+### Slider Sensor ohne Caps
+
+- [Basis](components/slider-sensor-no-caps/basis.md)
+- [Layout](components/slider-sensor-no-caps/layout.md)
+- [Slider](components/slider-sensor-no-caps/slider.md)
+- [Farben](components/slider-sensor-no-caps/colors.md)
+- [Icon-Klick](components/slider-sensor-no-caps/icon-click.md)

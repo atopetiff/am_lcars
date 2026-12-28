@@ -14,3 +14,5 @@ Jede Komponente hat ein eigenes Mockup und eine eigene Spec.
 | Temperature | [temperature.html](temperature.html) | [spec/components/temperature](../spec/README.md#temperature) |
 | Humidity | [humidity.html](humidity.html) | [spec/components/humidity](../spec/README.md#humidity) |
 | Humidity ohne Caps | [humidity-no-caps.html](humidity-no-caps.html) | [spec/components/humidity-no-caps](../spec/README.md#humidity-ohne-caps) |
+| Slider Sensor | [slider-sensor.html](slider-sensor.html) | [spec/components/slider-sensor](../spec/README.md#slider-sensor) |
+| Slider Sensor ohne Caps | [slider-sensor-no-caps.html](slider-sensor-no-caps.html) | [spec/components/slider-sensor-no-caps](../spec/README.md#slider-sensor-ohne-caps) |

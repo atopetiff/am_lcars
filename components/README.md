@@ -6,3 +6,4 @@ Jede Komponente hat ein eigenes Mockup und eine eigene Spec.
 |---|---|---|
 | Switch | [switch.html](switch.html) | [spec/components/switch](../spec/README.md#komponenten) |
 | Slider | [slider.html](slider.html) | [spec/components/slider](../spec/README.md#slider) |
+| Climate | [climate.html](climate.html) | [spec/components/climate](../spec/README.md#climate) |

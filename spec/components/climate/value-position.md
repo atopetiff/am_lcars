@@ -1,3 +1,5 @@
 # Climate-Wert-Position
 
-- Ist- und Soll-Temperatur oben links im Textfeld-Teil.
+- Ist-Temperatur oben links im Textfeld-Teil.
+- Soll-Temperatur ganz rechts im Textfeld-Teil.
+- Keine Celsius-Einheit.

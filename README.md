@@ -6,7 +6,7 @@ Eigenständige Web-App (HTML/JS) für Home Assistant im **LCARS-Look (Star Trek 
 
 - **Hausübersicht („Ship Overview")**: Deckplan-artiges Raster aller Räume als Kacheln mit Status (Temperatur, Leistung, aktive Entitäten)
 - **Raum-Detailansicht mit 4 Tabs**:
-  - **Steuerung** — Schalter, Helligkeits-/Temperatur-Regler der Raum-Entitäten
+  - **Steuerung** — Schalter der Raum-Entitäten nach `spec/switch-*`
   - **Config** — Raumzuordnung (Area), Labels, Szenen, Automationen
   - **Statistik** — Historie aller Entitäten des Raums (Energie, Temperatur, …)
   - **Entitäten** — vollständige Liste aller Entitäten mit Status
@@ -20,9 +20,15 @@ Eigenständige Web-App (HTML/JS) für Home Assistant im **LCARS-Look (Star Trek 
 
 ## Struktur
 
-- `lcars-haus-mockup.html` — klickbares Mockup mit Demo-Daten (in Browser öffnen)
+- `index.html` — kompletter Mockup auf Basis von `spec/` (in Browser öffnen)
+
+## Requirements
+
+Atomic Requirements, gruppiert nach Dashboard, Design und Komponenten: [`spec/`](spec/).
+
+Component Mockups: [`components/`](components/).
 
 ## Status
 
-Mockup-Phase: Design und Ansichten werden entworfen und abgestimmt, bevor die
-Home-Assistant-API-Anbindung folgt.
+Der Mockup basiert auf der Atomic Specification in `spec/`.
+Die Home-Assistant-API-Anbindung folgt später.

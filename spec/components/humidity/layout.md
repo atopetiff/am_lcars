@@ -6,4 +6,4 @@
 - Oberer Mittelteil: Name links, Wert rechts.
 - Name: Weiß auf Schwarz, kein farbiger Hintergrund.
 - Wert: Feuchte-Farbe auf Schwarz, mit `%`.
-- Slider unterhalb von Name und Wert im Mittelteil über dessen volle Breite.
+- Slider unterhalb von Name und Wert im Mittelteil, links und rechts jeweils `4px` Abstand zu den Caps.

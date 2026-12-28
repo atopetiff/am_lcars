@@ -1,5 +1,5 @@
 # Slider-Form
 
-- Track rechteckig, kein runder Capsule-Track.
-- Thumb quadratisch in Aktiv-Farbe.
+- Track über die komplette Höhe des Textfeld-Teils.
+- Kein sichtbarer Thumb und kein separater Thumb-Track.
 - Nur die Icon-Seite des Gesamtelements ist gerundet.

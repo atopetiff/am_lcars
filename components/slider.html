@@ -36,21 +36,16 @@
   .slider-icon svg{width:24px;height:24px;color:#000;}
   .slider-sep{width:4px;flex-shrink:0;background:#000;}
   .slider-field{flex:1;position:relative;background:var(--inactive);color:#000;min-width:0;}
+  .slider-track{position:absolute;inset:0;
+    background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
+  .slider-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;
+    cursor:pointer;z-index:1;outline:none;}
   .slider-value{position:absolute;top:2px;left:12px;width:80px;height:18px;border:0;padding:0;
     background:transparent;color:#000;font-family:inherit;font-size:16px;font-weight:700;
-    letter-spacing:1px;}
+    letter-spacing:1px;z-index:2;}
   .slider-value::-webkit-outer-spin-button,.slider-value::-webkit-inner-spin-button{
     -webkit-appearance:none;margin:0;}
   .slider-value[type=number]{-moz-appearance:textfield;appearance:textfield;}
-  .slider-range{position:absolute;left:12px;right:12px;bottom:2px;width:calc(100% - 24px);
-    height:20px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;}
-  .slider-range::-webkit-slider-runnable-track{height:16px;border-radius:0;
-    background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
-  .slider-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;
-    margin-top:0;border-radius:0;background:var(--active);border:0;}
-  .slider-range::-moz-range-track{height:16px;border-radius:0;
-    background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
-  .slider-range::-moz-range-thumb{width:16px;height:16px;border-radius:0;background:var(--active);border:0;}
   .slider.right{flex-direction:row-reverse;border-radius:0 22.5px 22.5px 0;}
   .slider,.slider *{color:#000;}
 </style>
@@ -64,8 +59,7 @@
   Icon-Hintergrund: <b>immer Aktiv</b> — 4px schwarzer Trennbalken<br>
   Zahlenwert: <b>oben links im Textfeld</b> — numerische Eingabe, Slider synchron<br>
   Farben: <b>Aktiv Lila #CC99CC</b> / <b>Inaktiv helles Oker #DDA15E</b><br>
-  Aktiver Slider-Teil: <b>Aktiv</b> — restlicher Teil: <b>Inaktiv</b><br>
-  Track <b>rechteckig</b>, Thumb <b>quadratisch in Aktiv-Farbe</b>, nur Icon-Seite gerundet<br>
+  Track über <b>komplette Höhe</b>, <b>kein Thumb</b> — aktive und inaktive Teile farbig<br>
   Icon-Klick: <b>HA More-Info</b> (Demo: Alert) — Texte und Icons immer schwarz<br>
   Demo-Wertebereiche: Helligkeit 0–100, Temperatur 15–30 mit Schritt 0.5
 </div>
@@ -88,30 +82,31 @@ function sliderHtml(d){
     <div class="slider ${d.right?'right':''}">
       <button class="slider-icon" onclick="moreInfo('${d.id}')">${icons[d.icon]}</button>
       <span class="slider-sep"></span>
-      <div class="slider-field">
+      <div class="slider-field" style="--value:${pct}%">
+        <div class="slider-track"></div>
+        <input type="range" class="slider-range" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.value}" oninput="updateFromRange(this)">
         <input type="number" class="slider-value" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.value}" oninput="updateFromNumber(this)">
-        <input type="range" class="slider-range" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.value}" style="--value:${pct}%" oninput="updateFromRange(this)">
       </div>
     </div>
     <div class="entity-id">${d.id} // ${d.name}</div>
   </div>`;
 }
 function updateFromRange(range){
-  const item = range.closest('.item');
-  item.querySelector('.slider-value').value = range.value;
+  const field = range.closest('.slider-field');
+  field.querySelector('.slider-value').value = range.value;
   const pct = (range.value - range.min) / (range.max - range.min) * 100;
-  range.style.setProperty('--value',pct + '%');
+  field.style.setProperty('--value',pct + '%');
 }
 function updateFromNumber(number){
-  const item = number.closest('.item');
-  const range = item.querySelector('.slider-range');
+  const field = number.closest('.slider-field');
+  const range = field.querySelector('.slider-range');
   if(number.value === '') return;
   let value = Number(number.value);
   if(Number.isNaN(value)) return;
   value = Math.min(range.max,Math.max(range.min,value));
   range.value = value;
   const pct = (value - range.min) / (range.max - range.min) * 100;
-  range.style.setProperty('--value',pct + '%');
+  field.style.setProperty('--value',pct + '%');
 }
 function moreInfo(id){
   alert('HA More-Info // ' + id);

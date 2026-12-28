@@ -8,3 +8,4 @@ Jede Komponente hat ein eigenes Mockup und eine eigene Spec.
 | Slider | [slider.html](slider.html) | [spec/components/slider](../spec/README.md#slider) |
 | Climate | [climate.html](climate.html) | [spec/components/climate](../spec/README.md#climate) |
 | Cover | [cover.html](cover.html) | [spec/components/cover](../spec/README.md#cover) |
+| Lock | [lock.html](lock.html) | [spec/components/lock](../spec/README.md#lock) |

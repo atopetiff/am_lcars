@@ -65,3 +65,12 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Slider-Form](components/cover/slider-shape.md)
 - [Farben](components/cover/colors.md)
 - [Icon-Klick: More-Info](components/cover/icon-click.md)
+
+### Lock
+
+- [Basis](components/lock/basis.md)
+- [Breite](components/lock/width.md)
+- [Lock-Umschalter](components/lock/lock-toggle.md)
+- [Tür-Öffnen-Button](components/lock/door-open.md)
+- [Farben](components/lock/colors.md)
+- [Icon-Klick: More-Info](components/lock/icon-click.md)

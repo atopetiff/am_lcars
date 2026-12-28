@@ -24,6 +24,10 @@ Eigenständige Web-App (HTML/JS) für Home Assistant im **LCARS-Look (Star Trek 
 
 Design wird komponentenweise definiert (zuerst Steuerelemente, Gesamtdesign später).
 
+## Requirements
+
+Atomic Requirements: [`spec/`](spec/).
+
 ## Status
 
 Mockup-Phase: Design und Ansichten werden entworfen und abgestimmt, bevor die

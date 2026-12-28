@@ -46,6 +46,8 @@ strategy:
 - Klick auf eine Etage öffnet die zugehörige Etagenansicht
 - Etagenansicht listet Räume als klickbare Shortcut-Kacheln
 - Jeder Raum öffnet eine eigene Raumseite
+- Raum-Control-View mit wiederverwendbaren Entity-Karten
+- Segmente werden über Labels befüllt (`licht`, `thermostat`, `cover`, `mediaplayer`, `info`, …)
 
 ## Mockup-Ziel
 

@@ -1,6 +1,5 @@
 # Sensor-Farben
 
-- Icon-Segment: neutrales Blau `#99CCFF`, Icon schwarz.
-- Name: Tan `#CCAA99`.
-- Wert: Orange `#FF9C00`.
+- Vorerst Weiß `#FFFFFF` für die Blöcke.
+- Texte und Icons schwarz `#000000`.
 - Keine Aktiv/Inaktiv-Farben für Controls.

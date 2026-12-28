@@ -28,18 +28,17 @@
   .grid{display:flex;flex-direction:column;gap:14px;}
   .item{margin-bottom:4px;}
   .entity-id{color:var(--tan);font-size:11px;margin-top:3px;letter-spacing:1px;}
-  .sensor{display:flex;align-items:stretch;width:300px;height:30px;
-    border-radius:15px 0 0 15px;overflow:hidden;background:#000;}
+  .sensor{display:flex;align-items:stretch;gap:4px;width:300px;height:30px;}
+  .sensor-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+    background:#fff;color:#000;border-radius:15px 0 0 15px;padding:0 8px;}
   .sensor-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-    border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--blue);color:#000;}
+    border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
   .sensor-icon svg{width:20px;height:20px;color:#000;}
-  .sensor-sep{width:4px;flex-shrink:0;background:#000;}
-  .sensor-body{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;
-    gap:12px;background:#000;padding:0 12px;}
-  .sensor-name{color:var(--tan);font-size:12px;letter-spacing:1px;text-transform:uppercase;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .sensor-value{color:var(--orange);font-size:18px;font-weight:700;letter-spacing:1px;
-    white-space:nowrap;}
+  .sensor-name{color:#000;font-size:12px;font-weight:700;letter-spacing:1px;
+    text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sensor-value{flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:#fff;color:#000;border-radius:0 15px 15px 0;padding:0 12px;
+    font-size:16px;font-weight:700;letter-spacing:1px;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -47,33 +46,31 @@
 <div class="subtitle">Komponenten-Mockup // Spec: spec/components/sensor</div>
 <h2>Spec</h2>
 <div class="spec">
-  Höhe: <b>30px</b> — Icon-Segment <b>30 × 30px</b> neutral blau — Name links, Wert groß rechts<br>
-  Nur Anzeige: <b>keine Änderung durch Benutzer</b>, kein Cursor auf dem Wert<br>
-  Icon-Klick optional: <b>HA More-Info</b> (Demo: Alert)<br>
-  Demo-Breite <b>300px</b> — finale Breite responsiv vom Gesamtdesign
+  Höhe: <b>30px</b> — zwei weiße Blöcke mit <b>4px schwarzem Abstand</b><br>
+  Links: <b>Icon + Name im selben weißen Hintergrund</b> — rechts Wert mit <b>Rechtsrundung</b><br>
+  Nur Anzeige: <b>keine Änderung durch Benutzer</b> — Icon-Klick optional More-Info (Demo: Alert)<br>
+  Farben vorerst <b>Weiß #FFFFFF / Schwarz #000000</b><br>
+  Demo-Beispiele Textwerte — spezielle Varianten später — Demo-Breite <b>300px</b>, finale Breite responsiv
 </div>
 <h2>Sensor</h2>
 <div class="grid" id="grid"></div>
 <script>
 const icons = {
-  temp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13V5a2 2 0 1 1 4 0v8a4 4 0 1 1-4 0z"/><path d="M12 9v6"/></svg>',
-  humidity:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
-  power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>'
+  motion:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6-3-3 2-5 4 3 4 1M12 15l4 2 2 4M9 12l-4 2"/></svg>',
+  door:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V3h12v18M4 21h16"/><circle cx="13" cy="12" r="1"/></svg>'
 };
 const demos = [
-  {id:'sensor.living_temp',name:'Temperatur',value:'21.4 °C',icon:'temp'},
-  {id:'sensor.bath_humidity',name:'Luftfeuchte',value:'54 %',icon:'humidity'},
-  {id:'sensor.living_power',name:'Leistung',value:'182 W',icon:'power'}
+  {id:'binary.motion',name:'Bewegung',value:'FREI',icon:'motion'},
+  {id:'binary.door',name:'Tür',value:'OFFEN',icon:'door'}
 ];
 function sensorHtml(d){
   return `<div class="item">
     <div class="sensor">
-      <button class="sensor-icon" onclick="moreInfo('${d.id}')">${icons[d.icon]}</button>
-      <span class="sensor-sep"></span>
-      <div class="sensor-body">
+      <div class="sensor-main">
+        <button class="sensor-icon" onclick="moreInfo('${d.id}')">${icons[d.icon]}</button>
         <span class="sensor-name">${d.name}</span>
-        <span class="sensor-value">${d.value}</span>
       </div>
+      <div class="sensor-value">${d.value}</div>
     </div>
     <div class="entity-id">${d.id}</div>
   </div>`;

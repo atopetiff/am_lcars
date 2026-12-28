@@ -1,5 +1,6 @@
 # Sensor-Farben
 
-- Vorerst Weiß `#FFFFFF` für die Blöcke.
-- Texte und Icons schwarz `#000000`.
+- Weiße Blöcke und Cap: `#FFFFFF`.
+- Texte und Icons auf Weiß: schwarz `#000000`.
+- Wert auf Schwarz: weiß `#FFFFFF`.
 - Keine Aktiv/Inaktiv-Farben für Controls.

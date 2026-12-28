@@ -1,6 +1,25 @@
 # am_lcars — LCARS Haus Dashboard
 
-Eigenständige Web-App (HTML/JS) für Home Assistant im **LCARS-Look (Star Trek TNG / Voyager)**.
+Eigenständige Web-App (HTML/JS) und Home-Assistant-Dashboard-Strategy im **LCARS-Look (Star Trek TNG / Voyager)**.
+
+## Home Assistant / HACS
+
+Das Repository ist für den Home-Assistant-Marketplace beziehungsweise HACS paketiert:
+
+- `hacs.json` im Repository-Root
+- Strategy und Module in `dist/`
+- Installation nach `www/community/am_lcars/`
+
+### Ressource
+
+`/local/community/am_lcars/at_lcars.js` als `module`.
+
+### Dashboard-Strategy
+
+```yaml
+strategy:
+  type: custom:at-lcars-strategy
+```
 
 ## Ziel
 
@@ -21,6 +40,9 @@ Eigenständige Web-App (HTML/JS) für Home Assistant im **LCARS-Look (Star Trek 
 ## Struktur
 
 - `index.html` — kompletter Mockup auf Basis von `spec/` (in Browser öffnen)
+- `dist/` — HACS-fähige Strategy und Module
+- `hacs.json` — Marketplace-Manifest
+- `COLORS.md` — Farbschemata der Vorlage
 
 ## Requirements
 

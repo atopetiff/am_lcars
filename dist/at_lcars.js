@@ -9,13 +9,13 @@
 // 2. In configuration.yaml hinzufügen:
 //    lovelace:
 //      resources:
-//        - url: /local/at_lcars-strategy/at_lcars-strategies-loader.js
+//        - url: /local/community/am_lcars/at_lcars.js
 //          type: module
 // 3. Home Assistant neu starten
 // 
 // Verwendung im Dashboard:
 // strategy:
-//   type: custom:at_lcars-dashboard
+//   type: custom:at-lcars-strategy
 // ====================================================================
 
 // Lade Helper-Funktionen

@@ -1,5 +1,5 @@
 # Slider-Form
 
 - Track über die komplette Höhe des Textfeld-Teils.
-- Kein sichtbarer Thumb und kein separater Thumb-Track.
-- Nur die Icon-Seite des Gesamtelements ist gerundet.
+- Thumb: schwarzer Balken, `4px` breit, über die komplette Höhe.
+- Rechtsrand gerundet; eckige Variante später als Designoption.

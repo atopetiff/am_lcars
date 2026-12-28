@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amIconHtml } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -29,7 +29,7 @@ function amCoverHtml(info) {
   const position = Number(attrs.current_position ?? (state?.state === 'closed' ? 0 : 100));
   const closed = 100 - position;
   return `<div class="cover ${unavailable ? 'unavailable' : ''}" style="--closed:${closed}%" title="${amEscape(name)}">
-    <button class="cover-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
+    <button class="cover-icon" type="button">${amIconHtml(icon)}</button>
     <span class="cover-sep"></span>
     <button class="cover-close ${closed === 100 ? 'active' : ''}" type="button">ZU</button>
     <span class="cover-sep"></span>

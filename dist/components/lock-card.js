@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amIconHtml } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -18,7 +18,7 @@ function amLockHtml(info) {
   const locked = state?.state === 'locked';
   const doorOpen = state?.state === 'open';
   return `<div class="lock ${unavailable ? 'unavailable' : ''}" title="${amEscape(name)}">
-    <button class="lock-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
+    <button class="lock-icon" type="button">${amIconHtml(icon)}</button>
     <span class="lock-sep"></span>
     <button class="lock-toggle ${locked ? 'locked' : ''}" type="button">
       <ha-icon icon="${locked ? 'mdi:lock' : 'mdi:lock-open'}"></ha-icon>

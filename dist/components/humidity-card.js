@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForHumidity, amRender, amFormatValue } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForHumidity, amRender, amFormatValue, amIconHtml } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -30,7 +30,7 @@ function amHumidityHtml(info) {
   const color = amColorForHumidity(value);
   const unit = attrs.unit_of_measurement || '%';
   return `<div class="humidity-sensor with-caps ${unavailable ? 'unavailable' : ''}" style="--humidity:${color};--value:${value}%">
-    <button class="humidity-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
+    <button class="humidity-icon" type="button">${amIconHtml(icon)}</button>
     <div class="humidity-center">
       <div class="humidity-top">
         <div class="humidity-main"><span class="humidity-name">${amEscape(name)}</span></div>

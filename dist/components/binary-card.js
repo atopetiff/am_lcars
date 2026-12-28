@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amRender } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amRender, amIconHtml } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -30,7 +30,7 @@ function amBinaryHtml(info) {
   return `<div class="binary-sensor ${unavailable ? 'unavailable' : ''}" style="--state:${color}">
     <div class="binary-main">
       <div class="binary-label">
-        <button class="binary-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
+        <button class="binary-icon" type="button">${amIconHtml(icon)}</button>
         <span class="binary-name">${amEscape(name)}</span>
       </div>
       <div class="binary-separator"></div>

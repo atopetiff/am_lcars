@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amFormatNumber } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amFormatNumber, amIconHtml } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -27,7 +27,7 @@ function amSliderHtml(info) {
     ? Number(attrs.brightness || 0) / 255 * 100
     : Number(attrs.percentage || 0);
   return `<div class="slider ${unavailable ? 'unavailable' : ''}" style="--value:${value}%" title="${amEscape(name)}">
-    <button class="slider-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
+    <button class="slider-icon" type="button">${amIconHtml(icon)}</button>
     <span class="slider-sep"></span>
     <div class="slider-field">
       <div class="slider-track"></div>

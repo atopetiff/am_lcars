@@ -10,21 +10,8 @@ function amEscape(value) {
   })[char]);
 }
 
-const amDefaultIcons = {
-  switch: 'mdi:toggle-switch',
-  input_boolean: 'mdi:toggle-switch',
-  light: 'mdi:lightbulb',
-  fan: 'mdi:fan',
-  climate: 'mdi:thermostat',
-  cover: 'mdi:roller-shutter',
-  lock: 'mdi:lock',
-  media_player: 'mdi:music-note',
-  sensor: 'mdi:gauge',
-  binary_sensor: 'mdi:toggle-switch'
-};
-
-function amDefaultIcon(domain) {
-  return amDefaultIcons[domain] || 'mdi:help';
+function amIconHtml(icon) {
+  return icon ? `<ha-icon icon="${amEscape(icon)}"></ha-icon>` : '';
 }
 
 function amFormatNumber(value, precision = 2) {
@@ -48,8 +35,7 @@ function amInfo(card) {
   const active = ['on', 'playing', 'heat', 'locked', 'open'].includes(state?.state);
   const unavailable = !state || state.state === 'unavailable';
   const name = entity.name || attrs.friendly_name || entity.entity_id;
-  const configuredIcon = entity.icon || attrs.icon;
-  const icon = configuredIcon && configuredIcon !== 'mdi:help' ? configuredIcon : amDefaultIcon(domain);
+  const icon = entity.icon || '';
   const registryEntity = card._hass.entities?.[entity.entity_id] || entity;
   const displayPrecision = registryEntity.display_precision
     ?? entity.display_precision
@@ -232,8 +218,8 @@ export {
   amDefaultBaseHeightInput,
   amDefaultBaseHeightSensor,
   amEscape,
+  amIconHtml,
   amInfo,
-  amDefaultIcon,
   amFormatNumber,
   amFormatValue,
   amDispatch,

@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amFormatNumber } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amFormatNumber, amIconHtml } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -37,7 +37,7 @@ function amClimateHtml(info) {
   const step = Number(attrs.target_temp_step ?? 0.5);
   const pct = Math.max(0, Math.min(100, (target - min) / (max - min) * 100));
   return `<div class="climate ${on ? 'on' : ''} ${unavailable ? 'unavailable' : ''}" style="--value:${pct}%" title="${amEscape(name)}">
-    <button class="climate-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
+    <button class="climate-icon" type="button">${amIconHtml(icon)}</button>
     <span class="climate-sep"></span>
     <button class="climate-power" type="button"><ha-icon icon="mdi:power"></ha-icon></button>
     <span class="climate-sep"></span>

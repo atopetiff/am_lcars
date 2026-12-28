@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amFormatValue } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amFormatValue, amIconHtml } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -41,7 +41,7 @@ function amMediaHtml(info) {
   const picture = attrs.entity_picture;
   const cover = picture
     ? `<img src="${amEscape(picture)}" alt="">`
-    : `<ha-icon icon="${amEscape(icon)}"></ha-icon>`;
+    : amIconHtml(icon);
   return `<div class="media ${unavailable ? 'unavailable' : ''}" style="--volume:${volume}%" title="${amEscape(name)}">
     <button class="media-cover" type="button">${cover}</button>
     <span class="media-sep"></span>

@@ -47,9 +47,11 @@ function amRoomStyles(c, absoluteFullscreen = true) {
     .buttons>*{flex-basis:50px;flex-grow:1;flex-shrink:1}
     .actionborder{grid-area:actionborder;border-top:10px solid ${c.color2};display:flex;flex-direction:column;gap:4px;padding:4px 0;overflow-y:auto;min-height:0}
     .content{grid-area:content;background-color:black;margin-top:-15px;margin-bottom:-20px;border-top-left-radius:20px;border-bottom-right-radius:20px;overflow:auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+    .content>*{flex-shrink:0}
     .content>.locks,.content>.power,.content>.covers{display:flex;flex-wrap:wrap;gap:6px}
     .content>.locks>*,.content>.power>*,.content>.covers>*{flex-basis:135px;flex-grow:1;flex-shrink:1}
-    .content>.climate,.content>.trv,.content>.mediaplayer{display:flex;flex-direction:column;overflow:visible;gap:4px}
+    .content>.climate,.content>.trv,.content>.mediaplayer{display:flex;flex-direction:column;overflow:visible;gap:4px;flex-shrink:0;max-height:none}
+    .content>.climate>*,.content>.trv>*,.content>.mediaplayer>*{flex-shrink:0;max-height:none}
     .footer{grid-area:footer;background-color:${c.color4};border-bottom-left-radius:50px;position:relative}
     .header{grid-area:header;background-color:${c.color2};border-top-left-radius:50px;position:relative}
     .title{grid-area:title;background-color:black;display:grid;grid-template-columns:1fr auto 20px;grid-template-rows:1fr;align-items:center;padding-left:4px}

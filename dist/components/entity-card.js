@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amDispatch, amRender, amFormatValue } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amDispatch, amRender, amFormatValue, amIconHtml } from '../core.js';
 
 amAddComponentStyles(`
   am-lcars-entity-card{display:block;font-family:'Antonio',monospace,Arial,sans-serif}
@@ -38,7 +38,7 @@ class AmLcarsEntityCard extends HTMLElement {
     }
     amRender(this, `
       <div class="am-entity ${active ? 'active' : ''} ${readOnly ? 'readonly' : ''} ${unavailable ? 'unavailable' : ''}">
-        <div class="am-icon"><ha-icon icon="${amEscape(icon)}"></ha-icon></div>
+        <div class="am-icon">${amIconHtml(icon)}</div>
         <div class="am-sep"></div>
         <div class="am-name">${amEscape(name)}</div>
         <div class="am-value">${amEscape(value)}</div>

@@ -79,6 +79,8 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 
 - [Basis](components/media/basis.md)
 - [Albumcover](components/media/album-cover.md)
+- [Titel](components/media/title.md)
+- [Cover-Klick: More-Info](components/media/cover-click.md)
 - [Layout](components/media/layout.md)
 - [Play/Pause](components/media/play-pause.md)
 - [Lautstärke](components/media/volume.md)

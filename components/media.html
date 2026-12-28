@@ -29,7 +29,7 @@
   .media{display:flex;align-items:stretch;width:660px;height:94px;
     border-radius:22.5px 0 0 22.5px;overflow:hidden;background:#000;color:#000;
     --active:#cc99cc;--inactive:#dda15e;}
-  .media-cover{width:94px;height:94px;flex-shrink:0;border-radius:22.5px 0 0 22.5px;
+  .media-cover{width:94px;height:94px;flex-shrink:0;border:0;padding:0;font-family:inherit;cursor:pointer;border-radius:22.5px 0 0 22.5px;
     display:flex;align-items:center;justify-content:center;color:#000;font-size:18px;
     font-weight:700;letter-spacing:2px;}
   .media-sep{width:4px;flex-shrink:0;background:#000;}
@@ -65,20 +65,20 @@
 <div class="spec">
   Albumcover <b>94 × 94px</b> ((45 × 2) + 4) statt Icon — Demo-Platzhalter, final HA Entity Picture<br>
   Rechts zwei Zeilen mit <b>4px schwarzem Abstand</b><br>
-  Oben: breite Textfläche Interpret/Album + <b>Play/Pause 60px rechts gerundet</b><br>
+  Oben: Textfläche <b>Titel oben, Interpret — Album unten</b> + <b>Play/Pause 60px rechts gerundet</b><br>  Cover-Klick: <b>HA More-Info</b> (Demo: Alert)<br>
   Unten: Prev/Next je <b>45px</b> + Lautstärke-Slider Rest, <b>kein Extra Icon</b>, rechts gerundet<br>
   Track volle Höhe — Thumb <b>schwarzer Balken 4px</b> — Aktiv Lila / Inaktiv helles Oker<br>
   Demo-Breite <b>660px</b> — finale Breite responsiv vom Gesamtdesign
 </div>
 <h2>Media Player</h2>
 <div class="media" id="media">
-  <div class="media-cover" id="media-cover"></div>
+  <button class="media-cover" id="media-cover" onclick="moreInfo('media.player')"></button>
   <span class="media-sep"></span>
   <div class="media-right">
     <div class="media-row">
       <div class="media-text">
-        <div class="media-artist" id="media-artist"></div>
-        <div class="media-album" id="media-album"></div>
+        <div class="media-album" id="media-title"></div>
+        <div class="media-artist" id="media-sub"></div>
       </div>
       <button class="media-play" id="media-play" onclick="togglePlay()"></button>
     </div>
@@ -96,9 +96,9 @@
 <div class="entity-id" id="media-entity"></div>
 <script>
 const tracks = [
-  {artist:'Artist A',album:'Album One',short:'A1',cover:'linear-gradient(135deg,#cc99cc,#dda15e)'},
-  {artist:'Artist B',album:'Album Two',short:'B2',cover:'linear-gradient(135deg,#99ccff,#cc99cc)'},
-  {artist:'Artist C',album:'Album Three',short:'C3',cover:'linear-gradient(135deg,#dda15e,#ff9c00)'}
+  {artist:'Artist A',title:'Song One',album:'Album One',short:'A1',cover:'linear-gradient(135deg,#cc99cc,#dda15e)'},
+  {artist:'Artist B',title:'Song Two',album:'Album Two',short:'B2',cover:'linear-gradient(135deg,#99ccff,#cc99cc)'},
+  {artist:'Artist C',title:'Song Three',album:'Album Three',short:'C3',cover:'linear-gradient(135deg,#dda15e,#ff9c00)'}
 ];
 let trackIndex = 0;
 let playing = true;
@@ -107,19 +107,22 @@ const icons = {
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
   pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
 };
+function moreInfo(id){
+  alert('HA More-Info // ' + id);
+}
 function renderMedia(){
   const track = tracks[trackIndex];
   const cover = document.getElementById('media-cover');
   cover.style.background = track.cover;
   cover.textContent = track.short;
-  document.getElementById('media-artist').textContent = track.artist;
-  document.getElementById('media-album').textContent = track.album;
+  document.getElementById('media-title').textContent = track.title;
+  document.getElementById('media-sub').textContent = `${track.artist} — ${track.album}`;
   const play = document.getElementById('media-play');
   play.classList.toggle('playing',playing);
   play.innerHTML = playing ? icons.pause : icons.play;
   document.getElementById('media-range').value = volume;
   document.getElementById('media-volume').style.setProperty('--volume',volume + '%');
-  document.getElementById('media-entity').textContent = `media.player // ${track.artist} — ${track.album} // ${playing?'PLAYING':'PAUSED'} // VOL ${volume}%`;
+  document.getElementById('media-entity').textContent = `media.player // ${track.artist} — ${track.title} (${track.album}) // ${playing?'PLAYING':'PAUSED'} // VOL ${volume}%`;
 }
 function togglePlay(){
   playing = !playing;

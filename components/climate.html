@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Component — Climate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#ff9c00; --peach:#ffcc99; --purple:#cc99cc; --tan:#ccaa99;
+    --blue:#99ccff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);
+    font-family:'Antonio','Arial Narrow',Arial,sans-serif;}
+  body{padding:24px;max-width:1100px;margin:0 auto;}
+  h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;
+    margin:0 0 4px;}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:28px;}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;
+    margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px;}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;
+    text-transform:uppercase;margin-bottom:16px;}
+  .spec b{color:var(--peach);font-weight:400;}
+  .grid{display:flex;flex-direction:column;gap:18px;}
+  .item{margin-bottom:8px;}
+  .entity-id{color:var(--tan);font-size:12px;margin-top:4px;letter-spacing:1px;}
+  .climate{position:relative;display:flex;align-items:stretch;width:540px;height:45px;
+    border-radius:22.5px;overflow:hidden;background:#000;color:#000;
+    --active:#cc99cc;--inactive:#dda15e;}
+  .climate-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
+  .climate-icon svg{width:24px;height:24px;color:#000;}
+  .climate-sep{width:4px;flex-shrink:0;background:#000;}
+  .climate-power{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--inactive);color:#000;}
+  .climate.on .climate-power{background:var(--active);}
+  .climate-power svg{width:24px;height:24px;color:#000;}
+  .climate-field{flex:1;position:relative;background:var(--inactive);color:#000;min-width:0;}
+  .climate-track{position:absolute;inset:0;
+    background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
+  .climate-thumb{position:absolute;top:0;bottom:0;left:calc(var(--value) - 2px);width:4px;
+    background:#000;z-index:1;pointer-events:none;}
+  .climate-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;
+    cursor:pointer;z-index:2;outline:none;}
+  .climate-ist{position:absolute;top:2px;left:12px;z-index:3;color:#000;font-size:14px;
+    font-weight:700;letter-spacing:1px;pointer-events:none;}
+  .climate-soll-group{position:absolute;top:2px;right:12px;z-index:3;display:flex;align-items:center;
+    gap:8px;color:#000;font-size:14px;font-weight:700;letter-spacing:1px;pointer-events:none;}
+  .climate-soll{width:64px;height:18px;border:0;padding:0;background:transparent;color:#000;
+    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;text-align:right;pointer-events:auto;}
+  .climate-soll::-webkit-outer-spin-button,.climate-soll::-webkit-inner-spin-button{
+    -webkit-appearance:none;margin:0;}
+  .climate-soll[type=number]{-moz-appearance:textfield;appearance:textfield;}
+  .climate,.climate *{color:#000;}
+</style>
+</head>
+<body>
+<h1>LCARS Component // Climate</h1>
+<div class="subtitle">Komponenten-Mockup // Spec: spec/components/climate</div>
+<h2>Spec</h2>
+<div class="spec">
+  Höhe: <b>45px</b> — Icon-Segment links <b>45px</b> — Power-Schalter zwischen Icon und Slider<br>
+  <b>4px schwarze Trennbalken</b> — Icon-Hintergrund immer Aktiv<br>
+  <b>IST oben links</b> — <b>SOLL ganz rechts</b> — keine Celsius-Einheit<br>  Soll numerisch editierbar, Slider synchron<br>
+  Farben: <b>Aktiv Lila #CC99CC</b> / <b>Inaktiv helles Oker #DDA15E</b><br>
+  Track volle Höhe — Thumb <b>schwarzer Balken 4px</b> — Rechtsrand gerundet<br>
+  Power-Schalter: <b>AN Aktiv / AUS Inaktiv</b> — Icon-Klick: <b>HA More-Info</b> (Demo: Alert)
+</div>
+<h2>Climate</h2>
+<div class="grid" id="grid"></div>
+<script>
+const icons = {
+  heat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 8v8M12 8v8M15 8v8"/></svg>',
+  power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>'
+};
+const demos = [
+  {id:'climate.bed',name:'Schlafzimmer',actual:19.8,target:20.5,min:15,max:30,step:0.5,on:true},
+  {id:'climate.bath',name:'Bad',actual:24.0,target:23.0,min:15,max:30,step:0.5,on:false}
+];
+function climateHtml(d){
+  const pct = (d.target - d.min) / (d.max - d.min) * 100;
+  return `<div class="item">
+    <div class="climate ${d.on?'on':''}">
+      <button class="climate-icon" onclick="moreInfo('${d.id}')">${icons.heat}</button>
+      <span class="climate-sep"></span>
+      <button class="climate-power" onclick="togglePower(this)">${icons.power}</button>
+      <span class="climate-sep"></span>
+      <div class="climate-field" style="--value:${pct}%">
+        <div class="climate-track"></div>
+        <div class="climate-thumb"></div>
+        <input type="range" class="climate-range" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.target}" oninput="updateFromRange(this)">
+        <span class="climate-ist">IST ${d.actual.toFixed(1)}</span>
+        <div class="climate-soll-group">
+          <span>SOLL</span>
+          <input type="number" class="climate-soll" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.target}" oninput="updateFromNumber(this)">
+        </div>
+      </div>
+    </div>
+    <div class="entity-id">${d.id} // ${d.name}</div>
+  </div>`;
+}
+function togglePower(button){
+  button.closest('.climate').classList.toggle('on');
+}
+function updateFromRange(range){
+  const field = range.closest('.climate-field');
+  field.querySelector('.climate-soll').value = range.value;
+  const pct = (range.value - range.min) / (range.max - range.min) * 100;
+  field.style.setProperty('--value',pct + '%');
+}
+function updateFromNumber(number){
+  const field = number.closest('.climate-field');
+  const range = field.querySelector('.climate-range');
+  if(number.value === '') return;
+  let value = Number(number.value);
+  if(Number.isNaN(value)) return;
+  value = Math.min(range.max,Math.max(range.min,value));
+  range.value = value;
+  const pct = (value - range.min) / (range.max - range.min) * 100;
+  field.style.setProperty('--value',pct + '%');
+}
+function moreInfo(id){
+  alert('HA More-Info // ' + id);
+}
+document.getElementById('grid').innerHTML = demos.map(climateHtml).join('');
+</script>
+</body>
+</html>

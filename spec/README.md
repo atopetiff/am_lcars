@@ -43,3 +43,14 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Icon-Klick: More-Info](components/slider/icon-click.md)
 - [Form](components/slider/shape.md)
 - [Referenz](components/slider/reference.md)
+
+### Climate
+
+- [Höhe](components/climate/height.md)
+- [Layout](components/climate/layout.md)
+- [Power-Schalter](components/climate/power-switch.md)
+- [Temperaturen](components/climate/temperatures.md)
+- [Wert-Position](components/climate/value-position.md)
+- [Farben](components/climate/colors.md)
+- [Slider-Form](components/climate/slider-shape.md)
+- [Icon-Klick: More-Info](components/climate/icon-click.md)

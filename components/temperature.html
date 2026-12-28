@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Component — Temperature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#ff9c00; --peach:#ffcc99; --purple:#cc99cc; --tan:#ccaa99;
+    --blue:#99ccff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);
+    font-family:'Antonio','Arial Narrow',Arial,sans-serif;}
+  body{padding:24px;max-width:1100px;margin:0 auto;}
+  h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;
+    margin:0 0 4px;}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:28px;}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;
+    margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px;}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;
+    text-transform:uppercase;margin-bottom:16px;}
+  .spec b{color:var(--peach);font-weight:400;}
+  .grid{display:flex;flex-direction:column;gap:14px;}
+  .item{margin-bottom:4px;}
+  .entity-id{color:var(--tan);font-size:11px;margin-top:3px;letter-spacing:1px;}
+  .temp-sensor{display:flex;align-items:stretch;gap:0;width:300px;height:30px;}
+  .temp-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+    background:var(--temp);color:#000;border-radius:15px 0 0 15px;padding:0 8px;}
+  .temp-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
+  .temp-icon svg{width:20px;height:20px;color:#000;}
+  .temp-name{color:#000;font-size:12px;font-weight:700;letter-spacing:1px;
+    text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .temp-value{position:relative;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;
+    background:#000;color:var(--temp);font-size:16px;font-weight:700;letter-spacing:1px;
+    white-space:nowrap;padding:0 4px;line-height:1;}
+  .temp-value-text{align-self:flex-start;display:block;line-height:1;}
+  .temp-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:var(--temp);}
+  .temp-cap{width:30px;flex-shrink:0;background:var(--temp);border-radius:0 15px 15px 0;}
+  .temp-sensor,.temp-sensor *{font-weight:700;}
+</style>
+</head>
+<body>
+<h1>LCARS Component // Temperature</h1>
+<div class="subtitle">Komponenten-Mockup // Spec: spec/components/temperature</div>
+<h2>Spec</h2>
+<div class="spec">
+  Höhe: <b>30px</b> — Temperatur auf Basis des Sensors<br>
+  Farbe folgt der Skala auf <b>Block, Cap, Wert-Text und Strich</b><br>
+  Blocktext und Icon: <b>immer schwarz</b>, Schrift <b>fett bei allen Farben</b> — Wert auf Schwarz in Temperaturfarbe<br>
+  Skala: <b>&lt;0 Weiß, 0–5 Eisblau hell, 5–10 Eisblau, 10–14 Blau, 14–16 Hellgelb,<br>
+  16–18 Gelb, 18–21 Grün, 21–23 Dunkelgelb, 23–26 Orange, 26–30 Rot,<br>
+  30–35 Hellviolett, &gt;=35 Violett</b><br>
+  Text oben am Element — Strich unten am Elementende — Strich links/rechts <b>4px</b><br>
+  Demo-Beispiele decken <b>alle Skalenbereiche</b> ab<br>  Demo-Breite <b>300px</b> — finale Breite responsiv
+</div>
+<h2>Temperature</h2>
+<div class="grid" id="grid"></div>
+<script>
+const icons = {
+  temp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13V5a2 2 0 1 1 4 0v8a4 4 0 1 1-4 0z"/><path d="M12 9v6"/></svg>'
+};
+const scale = [
+  {max:0,color:'#FFFFFF'},
+  {max:5,color:'#E6F7FF'},
+  {max:10,color:'#BFEFFF'},
+  {max:14,color:'#5AA9FF'},
+  {max:16,color:'#FFF3A0'},
+  {max:18,color:'#FFD54A'},
+  {max:21,color:'#66BB6A'},
+  {max:23,color:'#B8860B'},
+  {max:26,color:'#FF9800'},
+  {max:30,color:'#F44336'},
+  {max:35,color:'#C99CFF'},
+  {max:Infinity,color:'#8E44AD'}
+];
+const demos = [
+  {id:'sensor.temp_outside',name:'Außen',temp:-2},
+  {id:'sensor.temp_cellar',name:'Keller',temp:2},
+  {id:'sensor.temp_living',name:'Wohnzimmer',temp:7},
+  {id:'sensor.temp_kitchen',name:'Küche',temp:12},
+  {id:'sensor.temp_office',name:'Büro',temp:15},
+  {id:'sensor.temp_bed',name:'Schlafzimmer',temp:17},
+  {id:'sensor.temp_bath',name:'Bad',temp:20},
+  {id:'sensor.temp_roof',name:'Dach',temp:22},
+  {id:'sensor.temp_garage',name:'Garage',temp:24},
+  {id:'sensor.temp_terrace',name:'Terrasse',temp:28},
+  {id:'sensor.temp_conservatory',name:'Wintergarten',temp:33},
+  {id:'sensor.temp_sauna',name:'Sauna',temp:38}
+];
+function colorForTemp(temp){
+  for(const entry of scale){
+    if(temp < entry.max) return entry.color;
+  }
+  return scale[scale.length - 1].color;
+}
+function tempHtml(d){
+  const color = colorForTemp(d.temp);
+  return `<div class="item">
+    <div class="temp-sensor" style="--temp:${color}">
+      <div class="temp-main">
+        <button class="temp-icon" onclick="moreInfo('${d.id}')">${icons.temp}</button>
+        <span class="temp-name">${d.name}</span>
+      </div>
+      <div class="temp-value"><span class="temp-value-text">${d.temp} °C</span><div class="temp-value-line"></div></div>
+      <div class="temp-cap"></div>
+    </div>
+    <div class="entity-id">${d.id} // ${d.temp} °C // ${color}</div>
+  </div>`;
+}
+function moreInfo(id){
+  alert('HA More-Info // ' + id);
+}
+document.getElementById('grid').innerHTML = demos.map(tempHtml).join('');
+</script>
+</body>
+</html>

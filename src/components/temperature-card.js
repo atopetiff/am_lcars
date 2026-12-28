@@ -1,0 +1,41 @@
+amAddComponentStyles(`
+  .temp-sensor{display:flex;align-items:stretch;gap:0;width:300px;height:30px;}
+  .temp-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+    background:var(--temp);color:#000;border-radius:15px 0 0 15px;padding:0 8px;}
+  .temp-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
+  .temp-name{color:#000;font-size:12px;font-weight:700;letter-spacing:1px;
+    text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .temp-value{position:relative;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;
+    background:#000;color:var(--temp);font-size:16px;font-weight:700;letter-spacing:1px;
+    white-space:nowrap;padding:0 4px;line-height:1;}
+  .temp-value-text{align-self:flex-start;display:block;line-height:1;}
+  .temp-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:var(--temp);}
+  .temp-cap{width:30px;flex-shrink:0;background:var(--temp);border-radius:0 15px 15px 0;}
+  .temp-sensor,.temp-sensor *{font-weight:700;}
+`);
+
+function amTemperatureHtml(info) {
+  const { unavailable, name, icon, state, attrs } = info;
+  const temp = Number(state?.state);
+  const color = amColorForTemp(temp);
+  const unit = attrs.unit_of_measurement || '°C';
+  return `<div class="temp-sensor ${unavailable ? 'unavailable' : ''}" style="--temp:${color}">
+    <div class="temp-main">
+      <button class="temp-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
+      <span class="temp-name">${amEscape(name)}</span>
+    </div>
+    <div class="temp-value"><span class="temp-value-text">${amEscape(`${state?.state || 'unknown'} ${unit}`)}</span><div class="temp-value-line"></div></div>
+    <div class="temp-cap"></div>
+  </div>`;
+}
+
+class AmLcarsTemperatureCard extends AmLcarsEntityCard {
+  _render() {
+    if (!this._config || !this._hass) return;
+    this.innerHTML = amTemperatureHtml(amInfo(this));
+    amBindMoreInfo(this, '.temp-icon');
+  }
+}
+
+customElements.define('am-lcars-temperature-card', AmLcarsTemperatureCard);

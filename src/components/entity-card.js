@@ -1,0 +1,51 @@
+amAddComponentStyles(`
+  am-lcars-entity-card{display:block;font-family:'Antonio',monospace,Arial,sans-serif}
+  .am-entity{display:flex;align-items:stretch;height:45px;background:var(--inactive,#dda15e);color:#000;border-radius:22.5px;overflow:hidden;cursor:pointer}
+  .am-entity.active{background:var(--active,#cc99cc)}
+  .am-entity.readonly{cursor:default}
+  .am-entity.unavailable{opacity:.5}
+  .am-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--active,#cc99cc)}
+  .am-icon ha-icon{--mdc-icon-size:24px;color:#000}
+  .am-sep{width:4px;flex-shrink:0;background:#000}
+  .am-name{flex:1;min-width:0;display:flex;align-items:center;padding:0 8px;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .am-value{display:flex;align-items:center;padding:0 8px;font-size:14px;font-weight:700;letter-spacing:1px;white-space:nowrap}
+`);
+
+class AmLcarsEntityCard extends HTMLElement {
+  setConfig(config) {
+    this._config = config;
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    this._render();
+  }
+
+  _render() {
+    if (!this._config || !this._hass) return;
+    const { state, domain, active, unavailable, name, icon, attrs } = amInfo(this);
+    const readOnly = ['sensor', 'binary_sensor'].includes(domain);
+    const unit = attrs.unit_of_measurement || '';
+    let value = state?.state || 'unknown';
+    if (['switch', 'light', 'fan', 'binary_sensor'].includes(domain)) value = active ? 'EIN' : 'AUS';
+    if (domain === 'lock') value = state?.state === 'locked' ? 'VERSCHLOSSEN' : 'AUFGESCHLOSSEN';
+    if (unit && !['switch', 'light', 'fan', 'binary_sensor', 'lock'].includes(domain)) value = `${value} ${unit}`;
+    this.innerHTML = `
+      <div class="am-entity ${active ? 'active' : ''} ${readOnly ? 'readonly' : ''} ${unavailable ? 'unavailable' : ''}">
+        <div class="am-icon"><ha-icon icon="${amEscape(icon)}"></ha-icon></div>
+        <div class="am-sep"></div>
+        <div class="am-name">${amEscape(name)}</div>
+        <div class="am-value">${amEscape(value)}</div>
+      </div>
+    `;
+    const root = this.querySelector('.am-entity');
+    if (!readOnly) root.addEventListener('click', () => this._action(domain));
+  }
+
+  _action(domain) {
+    const action = ['switch', 'light', 'fan'].includes(domain) ? 'toggle' : 'more-info';
+    amDispatch(this, { action });
+  }
+}
+
+customElements.define('am-lcars-entity-card', AmLcarsEntityCard);

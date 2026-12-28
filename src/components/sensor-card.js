@@ -1,0 +1,38 @@
+amAddComponentStyles(`
+  .sensor{display:flex;align-items:stretch;gap:0;width:300px;height:30px;}
+  .sensor-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+    background:#fff;color:#000;border-radius:15px 0 0 15px;padding:0 8px;}
+  .sensor-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
+  .sensor-name{color:#000;font-size:12px;font-weight:700;letter-spacing:1px;
+    text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sensor-value{position:relative;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;
+    background:#000;color:#fff;font-size:16px;font-weight:700;letter-spacing:1px;white-space:nowrap;padding:0 4px;line-height:1;}
+  .sensor-value-text{align-self:flex-start;display:block;line-height:1;}
+  .sensor-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:#fff;}
+  .sensor-cap{width:30px;flex-shrink:0;background:#fff;border-radius:0 15px 15px 0;}
+`);
+
+function amSensorHtml(info) {
+  const { unavailable, name, icon, state, attrs } = info;
+  const unit = attrs.unit_of_measurement || '';
+  const value = `${state?.state || 'unknown'} ${unit}`.trim();
+  return `<div class="sensor ${unavailable ? 'unavailable' : ''}">
+    <div class="sensor-main">
+      <button class="sensor-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
+      <span class="sensor-name">${amEscape(name)}</span>
+    </div>
+    <div class="sensor-value"><span class="sensor-value-text">${amEscape(value)}</span><div class="sensor-value-line"></div></div>
+    <div class="sensor-cap"></div>
+  </div>`;
+}
+
+class AmLcarsSensorCard extends AmLcarsEntityCard {
+  _render() {
+    if (!this._config || !this._hass) return;
+    this.innerHTML = amSensorHtml(amInfo(this));
+    amBindMoreInfo(this, '.sensor-icon');
+  }
+}
+
+customElements.define('am-lcars-sensor-card', AmLcarsSensorCard);

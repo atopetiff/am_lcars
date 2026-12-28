@@ -1,0 +1,49 @@
+amAddComponentStyles(`
+  .binary-sensor{display:flex;align-items:stretch;width:300px;height:30px;}
+  .binary-main{flex:1;min-width:0;display:flex;align-items:stretch;gap:0;
+    background:var(--state);border-radius:15px 0 0 15px;}
+  .binary-label{display:flex;align-items:center;gap:8px;flex-shrink:0;
+    background:var(--active);color:#000;padding:0 8px;border-radius:15px 0 0 15px;}
+  .binary-separator{width:4px;flex-shrink:0;background:#000;}
+  .binary-free{flex:1;min-width:0;background:var(--state);}
+  .binary-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
+  .binary-name{color:#000;font-size:12px;font-weight:700;letter-spacing:1px;
+    text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .binary-value{position:relative;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;
+    background:#000;color:var(--state);font-size:16px;font-weight:700;letter-spacing:1px;
+    white-space:nowrap;padding:0 4px;line-height:1;}
+  .binary-value-text{align-self:flex-start;display:block;line-height:1;}
+  .binary-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:var(--state);}
+  .binary-cap{width:30px;flex-shrink:0;background:var(--state);border-radius:0 15px 15px 0;}
+  .binary-sensor,.binary-sensor *{font-weight:700;}
+`);
+
+function amBinaryHtml(info) {
+  const { unavailable, name, icon, state } = info;
+  const on = state?.state === 'on';
+  const color = on ? '#CC99CC' : '#DDA15E';
+  const label = on ? 'EIN' : 'AUS';
+  return `<div class="binary-sensor ${unavailable ? 'unavailable' : ''}" style="--state:${color}">
+    <div class="binary-main">
+      <div class="binary-label">
+        <button class="binary-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
+        <span class="binary-name">${amEscape(name)}</span>
+      </div>
+      <div class="binary-separator"></div>
+      <div class="binary-free"></div>
+    </div>
+    <div class="binary-value"><span class="binary-value-text">${label}</span><div class="binary-value-line"></div></div>
+    <div class="binary-cap"></div>
+  </div>`;
+}
+
+class AmLcarsBinaryCard extends AmLcarsEntityCard {
+  _render() {
+    if (!this._config || !this._hass) return;
+    this.innerHTML = amBinaryHtml(amInfo(this));
+    amBindMoreInfo(this, '.binary-icon');
+  }
+}
+
+customElements.define('am-lcars-binary-card', AmLcarsBinaryCard);

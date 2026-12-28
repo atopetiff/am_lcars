@@ -61,14 +61,19 @@ strategy:
 
 ## Technik
 
-- Reines HTML/CSS/JS, keine Build-Tools
+- Reines HTML/CSS/JS ohne externe Build-Dependencies
+- `dist/am_lcars.js` wird aus den Einzeldateien in `src/` gebündelt
 - Anbindung an die Home-Assistant-API (geplant — aktuell Demo-Daten im Mockup)
 - LCARS-Farbschema: Orange `#FF9C00`, Lila, Beige, Schwarz
 
 ## Struktur
 
 - `index.html` — kompletter Mockup auf Basis von `spec/` (in Browser öffnen)
-- `dist/` — HACS-fähige Strategy und Module
+- `src/components/` — eine Source-Datei pro Komponente
+- `src/room.js` — Raumlayout, Label-Segmente und Domain-Auswahl
+- `src/strategy.js` — Dashboard-Strategy
+- `scripts/build.js` — erzeugt `dist/am_lcars.js` mit `node scripts/build.js`
+- `dist/` — gebündelte HACS-Datei und Antonio-Schrift
 - `hacs.json` — Marketplace-Manifest
 - `COLORS.md` — Farbschemata der Vorlage
 

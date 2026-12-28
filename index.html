@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="components/dashboard.css">
 <style>
   :root{
     --orange:#ff9c00; --peach:#ffcc99; --purple:#cc99cc; --lavender:#b68bc7;
@@ -179,6 +180,7 @@
     </footer>
   </main>
 </div>
+<script src="components/dashboard.js"></script>
 <script>
 const rooms = [
   {id:'living',name:'Wohnzimmer',deck:'DECK 01',temp:21.4,power:182,labels:['licht','multimedia'],scenes:['Filmabend','Alle aus'],automations:['Sonnenuntergang Licht']},
@@ -214,6 +216,42 @@ const entities = [
   {id:'light.hall_ceiling',name:'Deckenlicht',domain:'light',state:'off',area:'hall',labels:['licht']},
   {id:'binary.hall_motion',name:'Bewegungsmelder',domain:'binary_sensor',state:'off',area:'hall',labels:[]}
 ];
+const demoTracks = [
+  {artist:'Artist A',title:'Song One',album:'Album One',short:'A1',cover:'linear-gradient(135deg,#cc99cc,#dda15e)'},
+  {artist:'Artist B',title:'Song Two',album:'Album Two',short:'B2',cover:'linear-gradient(135deg,#99ccff,#cc99cc)'},
+  {artist:'Artist C',title:'Song Three',album:'Album Three',short:'C3',cover:'linear-gradient(135deg,#dda15e,#ff9c00)'}
+];
+const componentSettings = {
+  'light.living_ceiling':{component:'slider',min:0,max:100,step:1,value:65,icon:'light'},
+  'media.living_tv':{component:'media',playing:true,volume:65,trackIndex:0,tracks:demoTracks},
+  'sensor.living_temp':{component:'temperature',temp:21.4},
+  'sensor.living_power':{component:'sensor',value:'182 W'},
+  'climate.bed':{component:'climate',actual:19.8,target:20.5,min:15,max:30,step:0.5,on:true},
+  'sensor.bed_temp':{component:'temperature',temp:19.8},
+  'sensor.kitchen_power':{component:'sensor',value:'423 W'},
+  'sensor.kitchen_temp':{component:'temperature',temp:22.1},
+  'climate.bath':{component:'climate',actual:24.0,target:23.0,min:15,max:30,step:0.5,on:false},
+  'sensor.bath_humidity':{component:'humidity',value:54,caps:true},
+  'fan.bath':{component:'slider',min:0,max:100,step:1,value:40,icon:'fan'},
+  'media.office_pc':{component:'media',playing:false,volume:35,trackIndex:1,tracks:demoTracks},
+  'binary.hall_motion':{component:'binary',on:false}
+};
+entities.forEach(e => Object.assign(e,componentSettings[e.id] || {}));
+entities.push(
+  {id:'cover.living',name:'Rollo Wohnzimmer',domain:'cover',state:'open',area:'living',labels:[],component:'cover',position:0},
+  {id:'lock.living',name:'Haustür',domain:'lock',state:'locked',area:'living',labels:[],component:'lock',locked:true,doorOpen:false},
+  {id:'sensor.living_humidity',name:'Luftfeuchte',domain:'sensor',state:'45 %',area:'living',labels:['klima'],component:'humidity',value:45,caps:false},
+  {id:'sensor.living_level',name:'Füllstand',domain:'sensor',state:'65 %',area:'living',labels:[],component:'slider-sensor',value:65,caps:true},
+  {id:'sensor.living_level_plain',name:'Reserve',domain:'sensor',state:'35 %',area:'living',labels:[],component:'slider-sensor',value:35,caps:false},
+  {id:'binary.living_power',name:'Steckdose',domain:'binary_sensor',state:'on',area:'living',labels:[],component:'binary',on:true},
+  {id:'cover.bed',name:'Rollo Schlafzimmer',domain:'cover',state:'closed',area:'bedroom',labels:[],component:'cover',position:100},
+  {id:'lock.bed',name:'Balkontür',domain:'lock',state:'unlocked',area:'bedroom',labels:[],component:'lock',locked:false,doorOpen:true},
+  {id:'sensor.bed_humidity',name:'Luftfeuchte',domain:'sensor',state:'55 %',area:'bedroom',labels:['klima'],component:'humidity',value:55,caps:false},
+  {id:'sensor.bath_level',name:'Wassertank',domain:'sensor',state:'75 %',area:'bath',labels:[],component:'slider-sensor',value:75,caps:true},
+  {id:'binary.bath_fan',name:'Lüftung',domain:'binary_sensor',state:'off',area:'bath',labels:[],component:'binary',on:false},
+  {id:'sensor.office_temp',name:'Temperatur',domain:'sensor',state:'20.7 °C',area:'office',labels:['klima'],component:'temperature',temp:20.7},
+  {id:'binary.office_motion',name:'Bewegung',domain:'binary_sensor',state:'on',area:'office',labels:[],component:'binary',on:true}
+);
 const icons = {
   light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>',
   power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>',
@@ -224,7 +262,7 @@ const icons = {
 const $ = id => document.getElementById(id);
 let currentRoom = null;
 let currentTab = 'control';
-const isActive = e => ['on','playing','heat'].includes(e.state);
+const isActive = e => ['on','playing','heat','open','locked'].includes(e.state);
 const isAvailable = e => e.available !== false;
 function entitiesForRoom(room){
   return entities.filter(e => e.area === room.id || e.labels.some(l => room.labels.includes(l)));
@@ -285,15 +323,20 @@ function renderTab(){
   if(currentTab === 'stats') renderStats();
   if(currentTab === 'entities') renderEntities();
 }
+function controlItemHtml(e){
+  const html = (!e.component || e.component === 'switch') && ['light','switch'].includes(e.domain)
+    ? switchHtml(e) : dashboardComponentHtml(e);
+  return `<div class="control-item">${html}<div class="entity-id">${e.id}${isAvailable(e)?'':' // NICHT VERFÜGBAR'}</div></div>`;
+}
 function renderControl(){
-  const es = entitiesForRoom(currentRoom).filter(e => ['light','switch','media_player','climate','fan'].includes(e.domain));
-  if(!es.length){
-    $('tab-content').innerHTML = '<h2 class="section">Steuerung</h2><p class="muted">KEINE STEUERBAREN ENTITÄTEN.</p>';
-    return;
-  }
-  $('tab-content').innerHTML = '<h2 class="section">Steuerung</h2>' + es.map(e =>
-    `<div class="control-item">${switchHtml(e)}<div class="entity-id">${e.id}${isAvailable(e)?'':' // NICHT VERFÜGBAR'}</div></div>`
-  ).join('');
+  const es = entitiesForRoom(currentRoom);
+  const controls = es.filter(e => ['light','switch','media_player','climate','fan','cover','lock'].includes(e.domain));
+  const sensors = es.filter(e => ['sensor','binary_sensor'].includes(e.domain));
+  let html = '<h2 class="section">Steuerung</h2>';
+  html += controls.length ? controls.map(controlItemHtml).join('') : '<p class="muted">KEINE STEUERBAREN ENTITÄTEN.</p>';
+  html += '<h2 class="section" style="margin-top:28px">Sensoren</h2>';
+  html += sensors.length ? sensors.map(controlItemHtml).join('') : '<p class="muted">KEINE SENSOREN.</p>';
+  $('tab-content').innerHTML = html;
 }
 function moreInfo(id){
   alert('HA More-Info // ' + id);

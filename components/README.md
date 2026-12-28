@@ -2,6 +2,8 @@
 
 Jede Komponente hat ein eigenes Mockup und eine eigene Spec.
 
+Das Gesamtmockup ist [index.html](../index.html) und lädt [dashboard.css](dashboard.css) sowie [dashboard.js](dashboard.js).
+
 | Komponente | Mockup | Spec |
 |---|---|---|
 | Switch | [switch.html](switch.html) | [spec/components/switch](../spec/README.md#komponenten) |

@@ -74,3 +74,12 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Tür-Öffnen-Button](components/lock/door-open.md)
 - [Farben](components/lock/colors.md)
 - [Icon-Klick: More-Info](components/lock/icon-click.md)
+
+### Media
+
+- [Basis](components/media/basis.md)
+- [Albumcover](components/media/album-cover.md)
+- [Layout](components/media/layout.md)
+- [Play/Pause](components/media/play-pause.md)
+- [Lautstärke](components/media/volume.md)
+- [Farben](components/media/colors.md)

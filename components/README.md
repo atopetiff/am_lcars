@@ -10,3 +10,4 @@ Jede Komponente hat ein eigenes Mockup und eine eigene Spec.
 | Cover | [cover.html](cover.html) | [spec/components/cover](../spec/README.md#cover) |
 | Lock | [lock.html](lock.html) | [spec/components/lock](../spec/README.md#lock) |
 | Media | [media.html](media.html) | [spec/components/media](../spec/README.md#media) |
+| Sensor | [sensor.html](sensor.html) | [spec/components/sensor](../spec/README.md#sensor) |

@@ -31,16 +31,16 @@
 
   /* ============ LCARS SCHALTER ============ */
   .sw{position:relative;display:flex;align-items:stretch;width:300px;height:45px;
-    border:none;cursor:pointer;font-family:inherit;padding:0;overflow:hidden;
+    border:none;cursor:default;font-family:inherit;padding:0;overflow:hidden;
     border-radius:22.5px;background:#000;color:#000;
     /* Nur 2 Farben pro Schalter: Aktiv = Lila, Inaktiv = helles Oker */
     --active:#cc99cc; --inactive:#dda15e;}
-  .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;font-family:inherit;cursor:pointer;
     /* Icon-Teil: Hintergrund IMMER Aktiv-Farbe, Icon immer schwarz */
     background:var(--active);color:#000;}
   .sw .sw-icon svg{width:24px;height:24px;}
   .sw .sw-sep{width:4px;flex-shrink:0;background:#000;}
-  .sw .sw-text{flex:1;position:relative;
+  .sw .sw-text{flex:1;position:relative;border:0;padding:0;font-family:inherit;cursor:pointer;text-align:left;
     /* Text-Teil: INAKTIV-Hintergrund wenn aus, Text immer schwarz */
     background:var(--inactive);color:#000;}
   .sw.on .sw-text{
@@ -52,6 +52,7 @@
   .sw.right{flex-direction:row-reverse;}
   /* Nicht verfügbar */
   .sw.unavailable{opacity:.5;cursor:default;}
+  .sw.unavailable .sw-text{cursor:default;}
   /* Alle Texte und Icons in Bedienelementen immer schwarz */
   .sw, .sw *{color:#000;}
 </style>
@@ -71,7 +72,8 @@
   <b>4px schwarzer Trennbalken</b> zwischen Icon- und Text-Teil<br>
   Nicht verfügbar: <b>50% Transparenz</b><br>
   Icon-Quelle (final): <b>Home-Assistant-Entität</b> (z. B. `attributes.icon`, `mdi:…`) — SVGs hier nur Platzhalter<br>
-  Klick schaltet den Demo-State um
+  Icon-Klick: <b>HA More-Info</b> (Demo: Alert)<br>
+  Text-Klick: <b>Status umschalten</b><br>
 </div>
 
 <h2>Icon links (Default)</h2>
@@ -103,19 +105,22 @@ const demosRight = [
 ];
 
 function swHtml(d, right){
-  return `<button class="sw ${d.on?'on':''} ${right?'right':''} ${d.unavailable?'unavailable':''}"
-    onclick="toggleSw(this)">
-    <span class="sw-icon">${icons[d.icon]}</span>
+  return `<div class="sw ${d.on?'on':''} ${right?'right':''} ${d.unavailable?'unavailable':''}">
+    <button class="sw-icon" onclick="moreInfo('${d.name}')">${icons[d.icon]}</button>
     <span class="sw-sep"></span>
-    <span class="sw-text"><span class="sw-label">${d.name}</span></span>
-  </button>`;
+    <button class="sw-text" onclick="toggleSw(this)"><span class="sw-label">${d.name}</span></button>
+  </div>`;
 }
 document.getElementById('grid-left').innerHTML  = demosLeft.map(d => swHtml(d,false)).join('');
 document.getElementById('grid-right').innerHTML = demosRight.map(d => swHtml(d,true)).join('');
 
 function toggleSw(el){
-  if(el.classList.contains('unavailable')) return;
-  el.classList.toggle('on');
+  const sw = el.closest('.sw');
+  if(sw.classList.contains('unavailable')) return;
+  sw.classList.toggle('on');
+}
+function moreInfo(name){
+  alert('HA More-Info // ' + name);
 }
 </script>
 </body>

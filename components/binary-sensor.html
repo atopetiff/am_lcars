@@ -33,6 +33,7 @@
     background:var(--state);border-radius:15px 0 0 15px;}
   .binary-label{display:flex;align-items:center;gap:8px;flex-shrink:0;
     background:var(--active);color:#000;padding:0 8px;border-radius:15px 0 0 15px;}
+  .binary-separator{width:4px;flex-shrink:0;background:#000;}
   .binary-free{flex:1;min-width:0;background:var(--state);}
   .binary-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
@@ -57,6 +58,7 @@
   Höhe: <b>30px</b> — linker Block mit Icon und Name, schwarzer Wertbereich, rechter Cap<br>
   <b>EIN:</b> nur Aktiv Lila — <b>AUS:</b> Aktiv Lila + Inaktiv Oker<br>
   Icon+Name immer Aktiv Lila — Freier Bereich danach, Cap, Wert und Strich: EIN Aktiv, AUS Inaktiv<br>
+  Trennung nach Icon+Name: <b>4px schwarzer Balken</b><br>
   Text und Icon links <b>schwarz</b> — Wert auf Schwarz in Statusfarbe<br>
   Nur Anzeige, keine Statusänderung durch Benutzer — Icon-Klick optional More-Info<br>
   Demo-Breite <b>300px</b>, finale Breite responsiv
@@ -82,6 +84,7 @@ function binarySensorHtml(d){
           <button class="binary-icon" onclick="moreInfo('${d.id}')">${icons.power}</button>
           <span class="binary-name">${d.name}</span>
         </div>
+        <div class="binary-separator"></div>
         <div class="binary-free"></div>
       </div>
       <div class="binary-value"><span class="binary-value-text">${label}</span><div class="binary-value-line"></div></div>

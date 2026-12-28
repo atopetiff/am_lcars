@@ -113,3 +113,11 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Farbskala](components/humidity/scale.md)
 - [Farbbezug](components/humidity/color-target.md)
 - [Icon-Klick](components/humidity/icon-click.md)
+
+### Humidity ohne Caps
+
+- [Basis](components/humidity-no-caps/basis.md)
+- [Layout](components/humidity-no-caps/layout.md)
+- [Slider](components/humidity-no-caps/slider.md)
+- [Farben](components/humidity-no-caps/colors.md)
+- [Icon-Klick](components/humidity-no-caps/icon-click.md)

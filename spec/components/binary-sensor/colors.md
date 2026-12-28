@@ -1,7 +1,8 @@
 # Binary-Sensor — Farben
 
-- Linker Block mit Icon und Name immer Aktiv Lila `#CC99CC`.
-- `EIN`: Cap, Wert-Text und Strich ebenfalls Aktiv Lila — insgesamt nur eine Akzentfarbe.
-- `AUS`: Cap, Wert-Text und Strich Inaktiv Oker `#DDA15E` — zusammen mit dem linken Block zwei Akzentfarben.
-- Text und Icon im linken Block immer schwarz.
+- Icon+Name-Segment immer Aktiv Lila `#CC99CC`.
+- Freier Bereich nach dem Namen, Cap, Wert-Text und Strich: `EIN` Aktiv Lila, `AUS` Inaktiv Oker `#DDA15E`.
+- `EIN`: insgesamt nur eine Akzentfarbe.
+- `AUS`: Icon+Name-Segment Lila plus freier Bereich/Cap/Wert/Strich Oker — zwei Akzentfarben.
+- Text und Icon im Icon+Name-Segment immer schwarz.
 - Wert-Text auf Schwarz in Statusfarbe.

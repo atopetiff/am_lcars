@@ -13,13 +13,13 @@ Das Repository ist für den Home-Assistant-Marketplace beziehungsweise HACS pake
 
 ### Ressource
 
-`/local/community/am_lcars/at_lcars.js` als `module`.
+`/local/community/am_lcars/am_lcars.js` als `module`.
 
 ### Dashboard-Strategy
 
 ```yaml
 strategy:
-  type: custom:at-lcars-strategy
+  type: custom:am-lcars-strategy
 ```
 
 ## Ziel

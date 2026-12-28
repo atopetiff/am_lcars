@@ -1,4 +1,4 @@
-class AtLcarsDashboardStrategy extends HTMLElement {
+class AmLcarsDashboardStrategy extends HTMLElement {
   static async generate(config = {}, hass) {
     const floors = Object.values(hass.floors || {}).sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
     const areas = Object.values(hass.areas || {});
@@ -50,12 +50,12 @@ class AtLcarsDashboardStrategy extends HTMLElement {
   }
 }
 
-customElements.define('ll-strategy-dashboard-at-lcars-strategy', AtLcarsDashboardStrategy);
+customElements.define('ll-strategy-dashboard-am-lcars-strategy', AmLcarsDashboardStrategy);
 
 window.customStrategies = window.customStrategies || [];
-if (!window.customStrategies.some(entry => entry.type === 'at-lcars-strategy')) {
+if (!window.customStrategies.some(entry => entry.type === 'am-lcars-strategy')) {
   window.customStrategies.push({
-    type: 'at-lcars-strategy',
+    type: 'am-lcars-strategy',
     strategyType: 'dashboard',
     name: 'AM LCARS Strategy',
     description: 'LCARS Dashboard für Home Assistant mit Hausübersicht und Raumansichten.',

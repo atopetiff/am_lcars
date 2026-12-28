@@ -69,6 +69,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 ### Lock
 
 - [Basis](components/lock/basis.md)
+- [Breite](components/lock/width.md)
 - [Lock-Umschalter](components/lock/lock-toggle.md)
 - [Tür-Öffnen-Button](components/lock/door-open.md)
 - [Farben](components/lock/colors.md)

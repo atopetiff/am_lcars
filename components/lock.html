@@ -28,14 +28,14 @@
   .grid{display:flex;flex-direction:column;gap:18px;}
   .item{margin-bottom:8px;}
   .entity-id{color:var(--tan);font-size:12px;margin-top:4px;letter-spacing:1px;}
-  .lock{position:relative;display:flex;align-items:stretch;width:143px;height:45px;
+  .lock{position:relative;display:flex;align-items:stretch;width:300px;height:45px;
     border-radius:22.5px;overflow:hidden;background:#000;color:#000;
     --active:#cc99cc;--inactive:#dda15e;}
   .lock-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
   .lock-icon svg{width:24px;height:24px;color:#000;}
   .lock-sep{width:4px;flex-shrink:0;background:#000;}
-  .lock-toggle,.lock-door{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  .lock-toggle,.lock-door{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--inactive);color:#000;}
   .lock-toggle.locked,.lock-door.open{background:var(--active);}
   .lock-toggle svg,.lock-door svg{width:24px;height:24px;color:#000;}
@@ -47,7 +47,7 @@
 <div class="subtitle">Komponenten-Mockup // Spec: spec/components/lock</div>
 <h2>Spec</h2>
 <div class="spec">
-  Basis <b>Switch</b> — Höhe <b>45px</b> — Icon-Segment links <b>45px</b> — <b>kein Textfeld</b><br>
+  Basis <b>Switch</b> — Höhe <b>45px</b> — Gesamtbreite <b>300px</b> — Icon-Segment links <b>45px</b><br>  Zwei Buttons teilen den verbleibenden Platz gleichmäßig — <b>kein Textfeld</b><br>
   <b>4px schwarze Trennbalken</b> — Icon-Hintergrund immer Aktiv<br>
   Lock-Umschalter: <b>verschlossen = Aktiv</b> / <b>aufgeschlossen = Inaktiv</b><br>
   Zusätzlicher <b>Tür-Öffnen-Button</b> — Farben: <b>Aktiv Lila #CC99CC</b> / <b>Inaktiv helles Oker #DDA15E</b><br>

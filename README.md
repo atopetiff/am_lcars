@@ -20,7 +20,9 @@ Eigenständige Web-App (HTML/JS) für Home Assistant im **LCARS-Look (Star Trek 
 
 ## Struktur
 
-- `lcars-haus-mockup.html` — klickbares Mockup mit Demo-Daten (in Browser öffnen)
+- `lcars-components.html` — Komponenten-Demo (aktuell: LCARS-Schalter, in Browser öffnen)
+
+Design wird komponentenweise definiert (zuerst Steuerelemente, Gesamtdesign später).
 
 ## Status
 

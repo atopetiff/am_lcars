@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Components — Switch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#ff9c00; --peach:#ffcc99; --purple:#cc99cc; --tan:#ccaa99;
+    --blue:#99ccff; --green:#99ff99; --red:#ff6666;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);
+    font-family:'Antonio','Arial Narrow',Arial,sans-serif;}
+  body{padding:24px;max-width:1100px;margin:0 auto;}
+
+  h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;
+    margin:0 0 4px;}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:28px;}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;
+    margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px;}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;
+    text-transform:uppercase;margin-bottom:16px;}
+  .spec b{color:var(--peach);font-weight:400;}
+
+  .grid{display:flex;flex-wrap:wrap;gap:18px;}
+
+  /* ============ LCARS SCHALTER ============ */
+  .sw{position:relative;display:flex;align-items:stretch;width:300px;height:56px;
+    border:none;cursor:pointer;font-family:inherit;padding:0;overflow:hidden;
+    border-radius:28px;
+    /* OFF (Default) */
+    --sw-bg:#2a1a00; --sw-icon-bg:#000; --sw-icon-color:var(--tan); --sw-text:var(--tan);
+    background:var(--sw-bg);}
+  .sw.on{
+    --sw-bg:var(--orange); --sw-icon-bg:#000; --sw-icon-color:var(--orange); --sw-text:#000;}
+  .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:var(--sw-icon-bg);color:var(--sw-icon-color);}
+  .sw .sw-icon svg{width:24px;height:24px;}
+  .sw .sw-label{position:absolute;right:16px;bottom:5px;font-size:15px;letter-spacing:1px;
+    text-transform:uppercase;color:var(--sw-text);white-space:nowrap;}
+  /* Icon rechts */
+  .sw.right{flex-direction:row-reverse;}
+  .sw.right .sw-label{right:61px;} /* 45px Icon + 16px Abstand */
+</style>
+</head>
+<body>
+
+<h1>LCARS Components // Switch</h1>
+<div class="subtitle">Komponenten-Definition — Gesamtlayout folgt später</div>
+
+<h2>Spec</h2>
+<div class="spec">
+  Icon-Segment: <b>45px breit, volle Höhe</b> — Position <b>links (Default)</b> oder <b>rechts</b><br>
+  Entitätsname: <b>unten rechts</b> im übrigen Teil, uppercase<br>
+  State: <b>Farbe</b> (ON = Orange, OFF = dunkel) — Farben sind Platzhalter<br>
+  Klick schaltet den Demo-State um
+</div>
+
+<h2>Icon links (Default)</h2>
+<div class="grid" id="grid-left"></div>
+
+<h2>Icon rechts (Variante)</h2>
+<div class="grid" id="grid-right"></div>
+
+<script>
+const icons = {
+  light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>',
+  power: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>',
+  fan:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M12 10V4M13.7 13l5 3M10.3 13l-5 3"/></svg>',
+  tv:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/></svg>',
+  heat:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 8v8M12 8v8M15 8v8"/></svg>'
+};
+
+const demosLeft = [
+  {name:'Deckenlicht',  icon:'light', on:false},
+  {name:'Stehlampe',    icon:'light', on:true},
+  {name:'Steckdose',    icon:'power', on:false},
+  {name:'Lüfter',       icon:'fan',   on:true},
+  {name:'Fernseher',    icon:'tv',    on:false},
+  {name:'Heizung',      icon:'heat',  on:true}
+];
+const demosRight = [
+  {name:'Deckenlicht',  icon:'light', on:true},
+  {name:'Lüfter',       icon:'fan',   on:false}
+];
+
+function swHtml(d, right){
+  return `<button class="sw ${d.on?'on':''} ${right?'right':''}" onclick="toggleSw(this)">
+    <span class="sw-icon">${icons[d.icon]}</span>
+    <span class="sw-label">${d.name}</span>
+  </button>`;
+}
+document.getElementById('grid-left').innerHTML  = demosLeft.map(d => swHtml(d,false)).join('');
+document.getElementById('grid-right').innerHTML = demosRight.map(d => swHtml(d,true)).join('');
+
+function toggleSw(el){ el.classList.toggle('on'); }
+</script>
+</body>
+</html>

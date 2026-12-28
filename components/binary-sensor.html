@@ -30,7 +30,7 @@
   .entity-id{color:var(--tan);font-size:11px;margin-top:3px;letter-spacing:1px;}
   .binary-sensor{display:flex;align-items:stretch;width:300px;height:30px;}
   .binary-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
-    background:var(--state);color:#000;border-radius:15px 0 0 15px;padding:0 8px;}
+    background:var(--active);color:#000;border-radius:15px 0 0 15px;padding:0 8px;}
   .binary-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
   .binary-icon svg{width:20px;height:20px;color:#000;}
@@ -52,9 +52,9 @@
 <div class="spec">
   Vorschlag für einen <b>Read-only Ein/Aus-Sensor</b> auf Basis des Temperatur-Sensors<br>
   Höhe: <b>30px</b> — linker Block mit Icon und Name, schwarzer Wertbereich, rechter Cap<br>
-  <b>EIN:</b> Aktiv Lila #CC99CC — <b>AUS:</b> Inaktiv Oker #DDA15E<br>
-  Statusfarbe auf linkem Block, Cap, Wert-Text und Strich<br>
-  Text und Icon im linken Block: <b>schwarz</b> — Wert auf Schwarz in Statusfarbe<br>
+  <b>EIN:</b> nur Aktiv Lila — <b>AUS:</b> Aktiv Lila + Inaktiv Oker<br>
+  Linker Block immer Aktiv Lila — Cap, Wert-Text und Strich: EIN Aktiv, AUS Inaktiv<br>
+  Text und Icon links <b>schwarz</b> — Wert auf Schwarz in Statusfarbe<br>
   Nur Anzeige, keine Statusänderung durch Benutzer — Icon-Klick optional More-Info<br>
   Demo-Breite <b>300px</b>, finale Breite responsiv
 </div>
@@ -70,6 +70,7 @@ const demos = [
 ];
 function binarySensorHtml(d){
   const color = d.on ? '#CC99CC' : '#DDA15E';
+  const colorLabel = d.on ? '#CC99CC' : '#CC99CC + #DDA15E';
   const label = d.on ? 'EIN' : 'AUS';
   return `<div class="item">
     <div class="binary-sensor" style="--state:${color}">
@@ -80,7 +81,7 @@ function binarySensorHtml(d){
       <div class="binary-value"><span class="binary-value-text">${label}</span><div class="binary-value-line"></div></div>
       <div class="binary-cap"></div>
     </div>
-    <div class="entity-id">${d.id} // ${label} // ${color}</div>
+    <div class="entity-id">${d.id} // ${label} // ${colorLabel}</div>
   </div>`;
 }
 function moreInfo(id){

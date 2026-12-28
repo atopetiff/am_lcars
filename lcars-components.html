@@ -32,20 +32,26 @@
   /* ============ LCARS SCHALTER ============ */
   .sw{position:relative;display:flex;align-items:stretch;width:300px;height:56px;
     border:none;cursor:pointer;font-family:inherit;padding:0;overflow:hidden;
-    border-radius:28px;
-    /* OFF (Default) */
-    --sw-bg:#2a1a00; --sw-icon-bg:#000; --sw-icon-color:var(--tan); --sw-text:var(--tan);
-    background:var(--sw-bg);}
-  .sw.on{
-    --sw-bg:var(--orange); --sw-icon-bg:#000; --sw-icon-color:var(--orange); --sw-text:#000;}
+    border-radius:28px;background:#000;
+    /* Nur 2 Farben pro Schalter: Aktiv / Inaktiv (Platzhalter) */
+    --active:#ff9c00; --inactive:#2b2b2b;}
   .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-    background:var(--sw-icon-bg);color:var(--sw-icon-color);}
+    /* Icon-Teil: Hintergrund IMMER Aktiv-Farbe */
+    background:var(--active);color:var(--inactive);}
   .sw .sw-icon svg{width:24px;height:24px;}
+  .sw .sw-sep{width:4px;flex-shrink:0;background:#000;}
+  .sw .sw-text{flex:1;position:relative;
+    /* Text-Teil: INAKTIV-Hintergrund wenn aus */
+    background:var(--inactive);color:var(--active);}
+  .sw.on .sw-text{
+    /* Text-Teil: AKTIV-Hintergrund wenn an */
+    background:var(--active);color:var(--inactive);}
   .sw .sw-label{position:absolute;right:16px;bottom:5px;font-size:15px;letter-spacing:1px;
-    text-transform:uppercase;color:var(--sw-text);white-space:nowrap;}
+    text-transform:uppercase;color:inherit;white-space:nowrap;}
   /* Icon rechts */
   .sw.right{flex-direction:row-reverse;}
-  .sw.right .sw-label{right:61px;} /* 45px Icon + 16px Abstand */
+  /* Nicht verfügbar */
+  .sw.unavailable{opacity:.5;cursor:default;}
 </style>
 </head>
 <body>
@@ -55,9 +61,11 @@
 
 <h2>Spec</h2>
 <div class="spec">
-  Icon-Segment: <b>45px breit, volle Höhe</b> — Position <b>links (Default)</b> oder <b>rechts</b><br>
-  Entitätsname: <b>unten rechts</b> im übrigen Teil, uppercase<br>
-  State: <b>Farbe</b> (ON = Orange, OFF = dunkel) — Farben sind Platzhalter<br>
+  Nur <b>2 Farben</b> pro Schalter: <b>Aktiv</b> / <b>Inaktiv</b> (Platzhalter: Orange / Dunkelgrau)<br>
+  Icon-Teil: <b>Hintergrund immer Aktiv-Farbe</b>, 45px breit, Position links (Default) oder rechts<br>
+  Text-Teil: <b>Inaktiv-Hintergrund bei AUS</b>, <b>Aktiv-Hintergrund bei AN</b>, Name unten rechts<br>
+  <b>4px schwarzer Trennbalken</b> zwischen Icon- und Text-Teil<br>
+  Nicht verfügbar: <b>50% Transparenz</b><br>
   Icon-Quelle (final): <b>Home-Assistant-Entität</b> (z. B. `attributes.icon`, `mdi:…`) — SVGs hier nur Platzhalter<br>
   Klick schaltet den Demo-State um
 </div>
@@ -80,7 +88,7 @@ const icons = {
 const demosLeft = [
   {name:'Deckenlicht',  icon:'light', on:false},
   {name:'Stehlampe',    icon:'light', on:true},
-  {name:'Steckdose',    icon:'power', on:false},
+  {name:'Steckdose',    icon:'power', on:false, unavailable:true},
   {name:'Lüfter',       icon:'fan',   on:true},
   {name:'Fernseher',    icon:'tv',    on:false},
   {name:'Heizung',      icon:'heat',  on:true}
@@ -91,15 +99,20 @@ const demosRight = [
 ];
 
 function swHtml(d, right){
-  return `<button class="sw ${d.on?'on':''} ${right?'right':''}" onclick="toggleSw(this)">
+  return `<button class="sw ${d.on?'on':''} ${right?'right':''} ${d.unavailable?'unavailable':''}"
+    onclick="toggleSw(this)">
     <span class="sw-icon">${icons[d.icon]}</span>
-    <span class="sw-label">${d.name}</span>
+    <span class="sw-sep"></span>
+    <span class="sw-text"><span class="sw-label">${d.name}</span></span>
   </button>`;
 }
 document.getElementById('grid-left').innerHTML  = demosLeft.map(d => swHtml(d,false)).join('');
 document.getElementById('grid-right').innerHTML = demosRight.map(d => swHtml(d,true)).join('');
 
-function toggleSw(el){ el.classList.toggle('on'); }
+function toggleSw(el){
+  if(el.classList.contains('unavailable')) return;
+  el.classList.toggle('on');
+}
 </script>
 </body>
 </html>

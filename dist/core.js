@@ -12,6 +12,7 @@ function amEscape(value) {
 
 const amDefaultIcons = {
   switch: 'mdi:toggle-switch',
+  input_boolean: 'mdi:toggle-switch',
   light: 'mdi:lightbulb',
   fan: 'mdi:fan',
   climate: 'mdi:thermostat',
@@ -26,14 +27,16 @@ function amDefaultIcon(domain) {
   return amDefaultIcons[domain] || 'mdi:help';
 }
 
-function amFormatNumber(value) {
+function amFormatNumber(value, precision = 2) {
   if (value === undefined || value === null || value === '') return String(value ?? '');
   const number = Number(value);
-  return Number.isFinite(number) ? number.toFixed(2) : String(value);
+  const parsedPrecision = precision === undefined || precision === null ? NaN : Number(precision);
+  const digits = Number.isInteger(parsedPrecision) && parsedPrecision >= 0 ? parsedPrecision : 2;
+  return Number.isFinite(number) ? number.toFixed(digits) : String(value);
 }
 
-function amFormatValue(value, unit = '') {
-  const formatted = amFormatNumber(value);
+function amFormatValue(value, unit = '', precision = 2) {
+  const formatted = amFormatNumber(value, precision);
   return unit ? `${formatted} ${unit}`.trim() : formatted;
 }
 
@@ -47,7 +50,15 @@ function amInfo(card) {
   const name = entity.name || attrs.friendly_name || entity.entity_id;
   const configuredIcon = entity.icon || attrs.icon;
   const icon = configuredIcon && configuredIcon !== 'mdi:help' ? configuredIcon : amDefaultIcon(domain);
-  return { entity, state, domain, attrs, active, unavailable, name, icon };
+  const registryEntity = card._hass.entities?.[entity.entity_id] || entity;
+  const displayPrecision = registryEntity.display_precision
+    ?? entity.display_precision
+    ?? attrs.display_precision
+    ?? registryEntity.options?.display_precision
+    ?? entity.options?.display_precision
+    ?? registryEntity.sensor?.display_precision
+    ?? entity.sensor?.display_precision;
+  return { entity, state, domain, attrs, active, unavailable, name, icon, displayPrecision };
 }
 
 function amDispatch(card, tapAction) {

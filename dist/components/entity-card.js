@@ -27,14 +27,14 @@ class AmLcarsEntityCard extends HTMLElement {
 
   _render() {
     if (!this._config || !this._hass) return;
-    const { state, domain, active, unavailable, name, icon, attrs } = amInfo(this);
+    const { state, domain, active, unavailable, name, icon, attrs, displayPrecision } = amInfo(this);
     const readOnly = ['sensor', 'binary_sensor'].includes(domain);
     const unit = attrs.unit_of_measurement || '';
     let value = state?.state || 'unknown';
-    if (['switch', 'light', 'fan', 'binary_sensor'].includes(domain)) value = active ? 'EIN' : 'AUS';
+    if (['switch', 'light', 'fan', 'input_boolean', 'binary_sensor'].includes(domain)) value = active ? 'EIN' : 'AUS';
     if (domain === 'lock') value = state?.state === 'locked' ? 'VERSCHLOSSEN' : 'AUFGESCHLOSSEN';
-    if (!['switch', 'light', 'fan', 'binary_sensor', 'lock'].includes(domain)) {
-      value = amFormatValue(value, unit);
+    if (!['switch', 'light', 'fan', 'input_boolean', 'binary_sensor', 'lock'].includes(domain)) {
+      value = amFormatValue(value, unit, displayPrecision);
     }
     amRender(this, `
       <div class="am-entity ${active ? 'active' : ''} ${readOnly ? 'readonly' : ''} ${unavailable ? 'unavailable' : ''}">
@@ -50,7 +50,7 @@ class AmLcarsEntityCard extends HTMLElement {
   }
 
   _action(domain) {
-    const action = ['switch', 'light', 'fan'].includes(domain) ? 'toggle' : 'more-info';
+    const action = ['switch', 'light', 'fan', 'input_boolean'].includes(domain) ? 'toggle' : 'more-info';
     amDispatch(this, { action });
   }
 }

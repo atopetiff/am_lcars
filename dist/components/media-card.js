@@ -61,7 +61,7 @@ function amMediaHtml(info) {
         <div class="media-volume">
           <div class="media-volume-track"></div>
           <div class="media-volume-thumb"></div>
-          <span class="media-volume-value">${amFormatValue(volume, '%')}</span>
+          <span class="media-volume-value">${amFormatValue(volume, '%', info.displayPrecision)}</span>
           <input type="range" class="media-range" min="0" max="100" step="1" value="${volume}" aria-label="${amEscape(name)}">
         </div>
       </div>
@@ -84,7 +84,7 @@ class AmLcarsMediaCard extends AmLcarsEntityCard {
     range.addEventListener('input', () => {
       const next = Number(range.value);
       root.style.setProperty('--volume', `${next}%`);
-      value.textContent = amFormatValue(next, '%');
+      value.textContent = amFormatValue(next, '%', info.displayPrecision);
     });
     range.addEventListener('change', () => {
       amCallService(this, 'media_player.volume_set', { volume_level: Number(range.value) / 100 });

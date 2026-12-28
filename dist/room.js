@@ -151,7 +151,7 @@ function amCardTagFor(entity, state) {
   const deviceClass = attrs.device_class;
   if (domain === 'light' && attrs.brightness !== undefined && attrs.brightness !== null) return 'am-lcars-slider-card';
   if (domain === 'fan' && attrs.percentage !== undefined && attrs.percentage !== null) return 'am-lcars-slider-card';
-  if (['switch', 'light', 'fan'].includes(domain)) return 'am-lcars-switch-card';
+  if (['switch', 'light', 'fan', 'input_boolean'].includes(domain)) return 'am-lcars-switch-card';
   if (domain === 'climate') return 'am-lcars-climate-card';
   if (domain === 'cover') return 'am-lcars-cover-card';
   if (domain === 'lock') return 'am-lcars-lock-card';

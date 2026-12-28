@@ -34,7 +34,7 @@ function amHumidityHtml(info) {
     <div class="humidity-center">
       <div class="humidity-top">
         <div class="humidity-main"><span class="humidity-name">${amEscape(name)}</span></div>
-        <div class="humidity-value"><span class="humidity-value-text">${amEscape(amFormatValue(state?.state || 'unknown', unit))}</span></div>
+        <div class="humidity-value"><span class="humidity-value-text">${amEscape(amFormatValue(state?.state || 'unknown', unit, info.displayPrecision))}</span></div>
       </div>
       <div class="humidity-slider" aria-hidden="true"><div class="humidity-slider-fill"></div><div class="humidity-slider-thumb"></div></div>
     </div>

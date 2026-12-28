@@ -19,7 +19,7 @@ amAddComponentStyles(`
 function amSensorHtml(info) {
   const { unavailable, name, icon, state, attrs } = info;
   const unit = attrs.unit_of_measurement || '';
-  const value = amFormatValue(state?.state || 'unknown', unit);
+  const value = amFormatValue(state?.state || 'unknown', unit, info.displayPrecision);
   return `<div class="sensor ${unavailable ? 'unavailable' : ''}">
     <div class="sensor-main">
       <button class="sensor-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>

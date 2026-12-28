@@ -33,7 +33,7 @@ function amSliderHtml(info) {
       <div class="slider-track"></div>
       <div class="slider-thumb"></div>
       <input type="range" class="slider-range" min="0" max="100" step="1" value="${value}" aria-label="${amEscape(name)}">
-      <input type="number" class="slider-value" min="0" max="100" step="1" value="${amFormatNumber(value)}" aria-label="${amEscape(name)}">
+      <input type="number" class="slider-value" min="0" max="100" step="1" value="${amFormatNumber(value, info.displayPrecision)}" aria-label="${amEscape(name)}">
     </div>
   </div>`;
 }
@@ -51,7 +51,7 @@ class AmLcarsSliderCard extends AmLcarsEntityCard {
       const next = Math.max(0, Math.min(100, Number(value) || 0));
       root.style.setProperty('--value', `${next}%`);
       range.value = next;
-      number.value = amFormatNumber(next);
+      number.value = amFormatNumber(next, info.displayPrecision);
       if (call) {
         const serviceValue = Math.round(next);
         amCallService(this, isLight ? 'light.turn_on' : 'fan.set_percentage',

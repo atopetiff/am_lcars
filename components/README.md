@@ -1,0 +1,7 @@
+# Component Mockups
+
+Jede Komponente hat ein eigenes Mockup und eine eigene Spec.
+
+| Komponente | Mockup | Spec |
+|---|---|---|
+| Switch | [switch.html](switch.html) | [spec/components/switch](../spec/README.md#komponenten) |

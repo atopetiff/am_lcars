@@ -24,7 +24,9 @@ Eigenständige Web-App (HTML/JS) für Home Assistant im **LCARS-Look (Star Trek 
 
 ## Requirements
 
-Atomic Requirements: [`spec/`](spec/).
+Atomic Requirements, gruppiert nach Dashboard, Design und Komponenten: [`spec/`](spec/).
+
+Component Mockups: [`components/`](components/).
 
 ## Status
 

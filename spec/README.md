@@ -1,22 +1,30 @@
 # Atomic Specification
 
-Jede Datei enthält eine einzelne, später umsetzbare Anforderung.
+Gruppiert nach Dashboard, globalem Design und Komponenten.
 
-| Datei | Anforderung |
-|---|---|
-| [dashboard-goal.md](dashboard-goal.md) | Dashboard-Ziel |
-| [dashboard-overview.md](dashboard-overview.md) | Hausübersicht |
-| [room-views.md](room-views.md) | Vier Raumansichten |
-| [entity-loading.md](entity-loading.md) | Entitäten über Area und Labels |
-| [statistics.md](statistics.md) | Historie-Anzeige |
-| [design-css.md](design-css.md) | Rendering mit CSS |
-| [ha-icons.md](ha-icons.md) | Icons von Home Assistant |
-| [control-text-black.md](control-text-black.md) | Schwarze Texte und Icons in Bedienelementen |
-| [switch-height.md](switch-height.md) | Schalter-Höhe |
-| [switch-icon-segment.md](switch-icon-segment.md) | Icon-Segment |
-| [switch-label.md](switch-label.md) | Entitätsname |
-| [switch-separator.md](switch-separator.md) | Schwarzer Trennbalken |
-| [switch-colors.md](switch-colors.md) | Zwei Farben |
-| [switch-icon-background.md](switch-icon-background.md) | Icon-Hintergrund |
-| [switch-text-background.md](switch-text-background.md) | Text-Hintergrund |
-| [switch-unavailable.md](switch-unavailable.md) | Nicht verfügbar |
+## Dashboard
+
+- [Ziel](dashboard/goal.md)
+- [Hausübersicht](dashboard/overview.md)
+- [Raumansichten](dashboard/room-views.md)
+- [Entitäten-Laden](dashboard/entity-loading.md)
+- [Statistik](dashboard/statistics.md)
+
+## Design
+
+- [CSS-Rendering](design/css-rendering.md)
+- [Home-Assistant-Icons](design/ha-icons.md)
+- [Schwarze Texte und Icons in Bedienelementen](design/control-text-black.md)
+
+## Komponenten
+
+### Switch
+
+- [Höhe](components/switch/height.md)
+- [Icon-Segment](components/switch/icon-segment.md)
+- [Entitätsname](components/switch/label.md)
+- [Trennbalken](components/switch/separator.md)
+- [Farben](components/switch/colors.md)
+- [Icon-Hintergrund](components/switch/icon-background.md)
+- [Text-Hintergrund](components/switch/text-background.md)
+- [Nicht verfügbar](components/switch/unavailable.md)

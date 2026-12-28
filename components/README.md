@@ -12,3 +12,5 @@ Jede Komponente hat ein eigenes Mockup und eine eigene Spec.
 | Media | [media.html](media.html) | [spec/components/media](../spec/README.md#media) |
 | Sensor | [sensor.html](sensor.html) | [spec/components/sensor](../spec/README.md#sensor) |
 | Temperature | [temperature.html](temperature.html) | [spec/components/temperature](../spec/README.md#temperature) |
+| Humidity | [humidity.html](humidity.html) | [spec/components/humidity](../spec/README.md#humidity) |
+| Humidity ohne Caps | [humidity-no-caps.html](humidity-no-caps.html) | [spec/components/humidity-no-caps](../spec/README.md#humidity-ohne-caps) |

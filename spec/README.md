@@ -104,3 +104,20 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Farbbezug](components/temperature/color-target.md)
 - [Typografie](components/temperature/typography.md)
 - [Icon-Klick](components/temperature/icon-click.md)
+
+### Humidity
+
+- [Basis](components/humidity/basis.md)
+- [Layout](components/humidity/layout.md)
+- [Slider](components/humidity/slider.md)
+- [Farbskala](components/humidity/scale.md)
+- [Farbbezug](components/humidity/color-target.md)
+- [Icon-Klick](components/humidity/icon-click.md)
+
+### Humidity ohne Caps
+
+- [Basis](components/humidity-no-caps/basis.md)
+- [Layout](components/humidity-no-caps/layout.md)
+- [Slider](components/humidity-no-caps/slider.md)
+- [Farben](components/humidity-no-caps/colors.md)
+- [Icon-Klick](components/humidity-no-caps/icon-click.md)

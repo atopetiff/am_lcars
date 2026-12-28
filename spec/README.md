@@ -91,6 +91,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 
 - [Basis](components/sensor/basis.md)
 - [Layout](components/sensor/layout.md)
+- [Ausrichtung](components/sensor/alignment.md)
 - [Nur Anzeige](components/sensor/read-only.md)
 - [Farben](components/sensor/colors.md)
 - [Icon-Klick](components/sensor/icon-click.md)

@@ -29,7 +29,7 @@
   .item{margin-bottom:8px;}
   .entity-id{color:var(--tan);font-size:12px;margin-top:4px;letter-spacing:1px;}
   .slider{position:relative;display:flex;align-items:stretch;width:420px;height:45px;
-    border-radius:22.5px;overflow:hidden;background:#000;color:#000;
+    border-radius:22.5px 0 0 22.5px;overflow:hidden;background:#000;color:#000;
     --active:#cc99cc;--inactive:#dda15e;}
   .slider-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
@@ -44,14 +44,14 @@
   .slider-value[type=number]{-moz-appearance:textfield;appearance:textfield;}
   .slider-range{position:absolute;left:12px;right:12px;bottom:2px;width:calc(100% - 24px);
     height:20px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;}
-  .slider-range::-webkit-slider-runnable-track{height:10px;border-radius:999px;
+  .slider-range::-webkit-slider-runnable-track{height:16px;border-radius:0;
     background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
-  .slider-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:20px;
-    margin-top:-5px;border-radius:4px;background:#000;border:0;}
-  .slider-range::-moz-range-track{height:10px;border-radius:999px;
+  .slider-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;
+    margin-top:0;border-radius:0;background:var(--active);border:0;}
+  .slider-range::-moz-range-track{height:16px;border-radius:0;
     background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
-  .slider-range::-moz-range-thumb{width:14px;height:20px;border-radius:4px;background:#000;border:0;}
-  .slider.right{flex-direction:row-reverse;}
+  .slider-range::-moz-range-thumb{width:16px;height:16px;border-radius:0;background:var(--active);border:0;}
+  .slider.right{flex-direction:row-reverse;border-radius:0 22.5px 22.5px 0;}
   .slider,.slider *{color:#000;}
 </style>
 </head>
@@ -65,6 +65,7 @@
   Zahlenwert: <b>oben links im Textfeld</b> — numerische Eingabe, Slider synchron<br>
   Farben: <b>Aktiv Lila #CC99CC</b> / <b>Inaktiv helles Oker #DDA15E</b><br>
   Aktiver Slider-Teil: <b>Aktiv</b> — restlicher Teil: <b>Inaktiv</b><br>
+  Track <b>rechteckig</b>, Thumb <b>quadratisch in Aktiv-Farbe</b>, nur Icon-Seite gerundet<br>
   Icon-Klick: <b>HA More-Info</b> (Demo: Alert) — Texte und Icons immer schwarz<br>
   Demo-Wertebereiche: Helligkeit 0–100, Temperatur 15–30 mit Schritt 0.5
 </div>

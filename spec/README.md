@@ -41,3 +41,5 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Farben](components/slider/colors.md)
 - [Slider-Hintergründe](components/slider/slider-backgrounds.md)
 - [Icon-Klick: More-Info](components/slider/icon-click.md)
+- [Form](components/slider/shape.md)
+- [Referenz](components/slider/reference.md)

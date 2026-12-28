@@ -1,3 +1,6 @@
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService } from '../core.js';
+import { AmLcarsEntityCard } from './entity-card.js';
+
 amAddComponentStyles(`
   .climate{position:relative;display:flex;align-items:stretch;width:540px;height:45px;
     border-radius:22.5px;overflow:hidden;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e;}
@@ -81,3 +84,5 @@ class AmLcarsClimateCard extends AmLcarsEntityCard {
 }
 
 customElements.define('am-lcars-climate-card', AmLcarsClimateCard);
+
+export { AmLcarsClimateCard };

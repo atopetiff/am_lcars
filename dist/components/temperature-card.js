@@ -1,3 +1,6 @@
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForTemp } from '../core.js';
+import { AmLcarsEntityCard } from './entity-card.js';
+
 amAddComponentStyles(`
   .temp-sensor{display:flex;align-items:stretch;gap:0;width:300px;height:30px;}
   .temp-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
@@ -39,3 +42,5 @@ class AmLcarsTemperatureCard extends AmLcarsEntityCard {
 }
 
 customElements.define('am-lcars-temperature-card', AmLcarsTemperatureCard);
+
+export { AmLcarsTemperatureCard };

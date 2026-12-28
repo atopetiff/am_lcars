@@ -1,3 +1,5 @@
+import { amAddComponentStyles, amInfo, amEscape, amDispatch } from '../core.js';
+
 amAddComponentStyles(`
   am-lcars-entity-card{display:block;font-family:'Antonio',monospace,Arial,sans-serif}
   .am-entity{display:flex;align-items:stretch;height:45px;background:var(--inactive,#dda15e);color:#000;border-radius:22.5px;overflow:hidden;cursor:pointer}
@@ -49,3 +51,5 @@ class AmLcarsEntityCard extends HTMLElement {
 }
 
 customElements.define('am-lcars-entity-card', AmLcarsEntityCard);
+
+export { AmLcarsEntityCard };

@@ -1,3 +1,6 @@
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo } from '../core.js';
+import { AmLcarsEntityCard } from './entity-card.js';
+
 amAddComponentStyles(`
   .binary-sensor{display:flex;align-items:stretch;width:300px;height:30px;}
   .binary-main{flex:1;min-width:0;display:flex;align-items:stretch;gap:0;
@@ -47,3 +50,5 @@ class AmLcarsBinaryCard extends AmLcarsEntityCard {
 }
 
 customElements.define('am-lcars-binary-card', AmLcarsBinaryCard);
+
+export { AmLcarsBinaryCard };

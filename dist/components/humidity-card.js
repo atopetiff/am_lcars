@@ -1,3 +1,6 @@
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForHumidity } from '../core.js';
+import { AmLcarsEntityCard } from './entity-card.js';
+
 amAddComponentStyles(`
   .humidity-sensor{width:300px;height:30px;}
   .humidity-sensor.with-caps{display:flex;align-items:stretch;}
@@ -48,3 +51,5 @@ class AmLcarsHumidityCard extends AmLcarsEntityCard {
 }
 
 customElements.define('am-lcars-humidity-card', AmLcarsHumidityCard);
+
+export { AmLcarsHumidityCard };

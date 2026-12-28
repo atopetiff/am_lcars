@@ -1,3 +1,5 @@
+import { amDefaultColors, amEscape } from './core.js';
+
 function amRoomStyles(c) {
   return `
     am-lcars-room{display:block;background:black;overflow:hidden}
@@ -187,3 +189,5 @@ class AmLcarsRoom extends HTMLElement {
 }
 
 customElements.define('am-lcars-room', AmLcarsRoom);
+
+export { AmLcarsRoom, amCardTagFor };

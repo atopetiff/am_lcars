@@ -1,3 +1,6 @@
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService } from '../core.js';
+import { AmLcarsEntityCard } from './entity-card.js';
+
 amAddComponentStyles(`
   .slider{position:relative;display:flex;align-items:stretch;width:420px;height:45px;
     border-radius:22.5px;overflow:hidden;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e;}
@@ -62,3 +65,5 @@ class AmLcarsSliderCard extends AmLcarsEntityCard {
 }
 
 customElements.define('am-lcars-slider-card', AmLcarsSliderCard);
+
+export { AmLcarsSliderCard };

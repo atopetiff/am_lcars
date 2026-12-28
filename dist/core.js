@@ -106,3 +106,17 @@ function amEnsureGlobalStyles() {
   style.textContent = `${amFontFace}\n${amComponentCssParts.join('\n')}\n${amSharedCss}`;
   document.head.appendChild(style);
 }
+
+export {
+  amDefaultColors,
+  amEscape,
+  amInfo,
+  amDispatch,
+  amMoreInfo,
+  amCallService,
+  amBindMoreInfo,
+  amColorForTemp,
+  amColorForHumidity,
+  amAddComponentStyles,
+  amEnsureGlobalStyles
+};

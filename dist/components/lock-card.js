@@ -1,3 +1,6 @@
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService } from '../core.js';
+import { AmLcarsEntityCard } from './entity-card.js';
+
 amAddComponentStyles(`
   .lock{position:relative;display:flex;align-items:stretch;width:300px;height:45px;
     border-radius:22.5px;overflow:hidden;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e;}
@@ -39,3 +42,5 @@ class AmLcarsLockCard extends AmLcarsEntityCard {
 }
 
 customElements.define('am-lcars-lock-card', AmLcarsLockCard);
+
+export { AmLcarsLockCard };

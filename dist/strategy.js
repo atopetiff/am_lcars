@@ -85,6 +85,4 @@ if (!window.customStrategies.some(entry => entry.type === 'am-lcars-strategy')) 
   });
 }
 
-amEnsureGlobalStyles();
-
-export { amCardTagFor, amColorForTemp, amColorForHumidity };
+export { AmLcarsDashboardStrategy };

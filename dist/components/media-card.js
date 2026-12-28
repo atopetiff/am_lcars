@@ -1,3 +1,6 @@
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService } from '../core.js';
+import { AmLcarsEntityCard } from './entity-card.js';
+
 amAddComponentStyles(`
   .media{display:flex;align-items:stretch;width:660px;height:94px;
     border-radius:22.5px 0 0 22.5px;overflow:hidden;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e;}
@@ -90,3 +93,5 @@ class AmLcarsMediaCard extends AmLcarsEntityCard {
 }
 
 customElements.define('am-lcars-media-card', AmLcarsMediaCard);
+
+export { AmLcarsMediaCard };

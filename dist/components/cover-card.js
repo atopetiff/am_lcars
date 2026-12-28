@@ -1,3 +1,6 @@
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService } from '../core.js';
+import { AmLcarsEntityCard } from './entity-card.js';
+
 amAddComponentStyles(`
   .cover{position:relative;display:flex;align-items:stretch;width:360px;height:94px;
     border-radius:22.5px 0 0 22.5px;overflow:hidden;background:#000;color:#000;
@@ -89,3 +92,5 @@ class AmLcarsCoverCard extends AmLcarsEntityCard {
 }
 
 customElements.define('am-lcars-cover-card', AmLcarsCoverCard);
+
+export { AmLcarsCoverCard };

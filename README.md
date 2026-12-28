@@ -28,6 +28,8 @@ Klicke auf **In Home Assistant öffnen** oben in dieser README und bestätige da
 
 `/local/community/am_lcars/am_lcars.js` als `module`.
 
+Die Entry-Datei lädt weitere Module über relative Pfade. Beim manuellen Kopieren müssen daher alle Dateien aus `dist/` einschließlich `dist/components/` nach `www/community/am_lcars/` kopiert werden.
+
 ### Dashboard-Strategy
 
 ```yaml
@@ -61,19 +63,20 @@ strategy:
 
 ## Technik
 
-- Reines HTML/CSS/JS ohne externe Build-Dependencies
-- `dist/am_lcars.js` wird aus den Einzeldateien in `src/` gebündelt
+- Reines HTML/CSS/JS als native ES-Module, keine Build-Tools
+- `dist/am_lcars.js` lädt die Module über relative Pfade wie die Vorlage
 - Anbindung an die Home-Assistant-API (geplant — aktuell Demo-Daten im Mockup)
 - LCARS-Farbschema: Orange `#FF9C00`, Lila, Beige, Schwarz
 
 ## Struktur
 
 - `index.html` — kompletter Mockup auf Basis von `spec/` (in Browser öffnen)
-- `src/components/` — eine Source-Datei pro Komponente
-- `src/room.js` — Raumlayout, Label-Segmente und Domain-Auswahl
-- `src/strategy.js` — Dashboard-Strategy
-- `scripts/build.js` — erzeugt `dist/am_lcars.js` mit `node scripts/build.js`
-- `dist/` — gebündelte HACS-Datei und Antonio-Schrift
+- `dist/am_lcars.js` — Entry/Loader mit relativen Imports
+- `dist/components/` — eine Moduldatei pro Komponente
+- `dist/core.js` — gemeinsame Helpers und Styles
+- `dist/room.js` — Raumlayout, Label-Segmente und Domain-Auswahl
+- `dist/strategy.js` — Dashboard-Strategy
+- `dist/Antonio.woff2` — Antonio-Schrift
 - `hacs.json` — Marketplace-Manifest
 - `COLORS.md` — Farbschemata der Vorlage
 

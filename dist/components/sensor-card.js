@@ -1,3 +1,6 @@
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo } from '../core.js';
+import { AmLcarsEntityCard } from './entity-card.js';
+
 amAddComponentStyles(`
   .sensor{display:flex;align-items:stretch;gap:0;width:300px;height:30px;}
   .sensor-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
@@ -36,3 +39,5 @@ class AmLcarsSensorCard extends AmLcarsEntityCard {
 }
 
 customElements.define('am-lcars-sensor-card', AmLcarsSensorCard);
+
+export { AmLcarsSensorCard };

@@ -84,4 +84,5 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Layout](components/media/layout.md)
 - [Play/Pause](components/media/play-pause.md)
 - [Lautstärke](components/media/volume.md)
+- [Lautstärke-Wert](components/media/volume-value.md)
 - [Farben](components/media/colors.md)

@@ -53,6 +53,8 @@
     background:linear-gradient(to right,var(--active) 0%,var(--active) var(--volume),var(--inactive) var(--volume),var(--inactive) 100%);}
   .media-volume-thumb{position:absolute;top:0;bottom:0;left:calc(var(--volume) - 2px);width:4px;
     background:#000;z-index:1;pointer-events:none;}
+  .media-volume-value{position:absolute;top:2px;left:12px;z-index:3;color:#000;font-size:14px;
+    font-weight:700;letter-spacing:1px;pointer-events:none;}
   .media-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;
     cursor:pointer;z-index:2;outline:none;}
   .media,.media *{color:#000;}
@@ -67,7 +69,7 @@
   Rechts zwei Zeilen mit <b>4px schwarzem Abstand</b><br>
   Oben: Textfläche <b>Titel oben, Interpret — Album unten</b> + <b>Play/Pause 60px rechts gerundet</b><br>  Cover-Klick: <b>HA More-Info</b> (Demo: Alert)<br>
   Unten: Prev/Next je <b>45px</b> + Lautstärke-Slider Rest, <b>kein Extra Icon</b>, rechts gerundet<br>
-  Track volle Höhe — Thumb <b>schwarzer Balken 4px</b> — Aktiv Lila / Inaktiv helles Oker<br>
+  Track volle Höhe — Thumb <b>schwarzer Balken 4px</b> — Aktiv Lila / Inaktiv helles Oker<br>  Lautstärke-Wert: <b>Prozent oben links</b><br>
   Demo-Breite <b>660px</b> — finale Breite responsiv vom Gesamtdesign
 </div>
 <h2>Media Player</h2>
@@ -88,6 +90,7 @@
       <div class="media-volume" id="media-volume" style="--volume:65%">
         <div class="media-volume-track"></div>
         <div class="media-volume-thumb"></div>
+        <span class="media-volume-value" id="media-volume-value"></span>
         <input type="range" class="media-range" id="media-range" min="0" max="100" value="65" oninput="updateVolume(this)">
       </div>
     </div>
@@ -122,6 +125,7 @@ function renderMedia(){
   play.innerHTML = playing ? icons.pause : icons.play;
   document.getElementById('media-range').value = volume;
   document.getElementById('media-volume').style.setProperty('--volume',volume + '%');
+  document.getElementById('media-volume-value').textContent = `${volume} %`;
   document.getElementById('media-entity').textContent = `media.player // ${track.artist} — ${track.title} (${track.album}) // ${playing?'PLAYING':'PAUSED'} // VOL ${volume}%`;
 }
 function togglePlay(){

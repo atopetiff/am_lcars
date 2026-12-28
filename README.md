@@ -1,5 +1,7 @@
 # am_lcars — LCARS Haus Dashboard
 
+[![In Home Assistant öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=atopetiff&repository=am_lcars&category=plugin)
+
 Eigenständige Web-App (HTML/JS) und Home-Assistant-Dashboard-Strategy im **LCARS-Look (Star Trek TNG / Voyager)**.
 
 ## Home Assistant / HACS
@@ -10,6 +12,17 @@ Das Repository ist für den Home-Assistant-Marketplace beziehungsweise HACS pake
 - Strategy und Module in `dist/`
 - Installation nach `www/community/am_lcars/`
 - Mindestversion: Home Assistant `2026.5` (Shortcut-Karte)
+
+### Installation per Button
+
+Klicke auf **In Home Assistant öffnen** oben in dieser README und bestätige das Repository als Custom Repository.
+
+### Manuelle Installation über HACS
+
+1. In Home Assistant **HACS** öffnen.
+2. **Custom repositories** auswählen.
+3. Repository-URL `https://github.com/atopetiff/am_lcars` hinzufügen.
+4. Typ **Dashboard / Plugin** auswählen und installieren.
 
 ### Ressource
 
@@ -22,7 +35,18 @@ strategy:
   type: custom:am-lcars-strategy
 ```
 
-## Ziel
+### Benötigte Home-Assistant-Daten
+
+- Etagen in **Einstellungen → Bereiche & Zonen** anlegen
+- Räume als Areas anlegen und jeder Area die Etage zuweisen
+
+## Aktuelle Strategy
+
+- Startseite mit allen Etagen als Shortcut-Kacheln
+- Klick auf eine Etage öffnet die zugehörige Etagenansicht
+- Etagenansicht listet alle Räume der Etage
+
+## Mockup-Ziel
 
 - **Hausübersicht („Ship Overview")**: Deckplan-artiges Raster aller Räume als Kacheln mit Status (Temperatur, Leistung, aktive Entitäten)
 - **Raum-Detailansicht mit 4 Tabs**:
@@ -53,5 +77,6 @@ Component Mockups: [`components/`](components/).
 
 ## Status
 
+Die initiale Strategy zeigt Etagen und deren Räume.
 Der Mockup basiert auf der Atomic Specification in `spec/`.
 Die Home-Assistant-API-Anbindung folgt später.

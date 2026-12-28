@@ -102,4 +102,5 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Layout](components/temperature/layout.md)
 - [Farbskala](components/temperature/scale.md)
 - [Farbbezug](components/temperature/color-target.md)
+- [Typografie](components/temperature/typography.md)
 - [Icon-Klick](components/temperature/icon-click.md)

@@ -30,3 +30,14 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Nicht verfügbar](components/switch/unavailable.md)
 - [Icon-Klick: More-Info](components/switch/icon-click.md)
 - [Text-Klick: Status umschalten](components/switch/text-click.md)
+
+### Slider
+
+- [Höhe](components/slider/height.md)
+- [Icon-Segment](components/slider/icon-segment.md)
+- [Trennbalken](components/slider/separator.md)
+- [Wert-Position](components/slider/value-position.md)
+- [Numerische Eingabe](components/slider/value-input.md)
+- [Farben](components/slider/colors.md)
+- [Slider-Hintergründe](components/slider/slider-backgrounds.md)
+- [Icon-Klick: More-Info](components/slider/icon-click.md)

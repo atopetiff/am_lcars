@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Component — Slider</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#ff9c00; --peach:#ffcc99; --purple:#cc99cc; --tan:#ccaa99;
+    --blue:#99ccff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);
+    font-family:'Antonio','Arial Narrow',Arial,sans-serif;}
+  body{padding:24px;max-width:1100px;margin:0 auto;}
+  h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;
+    margin:0 0 4px;}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:28px;}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;
+    margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px;}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;
+    text-transform:uppercase;margin-bottom:16px;}
+  .spec b{color:var(--peach);font-weight:400;}
+  .grid{display:flex;flex-wrap:wrap;gap:18px;}
+  .item{margin-bottom:8px;}
+  .entity-id{color:var(--tan);font-size:12px;margin-top:4px;letter-spacing:1px;}
+  .slider{position:relative;display:flex;align-items:stretch;width:420px;height:45px;
+    border-radius:22.5px;overflow:hidden;background:#000;color:#000;
+    --active:#cc99cc;--inactive:#dda15e;}
+  .slider-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
+  .slider-icon svg{width:24px;height:24px;color:#000;}
+  .slider-sep{width:4px;flex-shrink:0;background:#000;}
+  .slider-field{flex:1;position:relative;background:var(--inactive);color:#000;min-width:0;}
+  .slider-value{position:absolute;top:2px;left:12px;width:80px;height:18px;border:0;padding:0;
+    background:transparent;color:#000;font-family:inherit;font-size:16px;font-weight:700;
+    letter-spacing:1px;}
+  .slider-value::-webkit-outer-spin-button,.slider-value::-webkit-inner-spin-button{
+    -webkit-appearance:none;margin:0;}
+  .slider-value[type=number]{-moz-appearance:textfield;appearance:textfield;}
+  .slider-range{position:absolute;left:12px;right:12px;bottom:2px;width:calc(100% - 24px);
+    height:20px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;}
+  .slider-range::-webkit-slider-runnable-track{height:10px;border-radius:999px;
+    background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
+  .slider-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:20px;
+    margin-top:-5px;border-radius:4px;background:#000;border:0;}
+  .slider-range::-moz-range-track{height:10px;border-radius:999px;
+    background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
+  .slider-range::-moz-range-thumb{width:14px;height:20px;border-radius:4px;background:#000;border:0;}
+  .slider.right{flex-direction:row-reverse;}
+  .slider,.slider *{color:#000;}
+</style>
+</head>
+<body>
+<h1>LCARS Component // Slider</h1>
+<div class="subtitle">Komponenten-Mockup // Spec: spec/components/slider</div>
+<h2>Spec</h2>
+<div class="spec">
+  Höhe: <b>45px</b> — Icon-Segment: <b>45px</b>, links (Default) oder rechts<br>
+  Icon-Hintergrund: <b>immer Aktiv</b> — 4px schwarzer Trennbalken<br>
+  Zahlenwert: <b>oben links im Textfeld</b> — numerische Eingabe, Slider synchron<br>
+  Farben: <b>Aktiv Lila #CC99CC</b> / <b>Inaktiv helles Oker #DDA15E</b><br>
+  Aktiver Slider-Teil: <b>Aktiv</b> — restlicher Teil: <b>Inaktiv</b><br>
+  Icon-Klick: <b>HA More-Info</b> (Demo: Alert) — Texte und Icons immer schwarz<br>
+  Demo-Wertebereiche: Helligkeit 0–100, Temperatur 15–30 mit Schritt 0.5
+</div>
+<h2>Slider</h2>
+<div class="grid" id="grid"></div>
+<script>
+const icons = {
+  light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>',
+  heat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 8v8M12 8v8M15 8v8"/></svg>',
+  fan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M12 10V4M13.7 13l5 3M10.3 13l-5 3"/></svg>'
+};
+const demos = [
+  {id:'light.living_ceiling',name:'Helligkeit',icon:'light',min:0,max:100,step:1,value:65},
+  {id:'climate.bed',name:'Temperatur',icon:'heat',min:15,max:30,step:0.5,value:21.5,right:true},
+  {id:'fan.bath',name:'Lüfter',icon:'fan',min:0,max:100,step:1,value:40}
+];
+function sliderHtml(d){
+  const pct = (d.value - d.min) / (d.max - d.min) * 100;
+  return `<div class="item">
+    <div class="slider ${d.right?'right':''}">
+      <button class="slider-icon" onclick="moreInfo('${d.id}')">${icons[d.icon]}</button>
+      <span class="slider-sep"></span>
+      <div class="slider-field">
+        <input type="number" class="slider-value" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.value}" oninput="updateFromNumber(this)">
+        <input type="range" class="slider-range" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.value}" style="--value:${pct}%" oninput="updateFromRange(this)">
+      </div>
+    </div>
+    <div class="entity-id">${d.id} // ${d.name}</div>
+  </div>`;
+}
+function updateFromRange(range){
+  const item = range.closest('.item');
+  item.querySelector('.slider-value').value = range.value;
+  const pct = (range.value - range.min) / (range.max - range.min) * 100;
+  range.style.setProperty('--value',pct + '%');
+}
+function updateFromNumber(number){
+  const item = number.closest('.item');
+  const range = item.querySelector('.slider-range');
+  if(number.value === '') return;
+  let value = Number(number.value);
+  if(Number.isNaN(value)) return;
+  value = Math.min(range.max,Math.max(range.min,value));
+  range.value = value;
+  const pct = (value - range.min) / (range.max - range.min) * 100;
+  range.style.setProperty('--value',pct + '%');
+}
+function moreInfo(id){
+  alert('HA More-Info // ' + id);
+}
+document.getElementById('grid').innerHTML = demos.map(sliderHtml).join('');
+</script>
+</body>
+</html>

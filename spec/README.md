@@ -95,3 +95,11 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Nur Anzeige](components/sensor/read-only.md)
 - [Farben](components/sensor/colors.md)
 - [Icon-Klick](components/sensor/icon-click.md)
+
+### Temperature
+
+- [Basis](components/temperature/basis.md)
+- [Layout](components/temperature/layout.md)
+- [Farbskala](components/temperature/scale.md)
+- [Farbbezug](components/temperature/color-target.md)
+- [Icon-Klick](components/temperature/icon-click.md)

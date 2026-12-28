@@ -2,5 +2,5 @@
   "name": "AM LCARS Strategy",
   "filename": "at_lcars.js",
   "content_in_root": false,
-  "homeassistant": "2021.12.0"
+  "homeassistant": "2026.5.0"
 }

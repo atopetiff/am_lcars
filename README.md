@@ -9,6 +9,7 @@ Das Repository ist für den Home-Assistant-Marketplace beziehungsweise HACS pake
 - `hacs.json` im Repository-Root
 - Strategy und Module in `dist/`
 - Installation nach `www/community/am_lcars/`
+- Mindestversion: Home Assistant `2026.5` (Shortcut-Karte)
 
 ### Ressource
 

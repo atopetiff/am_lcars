@@ -10,6 +10,7 @@ class AmLcarsDashboardStrategy extends HTMLElement {
     const roomPath = area => `room-${area.area_id}`;
     const baseHeightInput = Number(config.base_height_input) || amDefaultBaseHeightInput;
     const baseHeightSensor = Number(config.base_height_sensor) || amDefaultBaseHeightSensor;
+    const absoluteFullscreen = config.absolute_fullscreen ?? true;
     const views = [
       {
         title: 'Etagen',
@@ -65,7 +66,8 @@ class AmLcarsDashboardStrategy extends HTMLElement {
             floor_id: room.floor_id,
             basepath: base,
             base_height_input: baseHeightInput,
-            base_height_sensor: baseHeightSensor
+            base_height_sensor: baseHeightSensor,
+            dashboardConfig: { ...config, absolute_fullscreen: absoluteFullscreen }
           }
         ]
       });

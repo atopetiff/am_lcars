@@ -7,10 +7,14 @@ import {
   amComponentStyles
 } from './core.js';
 
-function amRoomStyles(c) {
+function amRoomStyles(c, absoluteFullscreen = true) {
+  const fullscreen = absoluteFullscreen !== false;
+  const roomWidth = fullscreen ? '100vw' : 'calc(100% - var(--ha-sidebar-width, var(--mdc-drawer-width, 0px)))';
+  const roomMaxHeight = fullscreen ? '100vh' : 'calc(100vh - var(--header-height))';
+  const roomPosition = fullscreen ? 'position:fixed;top:0;left:0;' : '';
   return `
     am-lcars-room{display:block;background:black;overflow:hidden}
-    .room{height:100%;width:100%;max-height:calc(100vh - var(--header-height));margin:0;background:black;
+    .room{height:${roomMaxHeight};width:${roomWidth};max-height:${roomMaxHeight};${roomPosition}margin:0;background:black;
       display:grid;overflow:hidden;
       grid-template-columns:30px 50px 6px 1fr 1fr 6px 24px 20px 4px 10px;
       grid-template-rows:calc(env(safe-area-inset-top) * 0.6) 0.7fr 0.3fr 22px 8px 4px 8px 22px 1.3fr 30px 30px;
@@ -28,7 +32,7 @@ function amRoomStyles(c) {
         "rooms rooms . . . . corner corner corner corner"
         "rooms rooms . buttons buttons . corner corner corner corner";
     }
-    .rooms{grid-area:rooms;background-color:${c.color3}}
+    .rooms{grid-area:rooms;background-color:${c.color3};overflow:hidden}
     .side{grid-area:side;background-color:${c.color2}}
     .corner{grid-area:corner;z-index:1}
     .content{grid-area:content;z-index:90}
@@ -36,13 +40,13 @@ function amRoomStyles(c) {
     .footer{grid-area:footer}
     .header{grid-area:header}
     .title{grid-area:title}
-    .graph{grid-area:graph}
-    .grid{grid-area:grid;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-end;padding:4px;overflow-x:hidden;overflow-y:auto;margin-bottom:-18px;border-radius:0 0 0 25px}
+    .graph{grid-area:graph;overflow:hidden}
+    .grid{grid-area:grid;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-end;padding:4px;overflow-x:hidden;overflow-y:auto;min-height:0;margin-bottom:-18px;border-radius:0 0 0 25px}
     .grid>*{flex-basis:120px;flex-grow:1}
-    .buttons{grid-area:buttons;display:flex;gap:6px}
+    .buttons{grid-area:buttons;display:flex;gap:6px;overflow:hidden}
     .buttons>*{flex-basis:50px;flex-grow:1;flex-shrink:1}
-    .actionborder{grid-area:actionborder;border-top:10px solid ${c.color2};display:flex;flex-direction:column;gap:4px;padding:4px 0}
-    .content{grid-area:content;background-color:black;margin-top:-15px;margin-bottom:-20px;z-index:1;border-top-left-radius:20px;border-bottom-right-radius:20px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+    .actionborder{grid-area:actionborder;border-top:10px solid ${c.color2};display:flex;flex-direction:column;gap:4px;padding:4px 0;overflow-y:auto;min-height:0}
+    .content{grid-area:content;background-color:black;margin-top:-15px;margin-bottom:-20px;z-index:1;border-top-left-radius:20px;border-bottom-right-radius:20px;overflow:auto;min-height:0;display:flex;flex-direction:column;gap:6px}
     .content>.locks,.content>.power,.content>.covers{display:flex;flex-wrap:wrap;gap:6px}
     .content>.locks>*,.content>.power>*,.content>.covers>*{flex-basis:135px;flex-grow:1;flex-shrink:1}
     .content>.climate,.content>.trv,.content>.mediaplayer{display:flex;flex-direction:column;overflow:visible;gap:4px}
@@ -120,7 +124,7 @@ class AmLcarsRoom extends HTMLElement {
   setConfig(config) {
     this._config = config;
     this.config = config;
-    this._dc = config.dashboardConfig || { absolute_fullscreen: false };
+    this._dc = { absolute_fullscreen: true, ...(config.dashboardConfig || {}) };
     this.colors = amDefaultColors;
     this._roomReady = false;
     this._applyHeightConfig();
@@ -149,7 +153,7 @@ class AmLcarsRoom extends HTMLElement {
   _render() {
     if (!this._config || !this._hass) return;
     this._applyHeightConfig();
-    this.innerHTML = `<style>${amRoomStyles(this.colors)}\n${amComponentStyles()}</style>${amRoomHtml(this.config.room)}`;
+    this.innerHTML = `<style>${amRoomStyles(this.colors, this._dc.absolute_fullscreen)}\n${amComponentStyles()}</style>${amRoomHtml(this.config.room)}`;
     this._cards = new Map();
     this._fillSegments();
     this._lastStates = {};

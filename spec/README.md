@@ -11,6 +11,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Statistik](dashboard/statistics.md)
 - [Strategie-Editor](dashboard/editor.md)
 - [Kiosk Mode](dashboard/kiosk.md)
+- [Raumlayout](dashboard/layout.md)
 
 ## Design
 

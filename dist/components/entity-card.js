@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amDispatch, amRender } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amDispatch, amRender, amFormatValue } from '../core.js';
 
 amAddComponentStyles(`
   am-lcars-entity-card{display:block;font-family:'Antonio',monospace,Arial,sans-serif}
@@ -33,7 +33,9 @@ class AmLcarsEntityCard extends HTMLElement {
     let value = state?.state || 'unknown';
     if (['switch', 'light', 'fan', 'binary_sensor'].includes(domain)) value = active ? 'EIN' : 'AUS';
     if (domain === 'lock') value = state?.state === 'locked' ? 'VERSCHLOSSEN' : 'AUFGESCHLOSSEN';
-    if (unit && !['switch', 'light', 'fan', 'binary_sensor', 'lock'].includes(domain)) value = `${value} ${unit}`;
+    if (!['switch', 'light', 'fan', 'binary_sensor', 'lock'].includes(domain)) {
+      value = amFormatValue(value, unit);
+    }
     amRender(this, `
       <div class="am-entity ${active ? 'active' : ''} ${readOnly ? 'readonly' : ''} ${unavailable ? 'unavailable' : ''}">
         <div class="am-icon"><ha-icon icon="${amEscape(icon)}"></ha-icon></div>

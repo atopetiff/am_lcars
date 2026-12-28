@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amRender } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amRender, amFormatValue } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -19,7 +19,7 @@ amAddComponentStyles(`
 function amSensorHtml(info) {
   const { unavailable, name, icon, state, attrs } = info;
   const unit = attrs.unit_of_measurement || '';
-  const value = `${state?.state || 'unknown'} ${unit}`.trim();
+  const value = amFormatValue(state?.state || 'unknown', unit);
   return `<div class="sensor ${unavailable ? 'unavailable' : ''}">
     <div class="sensor-main">
       <button class="sensor-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>

@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amFormatNumber } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -45,9 +45,9 @@ function amClimateHtml(info) {
       <div class="climate-track"></div>
       <div class="climate-thumb"></div>
       <input type="range" class="climate-range" min="${min}" max="${max}" step="${step}" value="${target}" aria-label="${amEscape(name)}">
-      <span class="climate-ist">IST ${actual.toFixed(1)}</span>
+      <span class="climate-ist">IST ${amFormatNumber(actual)}</span>
       <div class="climate-soll-group"><span>SOLL</span>
-        <input type="number" class="climate-soll" min="${min}" max="${max}" step="${step}" value="${target}" aria-label="${amEscape(name)}">
+        <input type="number" class="climate-soll" min="${min}" max="${max}" step="${step}" value="${amFormatNumber(target)}" aria-label="${amEscape(name)}">
       </div>
     </div>
   </div>`;
@@ -69,7 +69,7 @@ class AmLcarsClimateCard extends AmLcarsEntityCard {
       const pct = (next - min) / (max - min) * 100;
       field.style.setProperty('--value', `${pct}%`);
       range.value = next;
-      number.value = next;
+      number.value = amFormatNumber(next);
       if (call) amCallService(this, 'climate.set_temperature', { temperature: next });
     };
     amBindMoreInfo(this, '.climate-icon');

@@ -54,6 +54,7 @@ strategy:
 - Kiosk Mode über `input_boolean.lcars_kiosk` für `hide_header` (Fallback `false`)
 - Absoluter Fullscreen (Standard `true`) mit Sidebar-Breitenberücksichtigung im nicht-fullscreen Modus
 - Responsive Raumlayout mit Graph-/Grid-Scrolling und Breakpoints bei `450px` und `550px`
+- HA-Icon-Fallbacks und numerische Anzeigen mit zwei Nachkommastellen
 - Segmente werden über Labels befüllt (`licht`, `thermostat`, `cover`, `mediaplayer`, `info`, …)
 
 ## Mockup-Ziel

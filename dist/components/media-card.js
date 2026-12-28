@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amFormatValue } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -34,7 +34,7 @@ amAddComponentStyles(`
 function amMediaHtml(info) {
   const { unavailable, name, icon, attrs, state } = info;
   const playing = state?.state === 'playing';
-  const volume = Math.round(Number(attrs.volume_level ?? 0) * 100);
+  const volume = Number(attrs.volume_level ?? 0) * 100;
   const title = attrs.media_title || attrs.friendly_name || name;
   const artist = attrs.media_artist || attrs.media_series_title || attrs.media_channel || '';
   const album = attrs.media_album_name || '';
@@ -61,7 +61,7 @@ function amMediaHtml(info) {
         <div class="media-volume">
           <div class="media-volume-track"></div>
           <div class="media-volume-thumb"></div>
-          <span class="media-volume-value">${volume} %</span>
+          <span class="media-volume-value">${amFormatValue(volume, '%')}</span>
           <input type="range" class="media-range" min="0" max="100" step="1" value="${volume}" aria-label="${amEscape(name)}">
         </div>
       </div>
@@ -84,7 +84,7 @@ class AmLcarsMediaCard extends AmLcarsEntityCard {
     range.addEventListener('input', () => {
       const next = Number(range.value);
       root.style.setProperty('--volume', `${next}%`);
-      value.textContent = `${next} %`;
+      value.textContent = amFormatValue(next, '%');
     });
     range.addEventListener('change', () => {
       amCallService(this, 'media_player.volume_set', { volume_level: Number(range.value) / 100 });

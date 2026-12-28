@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForTemp, amRender } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForTemp, amRender, amFormatValue } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -28,7 +28,7 @@ function amTemperatureHtml(info) {
       <button class="temp-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
       <span class="temp-name">${amEscape(name)}</span>
     </div>
-    <div class="temp-value"><span class="temp-value-text">${amEscape(`${state?.state || 'unknown'} ${unit}`)}</span><div class="temp-value-line"></div></div>
+    <div class="temp-value"><span class="temp-value-text">${amEscape(amFormatValue(state?.state || 'unknown', unit))}</span><div class="temp-value-line"></div></div>
     <div class="temp-cap"></div>
   </div>`;
 }

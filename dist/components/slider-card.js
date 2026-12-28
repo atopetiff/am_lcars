@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender, amFormatNumber } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -24,8 +24,8 @@ function amSliderHtml(info) {
   const { unavailable, name, icon, domain, attrs } = info;
   const isLight = domain === 'light';
   const value = isLight
-    ? Math.round(Number(attrs.brightness || 0) / 255 * 100)
-    : Math.round(Number(attrs.percentage || 0));
+    ? Number(attrs.brightness || 0) / 255 * 100
+    : Number(attrs.percentage || 0);
   return `<div class="slider ${unavailable ? 'unavailable' : ''}" style="--value:${value}%" title="${amEscape(name)}">
     <button class="slider-icon" type="button"><ha-icon icon="${amEscape(icon)}"></ha-icon></button>
     <span class="slider-sep"></span>
@@ -33,7 +33,7 @@ function amSliderHtml(info) {
       <div class="slider-track"></div>
       <div class="slider-thumb"></div>
       <input type="range" class="slider-range" min="0" max="100" step="1" value="${value}" aria-label="${amEscape(name)}">
-      <input type="number" class="slider-value" min="0" max="100" step="1" value="${value}" aria-label="${amEscape(name)}">
+      <input type="number" class="slider-value" min="0" max="100" step="1" value="${amFormatNumber(value)}" aria-label="${amEscape(name)}">
     </div>
   </div>`;
 }
@@ -48,13 +48,14 @@ class AmLcarsSliderCard extends AmLcarsEntityCard {
     const number = root.querySelector('.slider-value');
     const isLight = info.domain === 'light';
     const update = (value, call) => {
-      const next = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+      const next = Math.max(0, Math.min(100, Number(value) || 0));
       root.style.setProperty('--value', `${next}%`);
       range.value = next;
-      number.value = next;
+      number.value = amFormatNumber(next);
       if (call) {
+        const serviceValue = Math.round(next);
         amCallService(this, isLight ? 'light.turn_on' : 'fan.set_percentage',
-          isLight ? { brightness_pct: next } : { percentage: next });
+          isLight ? { brightness_pct: serviceValue } : { percentage: serviceValue });
       }
     };
     amBindMoreInfo(this, '.slider-icon');

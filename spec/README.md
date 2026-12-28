@@ -18,6 +18,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [CSS-Rendering](design/css-rendering.md)
 - [Home-Assistant-Icons](design/ha-icons.md)
 - [Schwarze Texte und Icons in Bedienelementen](design/control-text-black.md)
+- [Wertformatierung](design/value-formatting.md)
 
 ## Komponenten
 

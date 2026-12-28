@@ -10,6 +10,33 @@ function amEscape(value) {
   })[char]);
 }
 
+const amDefaultIcons = {
+  switch: 'mdi:toggle-switch',
+  light: 'mdi:lightbulb',
+  fan: 'mdi:fan',
+  climate: 'mdi:thermostat',
+  cover: 'mdi:roller-shutter',
+  lock: 'mdi:lock',
+  media_player: 'mdi:music-note',
+  sensor: 'mdi:gauge',
+  binary_sensor: 'mdi:toggle-switch'
+};
+
+function amDefaultIcon(domain) {
+  return amDefaultIcons[domain] || 'mdi:help';
+}
+
+function amFormatNumber(value) {
+  if (value === undefined || value === null || value === '') return String(value ?? '');
+  const number = Number(value);
+  return Number.isFinite(number) ? number.toFixed(2) : String(value);
+}
+
+function amFormatValue(value, unit = '') {
+  const formatted = amFormatNumber(value);
+  return unit ? `${formatted} ${unit}`.trim() : formatted;
+}
+
 function amInfo(card) {
   const entity = card._config.entity;
   const state = card._hass.states[entity.entity_id];
@@ -18,7 +45,8 @@ function amInfo(card) {
   const active = ['on', 'playing', 'heat', 'locked', 'open'].includes(state?.state);
   const unavailable = !state || state.state === 'unavailable';
   const name = entity.name || attrs.friendly_name || entity.entity_id;
-  const icon = entity.icon || attrs.icon || 'mdi:help';
+  const configuredIcon = entity.icon || attrs.icon;
+  const icon = configuredIcon && configuredIcon !== 'mdi:help' ? configuredIcon : amDefaultIcon(domain);
   return { entity, state, domain, attrs, active, unavailable, name, icon };
 }
 
@@ -194,6 +222,9 @@ export {
   amDefaultBaseHeightSensor,
   amEscape,
   amInfo,
+  amDefaultIcon,
+  amFormatNumber,
+  amFormatValue,
   amDispatch,
   amMoreInfo,
   amCallService,

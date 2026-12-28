@@ -54,3 +54,14 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Farben](components/climate/colors.md)
 - [Slider-Form](components/climate/slider-shape.md)
 - [Icon-Klick: More-Info](components/climate/icon-click.md)
+
+### Cover
+
+- [Höhe](components/cover/height.md)
+- [Layout](components/cover/layout.md)
+- [Richtung](components/cover/direction.md)
+- [Schließen-Schalter](components/cover/close-switch.md)
+- [Aktionen](components/cover/actions.md)
+- [Slider-Form](components/cover/slider-shape.md)
+- [Farben](components/cover/colors.md)
+- [Icon-Klick: More-Info](components/cover/icon-click.md)

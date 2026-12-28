@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Component — Cover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#ff9c00; --peach:#ffcc99; --purple:#cc99cc; --tan:#ccaa99;
+    --blue:#99ccff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);
+    font-family:'Antonio','Arial Narrow',Arial,sans-serif;}
+  body{padding:24px;max-width:1100px;margin:0 auto;}
+  h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;
+    margin:0 0 4px;}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:28px;}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;
+    margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px;}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;
+    text-transform:uppercase;margin-bottom:16px;}
+  .spec b{color:var(--peach);font-weight:400;}
+  .grid{display:flex;flex-direction:column;gap:18px;}
+  .item{margin-bottom:8px;}
+  .entity-id{color:var(--tan);font-size:12px;margin-top:4px;letter-spacing:1px;}
+  .cover{position:relative;display:flex;align-items:stretch;width:360px;height:94px;
+    border-radius:22.5px 0 0 22.5px;overflow:hidden;background:#000;color:#000;
+    --active:#cc99cc;--inactive:#dda15e;--open:100%;}
+  .cover-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
+  .cover-icon svg{width:24px;height:24px;color:#000;}
+  .cover-sep{width:4px;flex-shrink:0;background:#000;}
+  .cover-close{width:45px;flex-shrink:0;border:0;padding:0;font-family:inherit;font-weight:700;
+    font-size:14px;letter-spacing:1px;cursor:pointer;background:var(--inactive);color:#000;}
+  .cover-close.active{background:var(--active);}
+  .cover-field{flex:1;position:relative;background:var(--inactive);min-width:0;
+    touch-action:none;cursor:ns-resize;}
+  .cover-track{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,var(--inactive) 0%,var(--inactive) var(--open),var(--active) var(--open),var(--active) 100%);}
+  .cover-thumb{position:absolute;left:0;right:0;top:calc(var(--open) - 2px);height:4px;
+    background:#000;z-index:1;pointer-events:none;}
+  .cover-actions{display:flex;flex-direction:column;gap:4px;width:120px;flex-shrink:0;}
+  .cover-action{height:45px;border:0;border-radius:0 22.5px 22.5px 0;background:var(--inactive);
+    color:#000;font-family:inherit;font-weight:700;font-size:14px;letter-spacing:1px;
+    cursor:pointer;text-transform:uppercase;}
+  .cover-action.active{background:var(--active);}
+  .cover,.cover *{color:#000;}
+</style>
+</head>
+<body>
+<h1>LCARS Component // Cover</h1>
+<div class="subtitle">Komponenten-Mockup // Spec: spec/components/cover</div>
+<h2>Spec</h2>
+<div class="spec">
+  Höhe: <b>94px</b> (2 × 45px + 4px) — Icon links, <b>kein Icon rechts</b><br>
+  Links neben Icon: <b>ZU-Schalter</b> — dann vertikaler Slider — rechts gestapelt <b>AUF / SOMMER</b><br>
+  Vertikal von oben nach unten — <b>unten geschlossen = Aktiv</b><br>
+  Track volle Höhe — geschlossener Teil <b>Aktiv</b>, geöffneter Teil <b>Inaktiv</b><br>
+  Thumb: <b>schwarzer horizontaler Balken 4px</b> — rechte Schalter Pill rechts gerundet, 45px, Abstand 4px schwarz<br>
+  Sommermodus: <b>13 % geöffnet (87 % geschlossen)</b> — Icon-Klick: <b>HA More-Info</b> (Demo: Alert)
+</div>
+<h2>Cover</h2>
+<div class="grid" id="grid"></div>
+<script>
+const icons = {
+  cover:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 8h16M4 12h16M4 16h16"/></svg>'
+};
+const demos = [
+  {id:'cover.living',name:'Wohnzimmer',position:0},
+  {id:'cover.bed',name:'Schlafzimmer',position:100},
+  {id:'cover.bath',name:'Bad',position:87}
+];
+function coverHtml(d){
+  const open = 100 - d.position;
+  return `<div class="item">
+    <div class="cover" data-cover="${d.id}" data-name="${d.name}" style="--open:${open}%">
+      <button class="cover-icon" onclick="moreInfo('${d.id}')">${icons.cover}</button>
+      <span class="cover-sep"></span>
+      <button class="cover-close ${d.position===100?'active':''}" onclick="setCoverPosition('${d.id}',100)">ZU</button>
+      <span class="cover-sep"></span>
+      <div class="cover-field" data-cover="${d.id}" onpointerdown="coverPointerDown(event)" onpointermove="coverPointerMove(event)">
+        <div class="cover-track"></div>
+        <div class="cover-thumb"></div>
+      </div>
+      <span class="cover-sep"></span>
+      <div class="cover-actions">
+        <button class="cover-action cover-open ${d.position===0?'active':''}" onclick="setCoverPosition('${d.id}',0)">AUF</button>
+        <button class="cover-action cover-summer ${d.position===87?'active':''}" onclick="setCoverPosition('${d.id}',87)">SOMMER</button>
+      </div>
+    </div>
+    <div class="entity-id">${d.id} // ${d.name} // ${d.position}% GESCHLOSSEN</div>
+  </div>`;
+}
+function setCoverPosition(id,closed){
+  const root = document.querySelector(`.cover[data-cover="${id}"]`);
+  root.style.setProperty('--open',(100 - closed) + '%');
+  root.querySelector('.cover-close').classList.toggle('active',closed === 100);
+  root.querySelector('.cover-open').classList.toggle('active',closed === 0);
+  root.querySelector('.cover-summer').classList.toggle('active',closed === 87);
+  root.closest('.item').querySelector('.entity-id').textContent = `${id} // ${root.dataset.name} // ${closed}% GESCHLOSSEN`;
+}
+function coverFromEvent(field,event){
+  const rect = field.getBoundingClientRect();
+  const ratio = Math.min(1,Math.max(0,(event.clientY - rect.top) / rect.height));
+  const closed = Math.round((1 - ratio) * 100);
+  setCoverPosition(field.dataset.cover,closed);
+}
+function coverPointerDown(event){
+  const field = event.currentTarget;
+  field.setPointerCapture(event.pointerId);
+  coverFromEvent(field,event);
+}
+function coverPointerMove(event){
+  if(event.currentTarget.hasPointerCapture(event.pointerId)) coverFromEvent(event.currentTarget,event);
+}
+function moreInfo(id){
+  alert('HA More-Info // ' + id);
+}
+document.getElementById('grid').innerHTML = demos.map(coverHtml).join('');
+</script>
+</body>
+</html>

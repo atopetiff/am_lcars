@@ -16,3 +16,4 @@ Jede Komponente hat ein eigenes Mockup und eine eigene Spec.
 | Humidity ohne Caps | [humidity-no-caps.html](humidity-no-caps.html) | [spec/components/humidity-no-caps](../spec/README.md#humidity-ohne-caps) |
 | Slider Sensor | [slider-sensor.html](slider-sensor.html) | [spec/components/slider-sensor](../spec/README.md#slider-sensor) |
 | Slider Sensor ohne Caps | [slider-sensor-no-caps.html](slider-sensor-no-caps.html) | [spec/components/slider-sensor-no-caps](../spec/README.md#slider-sensor-ohne-caps) |
+| Binary Sensor | [binary-sensor.html](binary-sensor.html) | [spec/components/binary-sensor](../spec/README.md#binary-sensor) |

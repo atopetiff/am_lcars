@@ -137,3 +137,11 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Slider](components/slider-sensor-no-caps/slider.md)
 - [Farben](components/slider-sensor-no-caps/colors.md)
 - [Icon-Klick](components/slider-sensor-no-caps/icon-click.md)
+
+### Binary Sensor
+
+- [Basis](components/binary-sensor/basis.md)
+- [Layout](components/binary-sensor/layout.md)
+- [Farben](components/binary-sensor/colors.md)
+- [Nur Anzeige](components/binary-sensor/read-only.md)
+- [Icon-Klick](components/binary-sensor/icon-click.md)

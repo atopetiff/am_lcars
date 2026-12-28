@@ -337,14 +337,3 @@ class AtLcarsDashboardStrategy {
 
 // Registriere Custom Element mit dem korrekten Namen
 customElements.define("ll-strategy-dashboard-at-lcars-strategy", AtLcarsDashboardStrategy);
-
-window.customStrategies = window.customStrategies || [];
-if (!window.customStrategies.some(entry => entry.type === 'at-lcars-strategy')) {
-  window.customStrategies.push({
-    type: 'at-lcars-strategy',
-    strategyType: 'dashboard',
-    name: 'AM LCARS Strategy',
-    description: 'LCARS Dashboard für Home Assistant mit Hausübersicht und Raumansichten.',
-    documentationURL: 'https://github.com/atopetiff/am_lcars'
-  });
-}

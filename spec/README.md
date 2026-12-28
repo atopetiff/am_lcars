@@ -9,6 +9,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Raumansichten](dashboard/room-views.md)
 - [Entitäten-Laden](dashboard/entity-loading.md)
 - [Statistik](dashboard/statistics.md)
+- [Strategie-Editor](dashboard/editor.md)
 
 ## Design
 

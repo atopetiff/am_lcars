@@ -2,9 +2,9 @@ import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, 
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
-  .slider{position:relative;display:flex;align-items:stretch;width:420px;height:45px;
-    border-radius:22.5px;overflow:hidden;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e;}
-  .slider-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  .slider{position:relative;display:flex;align-items:stretch;width:420px;height:var(--am-base-height-input,45px);
+    border-radius:var(--am-input-radius,22.5px);overflow:hidden;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e;}
+  .slider-icon{width:var(--am-base-height-input,45px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
   .slider-sep{width:4px;flex-shrink:0;background:#000;}
   .slider-field{flex:1;position:relative;background:var(--inactive);color:#000;min-width:0;}

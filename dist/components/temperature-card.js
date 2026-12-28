@@ -2,10 +2,10 @@ import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForTemp,
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
-  .temp-sensor{display:flex;align-items:stretch;gap:0;width:300px;height:30px;}
+  .temp-sensor{display:flex;align-items:stretch;gap:0;width:300px;height:var(--am-base-height-sensor,30px);}
   .temp-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
-    background:var(--temp);color:#000;border-radius:15px 0 0 15px;padding:0 8px;}
-  .temp-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:var(--temp);color:#000;border-radius:var(--am-sensor-radius,15px) 0 0 var(--am-sensor-radius,15px);padding:0 8px;}
+  .temp-icon{width:var(--am-base-height-sensor,30px);height:var(--am-base-height-sensor,30px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
   .temp-name{color:#000;font-size:12px;font-weight:700;letter-spacing:1px;
     text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -14,7 +14,7 @@ amAddComponentStyles(`
     white-space:nowrap;padding:0 4px;line-height:1;}
   .temp-value-text{align-self:flex-start;display:block;line-height:1;}
   .temp-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:var(--temp);}
-  .temp-cap{width:30px;flex-shrink:0;background:var(--temp);border-radius:0 15px 15px 0;}
+  .temp-cap{width:var(--am-base-height-sensor,30px);flex-shrink:0;background:var(--temp);border-radius:0 var(--am-sensor-radius,15px) var(--am-sensor-radius,15px) 0;}
   .temp-sensor,.temp-sensor *{font-weight:700;}
 `);
 

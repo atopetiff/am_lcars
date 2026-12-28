@@ -1,4 +1,6 @@
 const amDefaultColors = { color1: '#c69', color2: '#cc99cc', color3: '#99f', color4: '#99c' };
+const amDefaultBaseHeightInput = 45;
+const amDefaultBaseHeightSensor = 30;
 const amFontUrl = new URL('./Antonio.woff2', import.meta.url).href;
 const amFontFace = `@font-face{font-family:'Antonio';src:url('${amFontUrl}') format('woff2');font-style:normal;font-display:swap}`;
 
@@ -185,6 +187,8 @@ function amEnsureGlobalStyles() {
 
 export {
   amDefaultColors,
+  amDefaultBaseHeightInput,
+  amDefaultBaseHeightSensor,
   amEscape,
   amInfo,
   amDispatch,

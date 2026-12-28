@@ -1,4 +1,11 @@
-import { amDefaultColors, amEscape, amStateChanged, amComponentStyles } from './core.js';
+import {
+  amDefaultColors,
+  amDefaultBaseHeightInput,
+  amDefaultBaseHeightSensor,
+  amEscape,
+  amStateChanged,
+  amComponentStyles
+} from './core.js';
 
 function amRoomStyles(c) {
   return `
@@ -116,6 +123,18 @@ class AmLcarsRoom extends HTMLElement {
     this._dc = config.dashboardConfig || { absolute_fullscreen: false };
     this.colors = amDefaultColors;
     this._roomReady = false;
+    this._applyHeightConfig();
+  }
+
+  _applyHeightConfig() {
+    if (!this.style) return;
+    const inputHeight = Number(this.config.base_height_input) || amDefaultBaseHeightInput;
+    const sensorHeight = Number(this.config.base_height_sensor) || amDefaultBaseHeightSensor;
+    this.style.setProperty('--am-base-height-input', `${inputHeight}px`);
+    this.style.setProperty('--am-base-height-sensor', `${sensorHeight}px`);
+    this.style.setProperty('--am-double-height-input', `${inputHeight * 2 + 4}px`);
+    this.style.setProperty('--am-input-radius', `${inputHeight / 2}px`);
+    this.style.setProperty('--am-sensor-radius', `${sensorHeight / 2}px`);
   }
 
   set hass(hass) {
@@ -129,6 +148,7 @@ class AmLcarsRoom extends HTMLElement {
 
   _render() {
     if (!this._config || !this._hass) return;
+    this._applyHeightConfig();
     this.innerHTML = `<style>${amRoomStyles(this.colors)}\n${amComponentStyles()}</style>${amRoomHtml(this.config.room)}`;
     this._cards = new Map();
     this._fillSegments();

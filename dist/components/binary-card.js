@@ -2,14 +2,14 @@ import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amRender } from
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
-  .binary-sensor{display:flex;align-items:stretch;width:300px;height:30px;}
+  .binary-sensor{display:flex;align-items:stretch;width:300px;height:var(--am-base-height-sensor,30px);}
   .binary-main{flex:1;min-width:0;display:flex;align-items:stretch;gap:0;
-    background:var(--state);border-radius:15px 0 0 15px;}
+    background:var(--state);border-radius:var(--am-sensor-radius,15px) 0 0 var(--am-sensor-radius,15px);}
   .binary-label{display:flex;align-items:center;gap:8px;flex-shrink:0;
-    background:var(--active);color:#000;padding:0 8px;border-radius:15px 0 0 15px;}
+    background:var(--active);color:#000;padding:0 8px;border-radius:var(--am-sensor-radius,15px) 0 0 var(--am-sensor-radius,15px);}
   .binary-separator{width:4px;flex-shrink:0;background:#000;}
   .binary-free{flex:1;min-width:0;background:var(--state);}
-  .binary-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  .binary-icon{width:var(--am-base-height-sensor,30px);height:var(--am-base-height-sensor,30px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
   .binary-name{color:#000;font-size:12px;font-weight:700;letter-spacing:1px;
     text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -18,7 +18,7 @@ amAddComponentStyles(`
     white-space:nowrap;padding:0 4px;line-height:1;}
   .binary-value-text{align-self:flex-start;display:block;line-height:1;}
   .binary-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:var(--state);}
-  .binary-cap{width:30px;flex-shrink:0;background:var(--state);border-radius:0 15px 15px 0;}
+  .binary-cap{width:var(--am-base-height-sensor,30px);flex-shrink:0;background:var(--state);border-radius:0 var(--am-sensor-radius,15px) var(--am-sensor-radius,15px) 0;}
   .binary-sensor,.binary-sensor *{font-weight:700;}
 `);
 

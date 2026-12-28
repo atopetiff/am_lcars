@@ -50,6 +50,7 @@ strategy:
 - Jeder Raum öffnet eine eigene Raumseite
 - Raum-Control-View mit wiederverwendbaren Entity-Karten
 - Feingranulare Updates: nur geänderte Entity-Karten und deren geänderte DOM-Werte
+- Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`) und `base_height_sensor` (Standard `30px`)
 - Segmente werden über Labels befüllt (`licht`, `thermostat`, `cover`, `mediaplayer`, `info`, …)
 
 ## Mockup-Ziel

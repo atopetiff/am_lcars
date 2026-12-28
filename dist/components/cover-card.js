@@ -2,13 +2,13 @@ import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, 
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
-  .cover{position:relative;display:flex;align-items:stretch;width:360px;height:94px;
-    border-radius:22.5px 0 0 22.5px;overflow:hidden;background:#000;color:#000;
+  .cover{position:relative;display:flex;align-items:stretch;width:360px;height:var(--am-double-height-input,94px);
+    border-radius:var(--am-input-radius,22.5px) 0 0 var(--am-input-radius,22.5px);overflow:hidden;background:#000;color:#000;
     --active:#cc99cc;--inactive:#dda15e;--closed:0%;}
-  .cover-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  .cover-icon{width:var(--am-base-height-input,45px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
   .cover-sep{width:4px;flex-shrink:0;background:#000;}
-  .cover-close{width:45px;flex-shrink:0;border:0;padding:0;font-family:inherit;font-weight:700;
+  .cover-close{width:var(--am-base-height-input,45px);flex-shrink:0;border:0;padding:0;font-family:inherit;font-weight:700;
     font-size:14px;letter-spacing:1px;cursor:pointer;background:var(--inactive);color:#000;}
   .cover-close.active{background:var(--active);}
   .cover-field{flex:1;position:relative;background:var(--inactive);min-width:0;touch-action:none;cursor:ns-resize;}
@@ -18,7 +18,7 @@ amAddComponentStyles(`
     background:#000;z-index:1;pointer-events:none;}
   .cover-thumb.hidden{display:none;}
   .cover-actions{display:flex;flex-direction:column;gap:4px;width:120px;flex-shrink:0;}
-  .cover-action{height:45px;border:0;border-radius:0 22.5px 22.5px 0;background:var(--inactive);
+  .cover-action{height:var(--am-base-height-input,45px);border:0;border-radius:0 var(--am-input-radius,22.5px) var(--am-input-radius,22.5px) 0;background:var(--inactive);
     color:#000;font-family:inherit;font-weight:700;font-size:14px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;}
   .cover-action.active{background:var(--active);}
   .cover,.cover *{color:#000;}

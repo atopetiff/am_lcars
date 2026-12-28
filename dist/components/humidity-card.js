@@ -2,12 +2,12 @@ import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForHumid
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
-  .humidity-sensor{width:300px;height:30px;}
+  .humidity-sensor{width:300px;height:var(--am-base-height-sensor,30px);}
   .humidity-sensor.with-caps{display:flex;align-items:stretch;}
-  .humidity-sensor.with-caps .humidity-icon{width:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-    border:0;padding:0;background:var(--humidity);color:#000;cursor:pointer;border-radius:15px 0 0 15px;}
+  .humidity-sensor.with-caps .humidity-icon{width:var(--am-base-height-sensor,30px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;background:var(--humidity);color:#000;cursor:pointer;border-radius:var(--am-sensor-radius,15px) 0 0 var(--am-sensor-radius,15px);}
   .humidity-center{flex:1;min-width:0;display:flex;flex-direction:column;background:#000;}
-  .humidity-top{display:flex;align-items:stretch;gap:0;width:100%;height:24px;}
+  .humidity-top{display:flex;align-items:stretch;gap:0;width:100%;height:calc(var(--am-base-height-sensor,30px) - 6px);}
   .humidity-sensor.with-caps .humidity-main{flex:1;min-width:0;display:flex;align-items:center;
     background:#000;color:#fff;padding:0 8px;}
   .humidity-name{color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;
@@ -16,7 +16,7 @@ amAddComponentStyles(`
     background:#000;color:var(--humidity);font-size:16px;font-weight:700;letter-spacing:1px;
     white-space:nowrap;padding:0 4px;line-height:1;}
   .humidity-value-text{align-self:flex-start;display:block;line-height:1;}
-  .humidity-cap{width:30px;flex-shrink:0;background:var(--humidity);border-radius:0 15px 15px 0;}
+  .humidity-cap{width:var(--am-base-height-sensor,30px);flex-shrink:0;background:var(--humidity);border-radius:0 var(--am-sensor-radius,15px) var(--am-sensor-radius,15px) 0;}
   .humidity-sensor.with-caps .humidity-slider{position:relative;width:calc(100% - 8px);height:6px;margin:0 4px;
     background:#333;overflow:hidden;}
   .humidity-slider-fill{position:absolute;left:0;top:0;bottom:0;width:var(--value);background:var(--humidity);}

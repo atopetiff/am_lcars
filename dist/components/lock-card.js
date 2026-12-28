@@ -2,9 +2,9 @@ import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, 
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
-  .lock{position:relative;display:flex;align-items:stretch;width:300px;height:45px;
-    border-radius:22.5px;overflow:hidden;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e;}
-  .lock-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  .lock{position:relative;display:flex;align-items:stretch;width:300px;height:var(--am-base-height-input,45px);
+    border-radius:var(--am-input-radius,22.5px);overflow:hidden;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e;}
+  .lock-icon{width:var(--am-base-height-input,45px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
   .lock-sep{width:4px;flex-shrink:0;background:#000;}
   .lock-toggle,.lock-door{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;

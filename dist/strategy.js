@@ -1,3 +1,5 @@
+import { amDefaultBaseHeightInput, amDefaultBaseHeightSensor } from './core.js';
+
 class AmLcarsDashboardStrategy extends HTMLElement {
   static async generate(config = {}, hass) {
     const floors = Object.values(hass.floors || {}).sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
@@ -6,6 +8,8 @@ class AmLcarsDashboardStrategy extends HTMLElement {
     const base = segment ? `/${segment}` : '/lovelace';
     const floorPath = floor => `floor-${floor.floor_id}`;
     const roomPath = area => `room-${area.area_id}`;
+    const baseHeightInput = Number(config.base_height_input) || amDefaultBaseHeightInput;
+    const baseHeightSensor = Number(config.base_height_sensor) || amDefaultBaseHeightSensor;
     const views = [
       {
         title: 'Etagen',
@@ -59,7 +63,9 @@ class AmLcarsDashboardStrategy extends HTMLElement {
             room: room.name,
             area_id: room.area_id,
             floor_id: room.floor_id,
-            basepath: base
+            basepath: base,
+            base_height_input: baseHeightInput,
+            base_height_sensor: baseHeightSensor
           }
         ]
       });
@@ -69,6 +75,12 @@ class AmLcarsDashboardStrategy extends HTMLElement {
       title: config.title || 'LCARS',
       views
     };
+  }
+
+  static async getConfigElement() {
+    await import('./strategy-editor.js');
+    await customElements.whenDefined('am-lcars-strategy-editor');
+    return document.createElement('am-lcars-strategy-editor');
   }
 }
 

@@ -1,4 +1,4 @@
-import { amDefaultColors, amEscape, amStateChanged } from './core.js';
+import { amDefaultColors, amEscape, amStateChanged, amComponentStyles } from './core.js';
 
 function amRoomStyles(c) {
   return `
@@ -129,7 +129,7 @@ class AmLcarsRoom extends HTMLElement {
 
   _render() {
     if (!this._config || !this._hass) return;
-    this.innerHTML = `<style>${amRoomStyles(this.colors)}</style>${amRoomHtml(this.config.room)}`;
+    this.innerHTML = `<style>${amRoomStyles(this.colors)}\n${amComponentStyles()}</style>${amRoomHtml(this.config.room)}`;
     this._cards = new Map();
     this._fillSegments();
     this._lastStates = {};

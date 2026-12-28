@@ -171,11 +171,15 @@ const amSharedCss = `
   am-lcars-room .grid>*{height:auto!important}
 `;
 
+function amComponentStyles() {
+  return `${amFontFace}\n${amComponentCssParts.join('\n')}\n${amSharedCss}`;
+}
+
 function amEnsureGlobalStyles() {
   if (typeof document === 'undefined' || document.getElementById('am-lcars-global-styles')) return;
   const style = document.createElement('style');
   style.id = 'am-lcars-global-styles';
-  style.textContent = `${amFontFace}\n${amComponentCssParts.join('\n')}\n${amSharedCss}`;
+  style.textContent = amComponentStyles();
   document.head.appendChild(style);
 }
 
@@ -192,5 +196,6 @@ export {
   amColorForTemp,
   amColorForHumidity,
   amAddComponentStyles,
+  amComponentStyles,
   amEnsureGlobalStyles
 };

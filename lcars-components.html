@@ -33,8 +33,8 @@
   .sw{position:relative;display:flex;align-items:stretch;width:300px;height:56px;
     border:none;cursor:pointer;font-family:inherit;padding:0;overflow:hidden;
     border-radius:28px;background:#000;
-    /* Nur 2 Farben pro Schalter: Aktiv / Inaktiv (Platzhalter) */
-    --active:#ff9c00; --inactive:#2b2b2b;}
+    /* Nur 2 Farben pro Schalter: Aktiv = Lila, Inaktiv = Oker */
+    --active:#cc99cc; --inactive:#cc7722;}
   .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
     /* Icon-Teil: Hintergrund IMMER Aktiv-Farbe */
     background:var(--active);color:var(--inactive);}
@@ -61,7 +61,7 @@
 
 <h2>Spec</h2>
 <div class="spec">
-  Nur <b>2 Farben</b> pro Schalter: <b>Aktiv</b> / <b>Inaktiv</b> (Platzhalter: Orange / Dunkelgrau)<br>
+  Nur <b>2 Farben</b> pro Schalter: <b>Aktiv = Lila #CC99CC</b> / <b>Inaktiv = Oker #CC7722</b><br>
   Icon-Teil: <b>Hintergrund immer Aktiv-Farbe</b>, 45px breit, Position links (Default) oder rechts<br>
   Text-Teil: <b>Inaktiv-Hintergrund bei AUS</b>, <b>Aktiv-Hintergrund bei AN</b>, Name unten rechts<br>
   <b>4px schwarzer Trennbalken</b> zwischen Icon- und Text-Teil<br>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Component — Lock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#ff9c00; --peach:#ffcc99; --purple:#cc99cc; --tan:#ccaa99;
+    --blue:#99ccff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);
+    font-family:'Antonio','Arial Narrow',Arial,sans-serif;}
+  body{padding:24px;max-width:1100px;margin:0 auto;}
+  h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;
+    margin:0 0 4px;}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:28px;}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;
+    margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px;}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;
+    text-transform:uppercase;margin-bottom:16px;}
+  .spec b{color:var(--peach);font-weight:400;}
+  .grid{display:flex;flex-direction:column;gap:18px;}
+  .item{margin-bottom:8px;}
+  .entity-id{color:var(--tan);font-size:12px;margin-top:4px;letter-spacing:1px;}
+  .lock{position:relative;display:flex;align-items:stretch;width:143px;height:45px;
+    border-radius:22.5px;overflow:hidden;background:#000;color:#000;
+    --active:#cc99cc;--inactive:#dda15e;}
+  .lock-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
+  .lock-icon svg{width:24px;height:24px;color:#000;}
+  .lock-sep{width:4px;flex-shrink:0;background:#000;}
+  .lock-toggle,.lock-door{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--inactive);color:#000;}
+  .lock-toggle.locked,.lock-door.open{background:var(--active);}
+  .lock-toggle svg,.lock-door svg{width:24px;height:24px;color:#000;}
+  .lock,.lock *{color:#000;}
+</style>
+</head>
+<body>
+<h1>LCARS Component // Lock</h1>
+<div class="subtitle">Komponenten-Mockup // Spec: spec/components/lock</div>
+<h2>Spec</h2>
+<div class="spec">
+  Basis <b>Switch</b> — Höhe <b>45px</b> — Icon-Segment links <b>45px</b> — <b>kein Textfeld</b><br>
+  <b>4px schwarze Trennbalken</b> — Icon-Hintergrund immer Aktiv<br>
+  Lock-Umschalter: <b>verschlossen = Aktiv</b> / <b>aufgeschlossen = Inaktiv</b><br>
+  Zusätzlicher <b>Tür-Öffnen-Button</b> — Farben: <b>Aktiv Lila #CC99CC</b> / <b>Inaktiv helles Oker #DDA15E</b><br>
+  Icon-Klick: <b>HA More-Info</b> (Demo: Alert) — Texte und Icons immer schwarz
+</div>
+<h2>Lock</h2>
+<div class="grid" id="grid"></div>
+<script>
+const icons = {
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  lockClosed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  lockOpen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg>',
+  door:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V3h12v18M4 21h16"/><circle cx="13" cy="12" r="1"/></svg>'
+};
+const demos = [
+  {id:'lock.living',name:'Wohnzimmer',locked:true,doorOpen:false},
+  {id:'lock.bed',name:'Schlafzimmer',locked:false,doorOpen:true}
+];
+function lockStatus(root){
+  const locked = root.dataset.locked === 'true';
+  const open = root.dataset.doorOpen === 'true';
+  return `${root.dataset.lock} // ${root.dataset.name} // ${locked?'VERSCHLOSSEN':'AUFGESCHLOSSEN'}${open?' // TÜR OFFEN':''}`;
+}
+function lockHtml(d){
+  return `<div class="item">
+    <div class="lock" data-lock="${d.id}" data-name="${d.name}" data-locked="${d.locked}" data-door-open="${d.doorOpen}">
+      <button class="lock-icon" onclick="moreInfo('${d.id}')">${icons.lock}</button>
+      <span class="lock-sep"></span>
+      <button class="lock-toggle ${d.locked?'locked':''}" onclick="toggleLock('${d.id}')">${d.locked?icons.lockClosed:icons.lockOpen}</button>
+      <span class="lock-sep"></span>
+      <button class="lock-door ${d.doorOpen?'open':''}" onclick="openDoor('${d.id}')">${icons.door}</button>
+    </div>
+    <div class="entity-id">${d.id} // ${d.name} // ${d.locked?'VERSCHLOSSEN':'AUFGESCHLOSSEN'}${d.doorOpen?' // TÜR OFFEN':''}</div>
+  </div>`;
+}
+function updateLockStatus(root){
+  root.closest('.item').querySelector('.entity-id').textContent = lockStatus(root);
+}
+function toggleLock(id){
+  const root = document.querySelector(`.lock[data-lock="${id}"]`);
+  const locked = root.dataset.locked !== 'true';
+  root.dataset.locked = String(locked);
+  const button = root.querySelector('.lock-toggle');
+  button.classList.toggle('locked',locked);
+  button.innerHTML = locked ? icons.lockClosed : icons.lockOpen;
+  updateLockStatus(root);
+}
+function openDoor(id){
+  const root = document.querySelector(`.lock[data-lock="${id}"]`);
+  root.dataset.doorOpen = 'true';
+  root.querySelector('.lock-door').classList.add('open');
+  updateLockStatus(root);
+}
+function moreInfo(id){
+  alert('HA More-Info // ' + id);
+}
+document.getElementById('grid').innerHTML = demos.map(lockHtml).join('');
+</script>
+</body>
+</html>

@@ -44,7 +44,8 @@ strategy:
 
 - Startseite mit allen Etagen als Shortcut-Kacheln
 - Klick auf eine Etage öffnet die zugehörige Etagenansicht
-- Etagenansicht listet alle Räume der Etage
+- Etagenansicht listet Räume als klickbare Shortcut-Kacheln
+- Jeder Raum öffnet eine eigene Raumseite
 
 ## Mockup-Ziel
 

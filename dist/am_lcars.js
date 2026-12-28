@@ -5,6 +5,7 @@ class AmLcarsDashboardStrategy extends HTMLElement {
     const segment = document.location.pathname.split('/').filter(Boolean)[0];
     const base = segment ? `/${segment}` : '/lovelace';
     const floorPath = floor => `floor-${floor.floor_id}`;
+    const roomPath = area => `room-${area.area_id}`;
     const views = [
       {
         title: 'Etagen',
@@ -32,12 +33,29 @@ class AmLcarsDashboardStrategy extends HTMLElement {
         title: floor.name,
         path: floorPath(floor),
         icon: floor.icon || 'mdi:floor-plan',
+        cards: rooms.length
+          ? rooms.map(room => ({
+              type: 'shortcut',
+              label: room.name,
+              icon: room.icon || 'mdi:door',
+              tap_action: {
+                action: 'navigate',
+                navigation_path: `${base}/${roomPath(room)}`
+              }
+            }))
+          : [{ type: 'markdown', content: 'Keine Räume auf dieser Etage.' }]
+      });
+    }
+
+    for (const room of areas) {
+      views.push({
+        title: room.name,
+        path: roomPath(room),
+        icon: room.icon || 'mdi:door',
         cards: [
           {
             type: 'markdown',
-            content: rooms.length
-              ? rooms.map(room => `- ${room.name}`).join('\n')
-              : 'Keine Räume auf dieser Etage.'
+            content: `Raum-Details für ${room.name} folgen.`
           }
         ]
       });

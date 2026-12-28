@@ -86,3 +86,11 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Lautstärke](components/media/volume.md)
 - [Lautstärke-Wert](components/media/volume-value.md)
 - [Farben](components/media/colors.md)
+
+### Sensor
+
+- [Basis](components/sensor/basis.md)
+- [Layout](components/sensor/layout.md)
+- [Nur Anzeige](components/sensor/read-only.md)
+- [Farben](components/sensor/colors.md)
+- [Icon-Klick](components/sensor/icon-click.md)

@@ -56,7 +56,7 @@
   16–18 Gelb, 18–21 Grün, 21–23 Dunkelgelb, 23–26 Orange, 26–30 Rot,<br>
   30–35 Hellviolett, &gt;=35 Violett</b><br>
   Text oben am Element — Strich unten am Elementende — Strich links/rechts <b>4px</b><br>
-  Demo-Breite <b>300px</b> — finale Breite responsiv
+  Demo-Beispiele decken <b>alle Skalenbereiche</b> ab<br>  Demo-Breite <b>300px</b> — finale Breite responsiv
 </div>
 <h2>Temperature</h2>
 <div class="grid" id="grid"></div>
@@ -80,11 +80,17 @@ const scale = [
 ];
 const demos = [
   {id:'sensor.temp_outside',name:'Außen',temp:-2},
+  {id:'sensor.temp_cellar',name:'Keller',temp:2},
   {id:'sensor.temp_living',name:'Wohnzimmer',temp:7},
-  {id:'sensor.temp_kitchen',name:'Küche',temp:15},
-  {id:'sensor.temp_bed',name:'Schlafzimmer',temp:20},
-  {id:'sensor.temp_bath',name:'Bad',temp:28},
-  {id:'sensor.temp_roof',name:'Dach',temp:38}
+  {id:'sensor.temp_kitchen',name:'Küche',temp:12},
+  {id:'sensor.temp_office',name:'Büro',temp:15},
+  {id:'sensor.temp_bed',name:'Schlafzimmer',temp:17},
+  {id:'sensor.temp_bath',name:'Bad',temp:20},
+  {id:'sensor.temp_roof',name:'Dach',temp:22},
+  {id:'sensor.temp_garage',name:'Garage',temp:24},
+  {id:'sensor.temp_terrace',name:'Terrasse',temp:28},
+  {id:'sensor.temp_conservatory',name:'Wintergarten',temp:33},
+  {id:'sensor.temp_sauna',name:'Sauna',temp:38}
 ];
 function colorForTemp(temp){
   for(const entry of scale){

@@ -1,5 +1,5 @@
 # Temperatur-Farbbezug
 
 - Temperaturfarbe auf linkem Block, Cap, Wert-Text und Strich.
-- Blocktext und Icon: Kontrast automatisch schwarz auf hellen Farben, weiß auf dunklen Farben.
+- Blocktext und Icon immer schwarz.
 - Wert-Text auf Schwarz in Temperaturfarbe.

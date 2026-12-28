@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Component — Media Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#ff9c00; --peach:#ffcc99; --purple:#cc99cc; --tan:#ccaa99;
+    --blue:#99ccff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);
+    font-family:'Antonio','Arial Narrow',Arial,sans-serif;}
+  body{padding:24px;max-width:1100px;margin:0 auto;}
+  h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;
+    margin:0 0 4px;}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:28px;}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;
+    margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px;}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;
+    text-transform:uppercase;margin-bottom:16px;}
+  .spec b{color:var(--peach);font-weight:400;}
+  .entity-id{color:var(--tan);font-size:12px;margin-top:8px;letter-spacing:1px;}
+  .media{display:flex;align-items:stretch;width:660px;height:94px;
+    border-radius:22.5px 0 0 22.5px;overflow:hidden;background:#000;color:#000;
+    --active:#cc99cc;--inactive:#dda15e;}
+  .media-cover{width:94px;height:94px;flex-shrink:0;border:0;padding:0;font-family:inherit;cursor:pointer;border-radius:22.5px 0 0 22.5px;
+    display:flex;align-items:center;justify-content:center;color:#000;font-size:18px;
+    font-weight:700;letter-spacing:2px;}
+  .media-sep{width:4px;flex-shrink:0;background:#000;}
+  .media-right{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .media-row{display:flex;gap:4px;height:45px;min-width:0;}
+  .media-text{flex:1;min-width:0;background:var(--inactive);color:#000;padding:3px 12px;
+    display:flex;flex-direction:column;justify-content:center;}
+  .media-artist{font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+  .media-album{font-size:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .media-play{width:60px;flex-shrink:0;border:0;border-radius:0 22.5px 22.5px 0;
+    background:var(--inactive);color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .media-play.playing{background:var(--active);}
+  .media-play svg{width:24px;height:24px;color:#000;}
+  .media-prev,.media-next{width:45px;flex-shrink:0;border:0;background:var(--inactive);
+    color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .media-prev svg,.media-next svg{width:24px;height:24px;color:#000;}
+  .media-volume{flex:1;position:relative;min-width:0;background:var(--inactive);
+    border-radius:0 22.5px 22.5px 0;overflow:hidden;}
+  .media-volume-track{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to right,var(--active) 0%,var(--active) var(--volume),var(--inactive) var(--volume),var(--inactive) 100%);}
+  .media-volume-thumb{position:absolute;top:0;bottom:0;left:calc(var(--volume) - 2px);width:4px;
+    background:#000;z-index:1;pointer-events:none;}
+  .media-volume-value{position:absolute;top:2px;left:12px;z-index:3;color:#000;font-size:14px;
+    font-weight:700;letter-spacing:1px;pointer-events:none;}
+  .media-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;
+    cursor:pointer;z-index:2;outline:none;}
+  .media,.media *{color:#000;}
+</style>
+</head>
+<body>
+<h1>LCARS Component // Media Player</h1>
+<div class="subtitle">Komponenten-Mockup // Spec: spec/components/media</div>
+<h2>Spec</h2>
+<div class="spec">
+  Albumcover <b>94 × 94px</b> ((45 × 2) + 4) statt Icon — Demo-Platzhalter, final HA Entity Picture<br>
+  Rechts zwei Zeilen mit <b>4px schwarzem Abstand</b><br>
+  Oben: Textfläche <b>Titel oben, Interpret — Album unten</b> + <b>Play/Pause 60px rechts gerundet</b><br>  Cover-Klick: <b>HA More-Info</b> (Demo: Alert)<br>
+  Unten: Prev/Next je <b>45px</b> + Lautstärke-Slider Rest, <b>kein Extra Icon</b>, rechts gerundet<br>
+  Track volle Höhe — Thumb <b>schwarzer Balken 4px</b> — Aktiv Lila / Inaktiv helles Oker<br>  Lautstärke-Wert: <b>Prozent oben links</b><br>
+  Demo-Breite <b>660px</b> — finale Breite responsiv vom Gesamtdesign
+</div>
+<h2>Media Player</h2>
+<div class="media" id="media">
+  <button class="media-cover" id="media-cover" onclick="moreInfo('media.player')"></button>
+  <span class="media-sep"></span>
+  <div class="media-right">
+    <div class="media-row">
+      <div class="media-text">
+        <div class="media-album" id="media-title"></div>
+        <div class="media-artist" id="media-sub"></div>
+      </div>
+      <button class="media-play" id="media-play" onclick="togglePlay()"></button>
+    </div>
+    <div class="media-row">
+      <button class="media-prev" onclick="changeTrack(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14L8 12zM5 5v14"/></svg></button>
+      <button class="media-next" onclick="changeTrack(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14l11-7zM19 5v14"/></svg></button>
+      <div class="media-volume" id="media-volume" style="--volume:65%">
+        <div class="media-volume-track"></div>
+        <div class="media-volume-thumb"></div>
+        <span class="media-volume-value" id="media-volume-value"></span>
+        <input type="range" class="media-range" id="media-range" min="0" max="100" value="65" oninput="updateVolume(this)">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="entity-id" id="media-entity"></div>
+<script>
+const tracks = [
+  {artist:'Artist A',title:'Song One',album:'Album One',short:'A1',cover:'linear-gradient(135deg,#cc99cc,#dda15e)'},
+  {artist:'Artist B',title:'Song Two',album:'Album Two',short:'B2',cover:'linear-gradient(135deg,#99ccff,#cc99cc)'},
+  {artist:'Artist C',title:'Song Three',album:'Album Three',short:'C3',cover:'linear-gradient(135deg,#dda15e,#ff9c00)'}
+];
+let trackIndex = 0;
+let playing = true;
+let volume = 65;
+const icons = {
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+};
+function moreInfo(id){
+  alert('HA More-Info // ' + id);
+}
+function renderMedia(){
+  const track = tracks[trackIndex];
+  const cover = document.getElementById('media-cover');
+  cover.style.background = track.cover;
+  cover.textContent = track.short;
+  document.getElementById('media-title').textContent = track.title;
+  document.getElementById('media-sub').textContent = `${track.artist} — ${track.album}`;
+  const play = document.getElementById('media-play');
+  play.classList.toggle('playing',playing);
+  play.innerHTML = playing ? icons.pause : icons.play;
+  document.getElementById('media-range').value = volume;
+  document.getElementById('media-volume').style.setProperty('--volume',volume + '%');
+  document.getElementById('media-volume-value').textContent = `${volume} %`;
+  document.getElementById('media-entity').textContent = `media.player // ${track.artist} — ${track.title} (${track.album}) // ${playing?'PLAYING':'PAUSED'} // VOL ${volume}%`;
+}
+function togglePlay(){
+  playing = !playing;
+  renderMedia();
+}
+function changeTrack(delta){
+  trackIndex = (trackIndex + delta + tracks.length) % tracks.length;
+  renderMedia();
+}
+function updateVolume(range){
+  volume = Number(range.value);
+  renderMedia();
+}
+renderMedia();
+</script>
+</body>
+</html>

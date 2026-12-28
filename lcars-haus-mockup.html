@@ -4,143 +4,192 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LCARS Haus Dashboard — Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --orange:#ff9c00; --amber:#ffb000; --peach:#ffcc99; --purple:#cc99cc;
-    --lavender:#b68bc7; --tan:#ccaa99; --blue:#99ccff; --red:#ff6666;
-    --green:#99ff99; --bg:#000; --line:#2a2a2a;
+    --lavender:#b68bc7; --tan:#ccaa99; --blue:#99ccff; --red:#ff6666; --green:#99ff99;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--peach);
-    font-family:"Helvetica Neue",Arial,sans-serif;}
-  #app{display:grid;grid-template-columns:170px 1fr;gap:10px;padding:10px;min-height:100vh;}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);
+    font-family:'Antonio','Arial Narrow',Arial,sans-serif;}
+  #app{display:grid;grid-template-columns:190px 1fr;grid-template-rows:190px 1fr;
+    gap:10px;padding:10px;min-height:100vh;}
 
-  /* ---------- LCARS linker Balken ---------- */
-  .sidebar{display:flex;flex-direction:column;gap:8px;}
-  .elbow{width:120px;height:120px;border-top:26px solid var(--orange);
-    border-left:26px solid var(--orange);border-radius:70px 0 0 0;margin-bottom:6px;}
-  .side-block{border-radius:26px 0 0 26px;height:30px;display:flex;align-items:center;
-    padding-left:14px;color:#000;font-weight:bold;font-size:13px;letter-spacing:1px;}
+  /* ===== Elbow: Viertelring als Conduit-Bogen (oben links) ===== */
+  .elbow{width:190px;height:190px;background:var(--orange);
+    border-radius:190px 0 0 0;position:relative;}
+  .elbow::after{content:'';position:absolute;width:145px;height:145px;background:#000;
+    border-radius:145px 0 0 0;right:0;bottom:0;}
+
+  /* ===== Linke Spalte: Conduit + Stacked Blocks ===== */
+  .sidecol{display:flex;gap:10px;min-height:0;}
+  .conduit{width:45px;background:var(--orange);border-radius:0 0 0 22px;flex-shrink:0;}
+  .sideblocks{display:flex;flex-direction:column;gap:8px;flex:1;}
+  .side-block{border-radius:17px 0 0 17px;height:34px;display:flex;align-items:center;
+    padding-left:14px;color:#000;font-weight:700;font-size:14px;letter-spacing:1px;}
   .side-block.spacer{flex:1;}
 
-  /* ---------- Kopfzeile ---------- */
-  main{display:flex;flex-direction:column;gap:10px;min-width:0;}
-  .topbar{display:flex;justify-content:space-between;align-items:center;
-    background:var(--tan);color:#000;border-radius:28px;padding:10px 24px;}
-  .topbar .title{font-size:22px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;}
-  .topbar .right{text-align:right;font-size:13px;line-height:1.5;}
-  .topbar .clock{font-size:20px;font-weight:bold;letter-spacing:2px;}
+  /* ===== Kopfzeile: gestapelte Farbbalken ===== */
+  .header{display:flex;flex-direction:column;gap:10px;}
+  .hbar{display:flex;justify-content:space-between;align-items:center;color:#000;}
+  .hbar.small{background:var(--orange);height:45px;padding:0 20px;font-size:14px;
+    font-weight:700;letter-spacing:2px;border-radius:0 22px 22px 0;}
+  .hbar.big{background:var(--peach);height:64px;padding:0 26px;border-radius:32px;}
+  .hbar.big .title{font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;}
+  .hbar.big .clock{font-size:28px;font-weight:700;letter-spacing:2px;}
+  .hbar.thin{background:var(--purple);height:18px;border-radius:9px;}
 
-  /* ---------- Generische LCARS-Elemente ---------- */
-  .btn{border:none;cursor:pointer;font-family:inherit;font-weight:bold;letter-spacing:1px;
-    background:var(--purple);color:#000;border-radius:999px;padding:8px 22px;font-size:13px;}
+  /* ===== Content ===== */
+  main{display:flex;flex-direction:column;gap:10px;min-width:0;}
+  .frame{background:var(--frame,var(--orange));padding:14px;border-radius:0 60px 0 0;}
+  .frame-inner{background:#000;border-radius:0 48px 0 0;padding:16px;}
+  h2.section{color:var(--orange);font-size:20px;letter-spacing:3px;margin:0 0 14px;
+    text-transform:uppercase;font-weight:700;}
+  .muted{color:var(--tan);font-size:14px;letter-spacing:1px;}
+
+  /* ===== Buttons / Chips ===== */
+  .btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;letter-spacing:1px;
+    background:var(--purple);color:#000;border-radius:16px 0 0 16px;padding:6px 20px;
+    font-size:14px;text-transform:uppercase;}
+  .btn.pill{border-radius:999px;}
   .btn.orange{background:var(--orange);} .btn.blue{background:var(--blue);}
   .btn.red{background:var(--red);} .btn.green{background:var(--green);}
-  .btn.tan{background:var(--tan);} .btn.lavender{background:var(--lavender);}
-  .btn.small{padding:4px 14px;font-size:12px;}
-  .btn.dim{opacity:.35;}
+  .btn.tan{background:var(--tan);}
   .chip{display:inline-block;background:var(--lavender);color:#000;border-radius:999px;
-    padding:3px 14px;font-size:12px;font-weight:bold;margin:2px 4px 2px 0;}
-  .panel{background:#000;border:2px solid var(--line);border-radius:0 26px 0 26px;padding:16px;}
-  .panel h2{margin:0 0 12px 0;font-size:16px;letter-spacing:2px;color:var(--orange);
-    text-transform:uppercase;}
-  .muted{color:var(--tan);font-size:13px;}
+    padding:2px 14px;font-size:13px;font-weight:700;margin:3px 6px 3px 0;letter-spacing:1px;}
+  .chip.blue{background:var(--blue);} .chip.tan{background:var(--tan);}
+  .chip.small{font-size:11px;padding:1px 10px;}
 
-  /* ---------- Hausübersicht ---------- */
-  .deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
-  .deck{border:2px solid var(--orange);border-radius:22px 4px 22px 4px;padding:12px;
-    cursor:pointer;background:#000;transition:transform .08s;}
-  .deck:hover{transform:scale(1.02);border-color:var(--peach);}
-  .deck .deckcode{background:var(--purple);color:#000;display:inline-block;
-    border-radius:999px;padding:2px 12px;font-size:11px;font-weight:bold;letter-spacing:1px;}
-  .deck h3{margin:8px 0;color:var(--orange);font-size:19px;letter-spacing:1px;}
-  .deck .row{display:flex;justify-content:space-between;font-size:13px;color:var(--tan);
-    padding:2px 0;}
-  .deck .row b{color:var(--peach);font-weight:normal;}
+  /* ===== Hausübersicht: Deck-Kacheln ===== */
+  .deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:18px 14px;}
+  .deck{border-left:10px solid var(--dc,var(--orange));padding:4px 0 4px 14px;cursor:pointer;}
+  .deck:hover .deck-head{background:var(--peach);}
+  .deck-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .deck-head{display:inline-block;background:var(--dc,var(--orange));color:#000;
+    font-weight:700;letter-spacing:2px;font-size:17px;padding:5px 20px;
+    border-radius:18px 0 0 18px;text-transform:uppercase;}
+  .deck-code{color:var(--tan);font-size:13px;letter-spacing:2px;}
+  .drow{display:flex;justify-content:space-between;font-size:14px;color:var(--tan);
+    padding:3px 0;letter-spacing:1px;}
+  .drow b{color:var(--peach);font-weight:400;}
   .dots{margin-top:8px;}
   .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;}
-  .dot.on{background:var(--green);} .dot.off{background:#333;}
+  .dot.on{background:var(--green);} .dot.off{background:#222;}
 
-  /* ---------- Raumansicht / Tabs ---------- */
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;}
-  .tab{border:none;cursor:pointer;font-family:inherit;font-weight:bold;font-size:13px;
-    letter-spacing:1px;padding:9px 26px;border-radius:999px;background:#221100;color:var(--tan);}
+  /* ===== Raumansicht / Tabs ===== */
+  .roomhead{display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:8px;}
+  .roomhead h1{margin:0;color:var(--orange);font-size:28px;letter-spacing:2px;
+    text-transform:uppercase;}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .tab{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:15px;
+    letter-spacing:2px;padding:8px 26px;background:#141414;color:var(--tan);
+    border-radius:20px 0 0 20px;text-transform:uppercase;}
   .tab.active{background:var(--orange);color:#000;}
-  .roomhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
-  .roomhead h1{margin:0;color:var(--orange);font-size:26px;letter-spacing:2px;}
+  .tab.active[data-tab=config]{background:var(--purple);}
+  .tab.active[data-tab=stats]{background:var(--blue);}
+  .tab.active[data-tab=entities]{background:var(--tan);}
+  .panel{border-left:10px solid var(--tan);padding:6px 0 6px 16px;margin-top:12px;}
 
-  /* ---------- Steuerung ---------- */
-  .ctrl{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);
-    flex-wrap:wrap;}
-  .ctrl .name{min-width:180px;font-size:15px;color:var(--peach);}
-  .ctrl .entity-id{font-size:11px;color:var(--tan);}
-  .ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--orange);}
-  .ctrl .val{min-width:44px;text-align:right;color:var(--amber);font-weight:bold;}
+  /* ===== Steuerung ===== */
+  .ctrl{display:flex;align-items:center;gap:16px;padding:10px 0 10px 14px;
+    border-left:6px solid var(--purple);margin-bottom:8px;flex-wrap:wrap;}
+  .ctrl .name{font-size:17px;color:var(--peach);letter-spacing:1px;}
+  .ctrl .entity-id{font-size:12px;color:var(--tan);}
+  .ctrl input[type=range]{flex:1;min-width:120px;accent-color:var(--orange);}
+  .ctrl .val{min-width:50px;text-align:right;color:var(--amber);font-size:17px;}
 
-  /* ---------- Statistik ---------- */
-  .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  @media(max-width:900px){.charts{grid-template-columns:1fr;}}
-  .chart-title{font-size:13px;color:var(--tan);letter-spacing:1px;margin-bottom:8px;}
-  svg text{fill:var(--tan);font-size:10px;font-family:inherit;}
+  /* ===== Config ===== */
+  .cfg-key{color:var(--tan);font-size:13px;letter-spacing:2px;text-transform:uppercase;
+    margin-top:16px;}
+  .cfg-val{color:var(--peach);font-size:18px;letter-spacing:1px;}
+  .cfg-val code{color:var(--orange);font-family:inherit;}
 
-  /* ---------- Entitätstabelle ---------- */
-  table{width:100%;border-collapse:collapse;font-size:13px;}
-  th{background:var(--purple);color:#000;text-align:left;padding:6px 10px;letter-spacing:1px;}
-  td{padding:6px 10px;border-bottom:1px solid var(--line);color:var(--peach);}
-  tr:nth-child(even) td{background:#0a0a0a;}
-  .badge{display:inline-block;border-radius:4px;padding:1px 8px;font-size:11px;font-weight:bold;}
+  /* ===== Statistik: LCARS-Balken ===== */
+  .bar-row{display:flex;align-items:center;gap:12px;margin:7px 0;}
+  .bar-label{width:40px;color:var(--tan);font-size:13px;letter-spacing:1px;}
+  .bar-track{flex:1;background:#141414;border-radius:999px;height:20px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:999px;}
+  .bar-val{width:76px;text-align:right;color:var(--peach);font-size:14px;}
+  .big-readout{font-size:56px;color:var(--orange);font-weight:700;letter-spacing:2px;
+    margin:6px 0 12px;}
+
+  /* ===== Entitäten: LCARS-Liste ===== */
+  .ent-scroll{overflow-x:auto;}
+  .ent-head,.ent-row{display:grid;grid-template-columns:2fr 2.4fr 1.1fr .8fr 1.6fr .7fr;
+    gap:10px;align-items:center;min-width:640px;}
+  .ent-head{background:var(--purple);color:#000;font-weight:700;font-size:13px;
+    letter-spacing:1px;padding:6px 12px;border-radius:14px 0 0 14px;text-transform:uppercase;}
+  .ent-row{padding:8px 12px;border-left:6px solid var(--bc,var(--orange));margin-top:6px;
+    font-size:14px;color:var(--peach);}
+  .ent-row .eid{color:var(--tan);font-size:12px;}
+  .state-on{color:var(--green);} .state-off{color:var(--red);}
+  .badge{display:inline-block;border-radius:999px;padding:1px 12px;font-size:12px;
+    font-weight:700;}
   .badge.area{background:var(--orange);color:#000;}
   .badge.label{background:var(--blue);color:#000;}
-  .state-on{color:var(--green);} .state-off{color:var(--red);}
 
-  .statusbar{margin-top:auto;background:var(--purple);color:#000;border-radius:14px;
-    padding:4px 16px;font-size:11px;letter-spacing:1px;display:flex;justify-content:space-between;}
+  .statusbar{background:var(--purple);color:#000;border-radius:14px 0 0 14px;
+    padding:4px 16px;font-size:12px;font-weight:700;letter-spacing:1px;
+    display:flex;justify-content:space-between;margin-top:auto;}
 </style>
 </head>
 <body>
 <div id="app">
-  <aside class="sidebar">
-    <div class="elbow"></div>
-    <div class="side-block" style="background:var(--orange)">01 ÜBERSICHT</div>
-    <div class="side-block" style="background:var(--purple)">02 RÄUME</div>
-    <div class="side-block" style="background:var(--blue)">03 SYSTEM</div>
-    <div class="side-block" style="background:var(--tan)">04 LOG</div>
-    <div class="side-block spacer" style="background:var(--lavender)"></div>
-    <div class="side-block" style="background:var(--red)">NOTFALL</div>
-  </aside>
+  <div class="elbow"></div>
+  <div class="header">
+    <div class="hbar small">
+      <span>LCARS HAUS OS // V0.2</span><span>STARDATE 47674.1 // DEMO</span>
+    </div>
+    <div class="hbar big">
+      <span class="title" id="top-title">Haus // Ship Overview</span>
+      <span class="clock" id="clock">--:--:--</span>
+    </div>
+    <div class="hbar thin"></div>
+  </div>
+
+  <div class="sidecol">
+    <div class="conduit"></div>
+    <div class="sideblocks">
+      <div class="side-block" style="background:var(--orange)">01 ÜBERSICHT</div>
+      <div class="side-block" style="background:var(--purple)">02 RÄUME</div>
+      <div class="side-block" style="background:var(--blue)">03 SYSTEM</div>
+      <div class="side-block" style="background:var(--tan)">04 LOG</div>
+      <div class="side-block spacer" style="background:var(--lavender)"></div>
+      <div class="side-block" style="background:var(--red)">NOTFALL</div>
+    </div>
+  </div>
 
   <main>
-    <header class="topbar">
-      <div class="title" id="top-title">LCARS Haus // Ship Overview</div>
-      <div class="right">
-        <div class="clock" id="clock">--:--:--</div>
-        <div>STARDATE 47674.1 // DEMO-DATEN</div>
-      </div>
-    </header>
-
     <section id="view-overview">
-      <div class="panel">
-        <h2>Decks / Räume</h2>
-        <div class="deck-grid" id="deck-grid"></div>
+      <div class="frame" style="--frame:var(--orange)">
+        <div class="frame-inner">
+          <h2 class="section">Decks / Räume</h2>
+          <div class="deck-grid" id="deck-grid"></div>
+        </div>
       </div>
     </section>
 
     <section id="view-room" hidden>
-      <div class="roomhead" style="margin-bottom:10px">
+      <div class="roomhead">
         <h1 id="room-title"></h1>
-        <button class="btn blue" id="btn-back">&#9664; HAUSÜBERSICHT</button>
+        <button class="btn blue pill" id="btn-back">&#9664; Hausübersicht</button>
       </div>
       <div class="tabs" id="tabs">
-        <button class="tab active" data-tab="control">STEUERUNG</button>
-        <button class="tab" data-tab="config">CONFIG</button>
-        <button class="tab" data-tab="stats">STATISTIK</button>
-        <button class="tab" data-tab="entities">ENTITÄTEN</button>
+        <button class="tab active" data-tab="control">Steuerung</button>
+        <button class="tab" data-tab="config">Config</button>
+        <button class="tab" data-tab="stats">Statistik</button>
+        <button class="tab" data-tab="entities">Entitäten</button>
       </div>
-      <div class="panel" id="tab-content" style="margin-top:10px"></div>
+      <div class="panel" id="tab-content"></div>
     </section>
 
     <footer class="statusbar">
-      <span>LCARS HAUS OS v0.1 // MOCKUP</span>
+      <span>LCARS HAUS OS v0.2 // MOCKUP</span>
       <span id="status-right">ALLE SYSTEME NOMINAL</span>
     </footer>
   </main>
@@ -162,6 +211,7 @@ const rooms = [
   {id:'hall',    name:'Flur', deck:'DECK 06', temp:20.2, power:38,
    labels:['licht'], scenes:[], automations:['Nachtlicht']}
 ];
+const deckColors = ['var(--orange)','var(--purple)','var(--blue)','var(--tan)','var(--lavender)','var(--peach)'];
 
 const entities = [
   {id:'light.living_ceiling', name:'Deckenlicht', domain:'light', state:'on', brightness:65, area:'living', labels:['licht']},
@@ -213,7 +263,7 @@ let currentTab = 'control';
 function showOverview(){
   $('view-room').hidden = true;
   $('view-overview').hidden = false;
-  $('top-title').textContent = 'LCARS Haus // Ship Overview';
+  $('top-title').textContent = 'Haus // Ship Overview';
   renderOverview();
 }
 function openRoom(roomId){
@@ -222,23 +272,25 @@ function openRoom(roomId){
   $('view-overview').hidden = true;
   $('view-room').hidden = false;
   $('room-title').textContent = currentRoom.deck + ' // ' + currentRoom.name;
-  $('top-title').textContent = 'LCARS Haus // ' + currentRoom.name;
+  $('top-title').textContent = 'Haus // ' + currentRoom.name;
   document.querySelectorAll('.tab').forEach(t =>
     t.classList.toggle('active', t.dataset.tab === 'control'));
   renderTab();
 }
 function renderOverview(){
-  $('deck-grid').innerHTML = rooms.map(r => {
+  $('deck-grid').innerHTML = rooms.map((r,i) => {
     const es = entitiesForRoom(r);
     const active = es.filter(isActive).length;
     const dots = es.slice(0,8).map(e =>
       `<span class="dot ${isActive(e)?'on':'off'}" title="${e.name}"></span>`).join('');
-    return `<div class="deck" onclick="openRoom('${r.id}')">
-      <span class="deckcode">${r.deck}</span>
-      <h3>${r.name}</h3>
-      <div class="row"><span>Temperatur</span><b>${r.temp.toFixed(1)} °C</b></div>
-      <div class="row"><span>Leistung</span><b>${r.power} W</b></div>
-      <div class="row"><span>Aktiv</span><b>${active} / ${es.length} Entitäten</b></div>
+    return `<div class="deck" style="--dc:${deckColors[i % deckColors.length]}" onclick="openRoom('${r.id}')">
+      <div class="deck-top">
+        <span class="deck-head">${r.name}</span>
+        <span class="deck-code">${r.deck}</span>
+      </div>
+      <div class="drow"><span>TEMP</span><b>${r.temp.toFixed(1)} °C</b></div>
+      <div class="drow"><span>LEISTUNG</span><b>${r.power} W</b></div>
+      <div class="drow"><span>AKTIV</span><b>${active} / ${es.length} ENTITÄTEN</b></div>
       <div class="dots">${dots}</div>
     </div>`;
   }).join('');
@@ -267,17 +319,17 @@ function renderControl(){
   const es = entitiesForRoom(currentRoom).filter(e =>
     ['light','switch','media_player','climate','fan','cover'].includes(e.domain));
   if(!es.length){
-    $('tab-content').innerHTML = '<p class="muted">Keine steuerbaren Entitäten in diesem Raum.</p>';
+    $('tab-content').innerHTML = '<p class="muted">KEINE STEUERBAREN ENTITÄTEN IN DIESEM RAUM.</p>';
     return;
   }
-  $('tab-content').innerHTML = '<h2>Steuerung</h2>' + es.map(e => ctrlRow(e)).join('');
+  $('tab-content').innerHTML = '<h2 class="section">Steuerung</h2>' + es.map(e => ctrlRow(e)).join('');
 }
 function ctrlRow(e){
   const id = e.id.replace(/\./g,'_');
   if(e.domain === 'light'){
     return `<div class="ctrl">
       <div><div class="name">${e.name}</div><div class="entity-id">${e.id}</div></div>
-      <button class="btn small ${e.state==='on'?'green':'red'}"
+      <button class="btn ${e.state==='on'?'green':'red'}"
         onclick="toggleLight('${id}')">${e.state==='on'?'AN':'AUS'}</button>
       <input type="range" min="0" max="100" value="${e.brightness}" id="bright_${id}"
         oninput="document.getElementById('val_${id}').textContent=this.value+' %'">
@@ -287,7 +339,7 @@ function ctrlRow(e){
   if(e.domain === 'switch' || e.domain === 'fan'){
     return `<div class="ctrl">
       <div><div class="name">${e.name}</div><div class="entity-id">${e.id}</div></div>
-      <button class="btn small ${isActive(e)?'green':'red'}"
+      <button class="btn ${isActive(e)?'green':'red'}"
         onclick="toggleSimple('${id}')">${isActive(e)?'AN':'AUS'}</button>
       <span class="muted">${e.state}</span>
     </div>`;
@@ -295,30 +347,29 @@ function ctrlRow(e){
   if(e.domain === 'media_player'){
     return `<div class="ctrl">
       <div><div class="name">${e.name}</div><div class="entity-id">${e.id}</div></div>
-      <button class="btn small green">&#9654; PLAY</button>
-      <button class="btn small tan">&#10074;&#10074; PAUSE</button>
-      <button class="btn small red">&#9632; STOP</button>
+      <button class="btn green">&#9654; Play</button>
+      <button class="btn tan">&#10074;&#10074; Pause</button>
+      <button class="btn red">&#9632; Stop</button>
       <span class="muted">${e.state}</span>
     </div>`;
   }
   if(e.domain === 'climate'){
     return `<div class="ctrl">
       <div><div class="name">${e.name}</div><div class="entity-id">${e.id}</div></div>
-      <button class="btn small blue" onclick="climate('${id}',-0.5)">-</button>
+      <button class="btn blue" onclick="climate('${id}',-0.5)">-</button>
       <span class="val">${e.target.toFixed(1)} °C</span>
-      <button class="btn small blue" onclick="climate('${id}',0.5)">+</button>
+      <button class="btn blue" onclick="climate('${id}',0.5)">+</button>
       <span class="muted">${e.state}</span>
     </div>`;
   }
   return '';
 }
-/* Demo-Interaktionen (ohne Backend) */
 function toggleLight(id){
   const e = entities.find(x => x.id.replace(/\./g,'_') === id);
   e.state = e.state === 'on' ? 'off' : 'on';
   if(e.state === 'off') e.brightness = 0;
   else if(e.brightness === 0) e.brightness = 50;
-  renderControl(); renderOverviewCount();
+  renderControl();
 }
 function toggleSimple(id){
   const e = entities.find(x => x.id.replace(/\./g,'_') === id);
@@ -330,64 +381,49 @@ function climate(id, delta){
   e.target = Math.min(30, Math.max(5, e.target + delta));
   renderControl();
 }
-function renderOverviewCount(){ /* Zähler aktualisieren sich beim Zurückkehren */ }
 
 /* ---------- Tab: Config ---------- */
 function renderConfig(){
   const r = currentRoom;
-  $('tab-content').innerHTML = `<h2>Konfiguration // ${r.name}</h2>
-    <p><span class="muted">Raum (Area):</span><br>
-      <b style="color:var(--orange)">${r.name}</b>
-      <span class="muted"> — area_id: <code>${r.id}</code></span></p>
-    <p><span class="muted">Labels:</span><br>
-      ${r.labels.map(l => `<span class="chip">${l}</span>`).join('')}</p>
-    <p><span class="muted">Szenen:</span><br>
-      ${r.scenes.length ? r.scenes.map(s => `<span class="chip" style="background:var(--blue)">${s}</span>`).join('')
-        : '<span class="muted">keine</span>'}</p>
-    <p><span class="muted">Automationen:</span><br>
-      ${r.automations.length ? r.automations.map(a => `<span class="chip" style="background:var(--tan)">${a}</span>`).join('')
-        : '<span class="muted">keine</span>'}</p>
-    <p class="muted">Entitäten werden geladen über: area_id == '${r.id}'
-      ODER Label ∈ [${r.labels.map(l=>`'${l}'`).join(', ')}]</p>`;
+  $('tab-content').innerHTML = `<h2 class="section">Config // ${r.name}</h2>
+    <div class="cfg-key">Raum (Area)</div>
+    <div class="cfg-val">${r.name} <code>area_id: ${r.id}</code></div>
+    <div class="cfg-key">Labels</div>
+    <div>${r.labels.map(l => `<span class="chip">${l}</span>`).join('')}</div>
+    <div class="cfg-key">Szenen</div>
+    <div>${r.scenes.length ? r.scenes.map(s => `<span class="chip blue">${s}</span>`).join('')
+      : '<span class="muted">KEINE</span>'}</div>
+    <div class="cfg-key">Automationen</div>
+    <div>${r.automations.length ? r.automations.map(a => `<span class="chip tan">${a}</span>`).join('')
+      : '<span class="muted">KEINE</span>'}</div>
+    <div class="cfg-key">Lade-Logik</div>
+    <p class="muted">ENTITÄTEN WERDEN GELADEN ÜBER: AREA_ID == '${r.id}'
+      ODER LABEL ∈ [${r.labels.map(l=>`'${l}'`).join(', ')}]</p>`;
 }
 
 /* ---------- Tab: Statistik ---------- */
+function barRow(label, pct, val, color){
+  return `<div class="bar-row"><span class="bar-label">${label}</span>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+    <span class="bar-val">${val}</span></div>`;
+}
 function renderStats(){
   const idx = rooms.indexOf(currentRoom);
+  const days = ['MO','DI','MI','DO','FR','SA','SO'];
   const energy = [0.6,0.75,0.5,0.9,1.0,0.8,0.65].map(f =>
     Math.round(currentRoom.power * f * (1 + idx*0.05)));
+  const maxE = Math.max(...energy);
   const temps = [19.5,19.8,20.1,21.0,21.8,22.4,22.1,21.6,21.2,20.8,20.4,currentRoom.temp];
-  $('tab-content').innerHTML = `<h2>Statistik // ${currentRoom.name}</h2>
-    <div class="charts">
-      <div><div class="chart-title">ENERGIEVERLAUF // 7 TAGE (W)</div>${barChart(energy)}</div>
-      <div><div class="chart-title">TEMPERATURVERLAUF // 24 H (°C)</div>${lineChart(temps)}</div>
-    </div>
-    <p class="muted">Demo-Historie — später: History-API der Home Assistant-Instanz,
-      alle verfügbaren Entities des Raums.</p>`;
-}
-function barChart(values){
-  const w=320,h=160,pad=24,max=Math.max(...values)*1.1;
-  const bw=(w-pad*2)/values.length;
-  const bars=values.map((v,i)=>{
-    const bh=(h-pad*2)*v/max;
-    return `<rect x="${pad+i*bw+4}" y="${h-pad-bh}" width="${bw-8}" height="${bh}" fill="var(--orange)"/>
-      <text x="${pad+i*bw+bw/2}" y="${h-8}" text-anchor="middle">${i+1}</text>`;
-  }).join('');
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%">${bars}</svg>`;
-}
-function lineChart(values){
-  const w=320,h=160,pad=24;
-  const min=Math.min(...values)-0.5, max=Math.max(...values)+0.5;
-  const pts=values.map((v,i)=>{
-    const x=pad+i*(w-pad*2)/(values.length-1);
-    const y=h-pad-(h-pad*2)*(v-min)/(max-min);
-    return `${x},${y}`;
-  }).join(' ');
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%">
-    <polyline points="${pts}" fill="none" stroke="var(--blue)" stroke-width="2"/>
-    ${values.map((v,i)=>{const [x,y]=pts.split(' ')[i].split(',');
-      return `<circle cx="${x}" cy="${y}" r="3" fill="var(--peach)"/>`;}).join('')}
-  </svg>`;
+  const minT = 15, maxT = 25;
+  $('tab-content').innerHTML = `<h2 class="section">Statistik // ${currentRoom.name}</h2>
+    <div class="cfg-key">Energieverlauf // 7 Tage</div>
+    ${days.map((d,i) => barRow(d, Math.round(energy[i]/maxE*100), energy[i]+' W', 'var(--orange)')).join('')}
+    <div class="cfg-key">Temperatur // aktueller Wert</div>
+    <div class="big-readout">${currentRoom.temp.toFixed(1)} °C</div>
+    ${temps.map((t,i) => barRow((i*2)+'H',
+      Math.max(2,Math.round((t-minT)/(maxT-minT)*100)), t.toFixed(1)+' °C', 'var(--blue)')).join('')}
+    <p class="muted">DEMO-HISTORIE — SPÄTER: HISTORY-API DER HOME-ASSISTANT-INSTANZ,
+      ALLE VERFÜGBAREN ENTITÄTEN DES RAUMS.</p>`;
 }
 
 /* ---------- Tab: Entitäten ---------- */
@@ -396,18 +432,24 @@ function renderEntities(){
   const rows = es.map(e => {
     const src = sourceOf(e, currentRoom);
     const cls = isActive(e) ? 'state-on' : 'state-off';
-    return `<tr>
-      <td>${e.name}</td><td><code>${e.id}</code></td><td>${e.domain}</td>
-      <td class="${cls}">${e.state}</td>
-      <td>${e.labels.map(l=>`<span class="chip">${l}</span>`).join('') || '<span class="muted">—</span>'}</td>
-      <td><span class="badge ${src.toLowerCase()}">${src}</span></td>
-    </tr>`;
+    const color = src === 'AREA' ? 'var(--orange)' : 'var(--blue)';
+    return `<div class="ent-row" style="--bc:${color}">
+      <span>${e.name}</span>
+      <span class="eid">${e.id}</span>
+      <span>${e.domain}</span>
+      <span class="${cls}">${e.state}</span>
+      <span>${e.labels.map(l=>`<span class="chip small">${l}</span>`).join('') || '<span class="muted">—</span>'}</span>
+      <span><span class="badge ${src.toLowerCase()}">${src}</span></span>
+    </div>`;
   }).join('');
-  $('tab-content').innerHTML = `<h2>Alle Entitäten // ${es.length}</h2>
-    <table><tr><th>Name</th><th>Entity-ID</th><th>Domain</th><th>State</th>
-    <th>Labels</th><th>Quelle</th></tr>${rows}</table>
-    <p class="muted">Quelle AREA = Raumzuordnung, Quelle LABEL = über Raum-Label geladen
-      (raumübergreifend).</p>`;
+  $('tab-content').innerHTML = `<h2 class="section">Alle Entitäten // ${es.length}</h2>
+    <div class="ent-scroll">
+      <div class="ent-head"><span>Name</span><span>Entity-ID</span><span>Domain</span>
+        <span>State</span><span>Labels</span><span>Quelle</span></div>
+      ${rows}
+    </div>
+    <p class="muted">QUELLE AREA = RAUMZUORDNUNG, QUELLE LABEL = ÜBER RAUM-LABEL GELADEN
+      (RAUMÜBERGREIFEND).</p>`;
 }
 
 /* ================= Uhr ================= */

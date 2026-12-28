@@ -10,6 +10,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Entitäten-Laden](dashboard/entity-loading.md)
 - [Statistik](dashboard/statistics.md)
 - [Strategie-Editor](dashboard/editor.md)
+- [Kiosk Mode](dashboard/kiosk.md)
 
 ## Design
 

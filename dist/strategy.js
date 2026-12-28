@@ -72,6 +72,10 @@ class AmLcarsDashboardStrategy extends HTMLElement {
     }
 
     return {
+      kiosk_mode: {
+        hide_header: '{{ states("input_boolean.lcars_kiosk") == "on" }}',
+        hide_sidebar: false
+      },
       title: config.title || 'LCARS',
       views
     };

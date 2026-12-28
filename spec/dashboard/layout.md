@@ -1,8 +1,9 @@
 # Raumlayout
 
 - Die Raumkarte nutzt den verfügbaren Platz und hat `overflow: hidden`.
-- Scrollen erfolgt nur in `.grid` (Info-Grid) und `.content` (Control-Bereich).
+- Scrollen erfolgt in `.graph`, `.grid` (Info-Grid) und `.content` (Control-Bereich).
 - `.actionborder` kann bei zu vielen Navigationselementen zusätzlich scrollen.
+- Responsive Layout wie in der Vorlage: breakpoint `450px` für Graph/Grid-Aufteilung und `550px` für das Tablet-Layout.
 - `absolute_fullscreen` Standardwert: `true`.
 - Fullscreen: `position: fixed`, `100vw` und `100vh`.
 - Nicht-Fullscreen: Höhe `calc(100vh - var(--header-height))` und Breite unter Berücksichtigung der Sidebar.

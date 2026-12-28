@@ -21,7 +21,7 @@ function amRoomStyles(c, absoluteFullscreen = true) {
       gap:0;grid-auto-flow:row;
       grid-template-areas:
         "infoborder . . . . . . . . side"
-        "infoborder grid grid grid grid grid grid grid . side"
+        "infoborder graph graph graph graph graph graph graph . side"
         "infoborder grid grid grid grid grid grid grid . side"
         "footer footer footer footer . . . . . side"
         "footer footer footer footer title title title title . side"
@@ -40,7 +40,7 @@ function amRoomStyles(c, absoluteFullscreen = true) {
     .footer{grid-area:footer}
     .header{grid-area:header}
     .title{grid-area:title}
-    .graph{grid-area:graph;overflow:hidden}
+    .graph{grid-area:graph;overflow-x:hidden;overflow-y:auto;min-height:0}
     .grid{grid-area:grid;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-end;padding:4px;overflow-x:hidden;overflow-y:auto;min-height:0;margin-bottom:-18px;border-radius:0 0 0 25px}
     .grid>*{flex-basis:120px;flex-grow:1}
     .buttons{grid-area:buttons;display:flex;gap:6px;overflow:hidden}
@@ -60,6 +60,51 @@ function amRoomStyles(c, absoluteFullscreen = true) {
     .footer:after{width:calc(100% - 30px);left:30px;bottom:8px;right:0;border-bottom-left-radius:50px}
     .header:after{width:calc(100% - 80px);left:80px;top:8px;border-top-left-radius:50px}
     .am-nav{width:100%;height:45px;border:0;border-radius:22.5px;background:${c.color3};color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-weight:700;letter-spacing:1px;cursor:pointer}
+
+    @media (width > 450px){
+      .room{
+        grid-template-areas:
+          "infoborder . . . . . . . . side"
+          "infoborder graph graph graph grid grid grid grid . side"
+          "infoborder graph graph graph grid grid grid grid . side"
+          "footer footer footer footer . . . . . side"
+          "footer footer footer footer title title title title . side"
+          ". . . . title title title title . side"
+          "header header header header title title title title . side"
+          "header header header header . . . . . side"
+          "actionborder actionborder . content content content content content . side"
+          "rooms rooms . . . . corner corner corner corner"
+          "rooms rooms . buttons buttons . corner corner corner corner";
+      }
+      .grid{align-content:space-between;border-radius:0}
+    }
+
+    @media (width > 550px){
+      .room{
+        grid-template-columns:calc(env(safe-area-inset-left) * 0.6) 300px 30px 4px 46px 4px 1fr 1fr 6px 24px 20px 4px 10px;
+        grid-template-rows:20px 22px 1fr 1fr 30px 4px 26px 4px 30px;
+        grid-template-areas:
+          "footer footer footer . header header header title title title title . side"
+          "footer footer footer . header header header . . . . . side"
+          ". graph actionborder actionborder actionborder . content content content content content . side"
+          ". grid actionborder actionborder actionborder . content content content content content . side"
+          ". grid rooms rooms rooms . content content content content content . side"
+          ". grid rooms rooms rooms . . . . . . . side"
+          ". grid rooms rooms rooms . . . . corner corner corner corner"
+          ". grid . . . . . . . corner corner corner corner"
+          "infoborder infoborder infoborder infoborder infoborder . buttons buttons . corner corner corner corner";
+      }
+      .graph{--ha-border-radius-square:0 18px 0 0;margin-bottom:0;padding-left:0;margin-top:-33px;padding-right:4px;border-top-right-radius:35px;overflow-x:hidden;overflow-y:auto;min-height:0}
+      .actionborder{border-top:none}
+      .header:after{left:46px;width:calc(100% - 46px)}
+      .footer{border-radius:0;border-top-right-radius:50px}
+      .footer:after{width:calc(100% - 30px);right:30px;left:unset;top:8px;border-radius:0;border-top-right-radius:50px}
+      .infoborder{position:relative;border-bottom-right-radius:50px}
+      .infoborder:after{content:"";background:black;position:absolute;width:calc(100% - 80px);height:calc(100% - 8px);top:0;left:0;border-bottom-right-radius:20px}
+      .buttons>*{order:2}
+      .buttons:before{content:"";height:100%;width:20px;background:${c.color2};order:1;border-radius:15px 0 0 15px}
+      .grid{align-content:space-between;border-radius:0 0 25px 0}
+    }
   `;
 }
 

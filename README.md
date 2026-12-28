@@ -53,6 +53,7 @@ strategy:
 - Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`) und `base_height_sensor` (Standard `30px`)
 - Kiosk Mode über `input_boolean.lcars_kiosk` für `hide_header` (Fallback `false`)
 - Absoluter Fullscreen (Standard `true`) mit Sidebar-Breitenberücksichtigung im nicht-fullscreen Modus
+- Responsive Raumlayout mit Graph-/Grid-Scrolling und Breakpoints bei `450px` und `550px`
 - Segmente werden über Labels befüllt (`licht`, `thermostat`, `cover`, `mediaplayer`, `info`, …)
 
 ## Mockup-Ziel

@@ -5,6 +5,7 @@
 - Elemente in Grid und Control haben `max-width: 100%` und `min-width: 0`, damit sie niemals breiter als ihr Parent werden.
 - `.actionborder` kann bei zu vielen Navigationselementen zusätzlich scrollen.
 - Responsive Layout wie in der Vorlage: breakpoint `450px` für Graph/Grid-Aufteilung und `550px` für das Tablet-Layout.
+- Stacking: `Content` hat `z-index: 90`; `Grid` und `Graph` haben `z-index: 1`.
 - `absolute_fullscreen` Standardwert: `true`.
 - Fullscreen: `position: fixed`, `100vw` und `100vh`.
 - Nicht-Fullscreen: Höhe `calc(100vh - var(--header-height))` und Breite unter Berücksichtigung der Sidebar.

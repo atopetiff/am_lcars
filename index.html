@@ -79,19 +79,20 @@
   .control-item{margin-bottom:14px;}
   .entity-id{color:var(--tan);font-size:12px;margin-top:4px;letter-spacing:1px;}
   .sw{position:relative;display:flex;align-items:stretch;width:300px;height:45px;
-    border:none;cursor:pointer;font-family:inherit;padding:0;overflow:hidden;
+    border:none;cursor:default;font-family:inherit;padding:0;overflow:hidden;
     border-radius:22.5px;background:#000;color:#000;
     --active:#cc99cc;--inactive:#dda15e;}
-  .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;font-family:inherit;cursor:pointer;
     background:var(--active);color:#000;}
   .sw .sw-icon svg{width:24px;height:24px;color:#000;}
   .sw .sw-sep{width:4px;flex-shrink:0;background:#000;}
-  .sw .sw-text{flex:1;position:relative;background:var(--inactive);color:#000;}
+  .sw .sw-text{flex:1;position:relative;border:0;padding:0;font-family:inherit;cursor:pointer;text-align:left;background:var(--inactive);color:#000;}
   .sw.on .sw-text{background:var(--active);color:#000;}
   .sw .sw-label{position:absolute;right:16px;bottom:4px;font-size:15px;letter-spacing:1px;
     text-transform:uppercase;color:#000;white-space:nowrap;}
   .sw.right{flex-direction:row-reverse;}
   .sw.unavailable{opacity:.5;cursor:default;}
+  .sw.unavailable .sw-text{cursor:default;}
   .sw,.sw *{color:#000;}
   .cfg-key{color:var(--tan);font-size:13px;letter-spacing:2px;text-transform:uppercase;
     margin-top:16px;}
@@ -236,11 +237,11 @@ function iconFor(e){
 }
 function switchHtml(e){
   const unavailable = !isAvailable(e);
-  return `<button class="sw ${isActive(e)?'on':''} ${unavailable?'unavailable':''}" onclick="toggleEntity('${e.id}')">
-    <span class="sw-icon">${iconFor(e)}</span>
+  return `<div class="sw ${isActive(e)?'on':''} ${unavailable?'unavailable':''}">
+    <button class="sw-icon" onclick="moreInfo('${e.id}')">${iconFor(e)}</button>
     <span class="sw-sep"></span>
-    <span class="sw-text"><span class="sw-label">${e.name}</span></span>
-  </button>`;
+    <button class="sw-text" onclick="toggleEntity('${e.id}')"><span class="sw-label">${e.name}</span></button>
+  </div>`;
 }
 function showOverview(){
   $('view-room').hidden = true;
@@ -293,6 +294,9 @@ function renderControl(){
   $('tab-content').innerHTML = '<h2 class="section">Steuerung</h2>' + es.map(e =>
     `<div class="control-item">${switchHtml(e)}<div class="entity-id">${e.id}${isAvailable(e)?'':' // NICHT VERFÜGBAR'}</div></div>`
   ).join('');
+}
+function moreInfo(id){
+  alert('HA More-Info // ' + id);
 }
 function toggleEntity(id){
   const e = entities.find(x => x.id === id);

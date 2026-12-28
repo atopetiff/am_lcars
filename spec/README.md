@@ -28,3 +28,5 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Icon-Hintergrund](components/switch/icon-background.md)
 - [Text-Hintergrund](components/switch/text-background.md)
 - [Nicht verfügbar](components/switch/unavailable.md)
+- [Icon-Klick: More-Info](components/switch/icon-click.md)
+- [Text-Klick: Status umschalten](components/switch/text-click.md)

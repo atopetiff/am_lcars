@@ -170,6 +170,9 @@ const amSharedCss = `
   am-lcars-room .slider,am-lcars-room .climate,am-lcars-room .cover,am-lcars-room .lock,
   am-lcars-room .media,am-lcars-room .sensor,am-lcars-room .temp-sensor,am-lcars-room .humidity-sensor,
   am-lcars-room .slider-sensor,am-lcars-room .binary-sensor{width:100%;max-width:100%}
+  am-lcars-room .grid,am-lcars-room .content{max-width:100%;min-width:0}
+  am-lcars-room .grid>*,am-lcars-room .content>*{min-width:0;max-width:100%}
+  am-lcars-room .grid *,am-lcars-room .content *{max-width:100%}
   am-lcars-room .grid>*{height:auto!important}
 `;
 

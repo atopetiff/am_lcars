@@ -2,6 +2,7 @@
 
 - Die Raumkarte nutzt den verfügbaren Platz und hat `overflow: hidden`.
 - Scrollen erfolgt in `.graph`, `.grid` (Info-Grid) und `.content` (Control-Bereich).
+- Elemente in Grid und Control haben `max-width: 100%` und `min-width: 0`, damit sie niemals breiter als ihr Parent werden.
 - `.actionborder` kann bei zu vielen Navigationselementen zusätzlich scrollen.
 - Responsive Layout wie in der Vorlage: breakpoint `450px` für Graph/Grid-Aufteilung und `550px` für das Tablet-Layout.
 - `absolute_fullscreen` Standardwert: `true`.

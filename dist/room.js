@@ -41,7 +41,7 @@ function amRoomStyles(c, absoluteFullscreen = true) {
     .header{grid-area:header}
     .title{grid-area:title}
     .graph{grid-area:graph;overflow-x:hidden;overflow-y:auto;min-height:0}
-    .grid{grid-area:grid;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-end;padding:4px;overflow-x:hidden;overflow-y:auto;min-height:0;margin-bottom:-18px;border-radius:0 0 0 25px}
+    .grid{grid-area:grid;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;height:100%;max-height:100%;padding:4px;overflow-x:hidden;overflow-y:auto;min-height:0;margin-bottom:-18px;border-radius:0 0 0 25px}
     .grid>*{flex-basis:120px;flex-grow:1}
     .buttons{grid-area:buttons;display:flex;gap:6px;overflow:hidden}
     .buttons>*{flex-basis:50px;flex-grow:1;flex-shrink:1}

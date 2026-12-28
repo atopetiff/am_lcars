@@ -30,9 +30,9 @@
   .grid{display:flex;flex-wrap:wrap;gap:18px;}
 
   /* ============ LCARS SCHALTER ============ */
-  .sw{position:relative;display:flex;align-items:stretch;width:300px;height:56px;
+  .sw{position:relative;display:flex;align-items:stretch;width:300px;height:45px;
     border:none;cursor:pointer;font-family:inherit;padding:0;overflow:hidden;
-    border-radius:28px;background:#000;color:#000;
+    border-radius:22.5px;background:#000;color:#000;
     /* Nur 2 Farben pro Schalter: Aktiv = Lila, Inaktiv = helles Oker */
     --active:#cc99cc; --inactive:#dda15e;}
   .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
@@ -65,6 +65,7 @@
 <div class="spec">
   Nur <b>2 Farben</b> pro Schalter: <b>Aktiv = Lila #CC99CC</b> / <b>Inaktiv = helles Oker #DDA15E</b><br>
   Icon und Text: <b>immer schwarz</b><br>
+  Höhe: <b>45px</b><br>
   Icon-Teil: <b>Hintergrund immer Aktiv-Farbe</b>, 45px breit, Position links (Default) oder rechts<br>
   Text-Teil: <b>Inaktiv-Hintergrund bei AUS</b>, <b>Aktiv-Hintergrund bei AN</b>, Name unten rechts<br>
   <b>4px schwarzer Trennbalken</b> zwischen Icon- und Text-Teil<br>

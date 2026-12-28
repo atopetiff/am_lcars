@@ -32,7 +32,7 @@
   /* ============ LCARS SCHALTER ============ */
   .sw{position:relative;display:flex;align-items:stretch;width:300px;height:56px;
     border:none;cursor:pointer;font-family:inherit;padding:0;overflow:hidden;
-    border-radius:28px;background:#000;
+    border-radius:28px;background:#000;color:#000;
     /* Nur 2 Farben pro Schalter: Aktiv = Lila, Inaktiv = helles Oker */
     --active:#cc99cc; --inactive:#dda15e;}
   .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
@@ -47,7 +47,7 @@
     /* Text-Teil: AKTIV-Hintergrund wenn an */
     background:var(--active);color:#000;}
   .sw .sw-label{position:absolute;right:16px;bottom:5px;font-size:15px;letter-spacing:1px;
-    text-transform:uppercase;color:inherit;white-space:nowrap;}
+    text-transform:uppercase;color:#000;white-space:nowrap;}
   /* Icon rechts */
   .sw.right{flex-direction:row-reverse;}
   /* Nicht verfügbar */

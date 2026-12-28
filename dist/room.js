@@ -1,4 +1,4 @@
-import { amDefaultColors, amEscape } from './core.js';
+import { amDefaultColors, amEscape, amStateChanged } from './core.js';
 
 function amRoomStyles(c) {
   return `
@@ -115,17 +115,65 @@ class AmLcarsRoom extends HTMLElement {
     this.config = config;
     this._dc = config.dashboardConfig || { absolute_fullscreen: false };
     this.colors = amDefaultColors;
+    this._roomReady = false;
   }
 
   set hass(hass) {
     this._hass = hass;
-    this._render();
+    if (!this._roomReady) {
+      this._render();
+      return;
+    }
+    this._update(hass);
   }
 
   _render() {
     if (!this._config || !this._hass) return;
     this.innerHTML = `<style>${amRoomStyles(this.colors)}</style>${amRoomHtml(this.config.room)}`;
+    this._cards = new Map();
     this._fillSegments();
+    this._lastStates = {};
+    for (const entityId of this._cards.keys()) {
+      this._lastStates[entityId] = this._hass.states[entityId];
+    }
+    this._structureKey = this._roomStructureKey();
+    this._roomReady = true;
+  }
+
+  _roomStructureKey() {
+    const areaId = this._config.area_id;
+    const devices = Object.values(this._hass.devices || {})
+      .filter(device => device.area_id === areaId)
+      .map(device => device.id)
+      .sort();
+    const entities = Object.values(this._hass.entities || {})
+      .filter(entity =>
+        entity.area_id === areaId ||
+        (entity.device_id && devices.includes(entity.device_id)) ||
+        (entity.labels || []).includes('everyroom')
+      )
+      .map(entity => [
+        entity.entity_id,
+        entity.area_id || null,
+        entity.device_id || null,
+        [...(entity.labels || [])].sort()
+      ])
+      .sort((a, b) => a[0].localeCompare(b[0]));
+    return JSON.stringify({ devices, entities });
+  }
+
+  _update(hass) {
+    if (this._roomStructureKey() !== this._structureKey) {
+      this._render();
+      return;
+    }
+    for (const [entityId, cards] of this._cards) {
+      const oldState = this._lastStates[entityId];
+      const newState = hass.states[entityId];
+      if (!amStateChanged(oldState, newState)) continue;
+      for (const card of cards) card.hass = hass;
+      this._lastStates[entityId] = newState;
+    }
   }
 
   _fillSegments() {
@@ -170,6 +218,9 @@ class AmLcarsRoom extends HTMLElement {
       card.setConfig({ entity });
       card.hass = this._hass;
       container.appendChild(card);
+      const cards = this._cards.get(entity.entity_id) || [];
+      cards.push(card);
+      this._cards.set(entity.entity_id, cards);
     }
   }
 

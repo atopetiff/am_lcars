@@ -49,6 +49,78 @@ function amBindMoreInfo(card, selector) {
   if (element) element.addEventListener('click', () => amMoreInfo(card));
 }
 
+function amStateChanged(oldState, newState) {
+  if (!oldState || !newState) return oldState !== newState;
+  if (oldState.state !== newState.state) return true;
+  if (oldState.last_changed !== newState.last_changed || oldState.last_updated !== newState.last_updated) return true;
+  return JSON.stringify(oldState.attributes || {}) !== JSON.stringify(newState.attributes || {});
+}
+
+function amPatchNode(oldNode, newNode) {
+  if (!oldNode) return false;
+  if (oldNode.nodeType !== newNode.nodeType || oldNode.tagName !== newNode.tagName) {
+    oldNode.replaceWith(newNode.cloneNode(true));
+    return true;
+  }
+  if (oldNode.nodeType === 3) {
+    if (oldNode.nodeValue !== newNode.nodeValue) oldNode.nodeValue = newNode.nodeValue;
+    return false;
+  }
+
+  for (const attribute of Array.from(oldNode.attributes)) {
+    if (!newNode.hasAttribute(attribute.name)) oldNode.removeAttribute(attribute.name);
+  }
+  for (const attribute of Array.from(newNode.attributes)) {
+    if (oldNode.getAttribute(attribute.name) !== attribute.value) {
+      oldNode.setAttribute(attribute.name, attribute.value);
+    }
+  }
+
+  if (oldNode.tagName === 'INPUT') {
+    const value = newNode.getAttribute('value') ?? '';
+    if (oldNode.value !== value && oldNode !== document.activeElement) oldNode.value = value;
+  }
+  if (oldNode.tagName === 'HA-ICON') {
+    const icon = newNode.getAttribute('icon');
+    if (icon && oldNode.icon !== icon) oldNode.icon = icon;
+  }
+
+  const oldChildren = Array.from(oldNode.childNodes);
+  const newChildren = Array.from(newNode.childNodes);
+  for (let index = 0; index < newChildren.length; index += 1) {
+    if (oldChildren[index]) amPatchNode(oldChildren[index], newChildren[index]);
+    else oldNode.appendChild(newChildren[index].cloneNode(true));
+  }
+  for (let index = newChildren.length; index < oldChildren.length; index += 1) {
+    oldChildren[index].remove();
+  }
+  return false;
+}
+
+function amPatchDom(root, html) {
+  const template = document.createElement('template');
+  template.innerHTML = html.trim();
+  const newRoot = template.content.firstElementChild;
+  const oldRoot = root.firstElementChild;
+  if (!newRoot) {
+    root.innerHTML = '';
+    return;
+  }
+  if (!oldRoot || amPatchNode(oldRoot, newRoot)) {
+    if (!oldRoot) root.appendChild(newRoot.cloneNode(true));
+  }
+}
+
+function amRender(card, html, bind) {
+  if (!card._amDomReady) {
+    card.innerHTML = html;
+    card._amDomReady = true;
+    if (bind) bind();
+    return;
+  }
+  amPatchDom(card, html);
+}
+
 const amTempScale = [
   { max: 0, color: '#FFFFFF' }, { max: 5, color: '#E6F7FF' }, { max: 10, color: '#BFEFFF' },
   { max: 14, color: '#5AA9FF' }, { max: 16, color: '#FFF3A0' }, { max: 18, color: '#FFD54A' },
@@ -115,6 +187,8 @@ export {
   amMoreInfo,
   amCallService,
   amBindMoreInfo,
+  amRender,
+  amStateChanged,
   amColorForTemp,
   amColorForHumidity,
   amAddComponentStyles,

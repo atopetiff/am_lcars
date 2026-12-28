@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amRender } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -44,8 +44,9 @@ function amBinaryHtml(info) {
 class AmLcarsBinaryCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
-    this.innerHTML = amBinaryHtml(amInfo(this));
-    amBindMoreInfo(this, '.binary-icon');
+    amRender(this, amBinaryHtml(amInfo(this)), () => {
+      amBindMoreInfo(this, '.binary-icon');
+    });
   }
 }
 

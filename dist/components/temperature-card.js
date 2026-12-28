@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForTemp } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForTemp, amRender } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -36,8 +36,9 @@ function amTemperatureHtml(info) {
 class AmLcarsTemperatureCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
-    this.innerHTML = amTemperatureHtml(amInfo(this));
-    amBindMoreInfo(this, '.temp-icon');
+    amRender(this, amTemperatureHtml(amInfo(this)), () => {
+      amBindMoreInfo(this, '.temp-icon');
+    });
   }
 }
 

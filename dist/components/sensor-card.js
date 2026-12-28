@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amRender } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -33,8 +33,9 @@ function amSensorHtml(info) {
 class AmLcarsSensorCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
-    this.innerHTML = amSensorHtml(amInfo(this));
-    amBindMoreInfo(this, '.sensor-icon');
+    amRender(this, amSensorHtml(amInfo(this)), () => {
+      amBindMoreInfo(this, '.sensor-icon');
+    });
   }
 }
 

@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -42,7 +42,7 @@ class AmLcarsSliderCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
     const info = amInfo(this);
-    this.innerHTML = amSliderHtml(info);
+    amRender(this, amSliderHtml(info), () => {
     const root = this.querySelector('.slider');
     const range = root.querySelector('.slider-range');
     const number = root.querySelector('.slider-value');
@@ -61,6 +61,7 @@ class AmLcarsSliderCard extends AmLcarsEntityCard {
     range.addEventListener('input', () => update(range.value, false));
     range.addEventListener('change', () => update(range.value, true));
     number.addEventListener('change', () => update(number.value, true));
+    });
   }
 }
 

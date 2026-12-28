@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -57,7 +57,7 @@ class AmLcarsClimateCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
     const info = amInfo(this);
-    this.innerHTML = amClimateHtml(info);
+    amRender(this, amClimateHtml(info), () => {
     const root = this.querySelector('.climate');
     const field = root.querySelector('.climate-field');
     const range = root.querySelector('.climate-range');
@@ -80,6 +80,7 @@ class AmLcarsClimateCard extends AmLcarsEntityCard {
     range.addEventListener('input', () => update(range.value, false));
     range.addEventListener('change', () => update(range.value, true));
     number.addEventListener('change', () => update(number.value, true));
+    });
   }
 }
 

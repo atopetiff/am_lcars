@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForHumidity } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amColorForHumidity, amRender } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -45,8 +45,9 @@ function amHumidityHtml(info) {
 class AmLcarsHumidityCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
-    this.innerHTML = amHumidityHtml(amInfo(this));
-    amBindMoreInfo(this, '.humidity-icon');
+    amRender(this, amHumidityHtml(amInfo(this)), () => {
+      amBindMoreInfo(this, '.humidity-icon');
+    });
   }
 }
 

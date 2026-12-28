@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -73,7 +73,7 @@ class AmLcarsMediaCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
     const info = amInfo(this);
-    this.innerHTML = amMediaHtml(info);
+    amRender(this, amMediaHtml(info), () => {
     const root = this.querySelector('.media');
     const range = root.querySelector('.media-range');
     const value = root.querySelector('.media-volume-value');
@@ -88,6 +88,7 @@ class AmLcarsMediaCard extends AmLcarsEntityCard {
     });
     range.addEventListener('change', () => {
       amCallService(this, 'media_player.volume_set', { volume_level: Number(range.value) / 100 });
+    });
     });
   }
 }

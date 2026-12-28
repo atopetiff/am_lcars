@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -57,7 +57,7 @@ class AmLcarsCoverCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
     const info = amInfo(this);
-    this.innerHTML = amCoverHtml(info);
+    amRender(this, amCoverHtml(info), () => {
     const root = this.querySelector('.cover');
     const field = root.querySelector('.cover-field');
     amBindMoreInfo(this, '.cover-icon');
@@ -88,6 +88,7 @@ class AmLcarsCoverCard extends AmLcarsEntityCard {
       if (field.hasPointerCapture(event.pointerId)) setFromEvent(event, false);
     });
     field.addEventListener('pointerup', event => setFromEvent(event, true));
+    });
   }
 }
 

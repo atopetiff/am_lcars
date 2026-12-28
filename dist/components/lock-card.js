@@ -1,4 +1,4 @@
-import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService } from '../core.js';
+import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, amRender } from '../core.js';
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
@@ -32,12 +32,13 @@ class AmLcarsLockCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
     const info = amInfo(this);
-    this.innerHTML = amLockHtml(info);
+    amRender(this, amLockHtml(info), () => {
     amBindMoreInfo(this, '.lock-icon');
     this.querySelector('.lock-toggle').addEventListener('click', () => {
       amCallService(this, info.state?.state === 'locked' ? 'lock.unlock' : 'lock.lock');
     });
     this.querySelector('.lock-door').addEventListener('click', () => amCallService(this, 'lock.open'));
+    });
   }
 }
 

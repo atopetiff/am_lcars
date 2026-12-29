@@ -19,6 +19,9 @@ Das Gesamtmockup ist [index.html](../index.html) und lädt [dashboard.css](dashb
 | Temperature ohne Caps | [temperature-no-caps.html](temperature-no-caps.html) | [spec/components/temperature-no-caps](../spec/README.md#temperature-ohne-caps) |
 | Humidity | [humidity.html](humidity.html) | [spec/components/humidity](../spec/README.md#humidity) |
 | Humidity ohne Caps | [humidity-no-caps.html](humidity-no-caps.html) | [spec/components/humidity-no-caps](../spec/README.md#humidity-ohne-caps) |
+| VOC | [voc.html](voc.html) | [spec/components/voc](../spec/README.md#voc) |
+| CO2 | [co2.html](co2.html) | [spec/components/co2](../spec/README.md#co2) |
+| Luftqualität / AQI | [air-quality.html](air-quality.html) | [spec/components/air-quality](../spec/README.md#air-quality-aqi) |
 | Slider Sensor | [slider-sensor.html](slider-sensor.html) | [spec/components/slider-sensor](../spec/README.md#slider-sensor) |
 | Slider Sensor ohne Caps | [slider-sensor-no-caps.html](slider-sensor-no-caps.html) | [spec/components/slider-sensor-no-caps](../spec/README.md#slider-sensor-ohne-caps) |
 | Binary Sensor | [binary-sensor.html](binary-sensor.html) | [spec/components/binary-sensor](../spec/README.md#binary-sensor) |

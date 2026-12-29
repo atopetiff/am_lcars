@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Component — CO2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--orange:#ff9c00;--peach:#ffcc99;--purple:#cc99cc;--tan:#ccaa99;}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);font-family:'Antonio','Arial Narrow',Arial,sans-serif;}
+  body{padding:24px;max-width:1100px;margin:0 auto;} h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;margin:0 0 4px;}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px;}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;text-transform:uppercase;margin-bottom:16px;} .spec b{color:var(--peach);font-weight:400;}
+  .spec a{color:var(--peach);} .grid{display:flex;flex-direction:column;gap:14px;} .item{margin-bottom:4px;}
+  .entity-id{color:var(--tan);font-size:11px;margin-top:3px;letter-spacing:1px;}
+  .air-sensor{width:300px;height:30px;} .air-sensor.with-caps{display:flex;align-items:stretch;}
+  .air-sensor.with-caps .air-icon{width:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:var(--air-color);color:#000;cursor:pointer;border-radius:15px 0 0 15px;}
+  .air-center{flex:1;min-width:0;display:flex;flex-direction:column;background:#000;} .air-top{display:flex;align-items:stretch;gap:0;width:100%;height:24px;}
+  .air-sensor.with-caps .air-main{flex:1;min-width:0;display:flex;align-items:center;background:#000;color:#fff;padding:0 8px;}
+  .air-name{color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .air-value{position:relative;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;background:#000;color:var(--air-color);font-size:16px;font-weight:700;letter-spacing:1px;white-space:nowrap;padding:0 4px;line-height:1;}
+  .air-value-text{align-self:flex-start;display:block;line-height:1;} .air-cap{width:30px;flex-shrink:0;background:var(--air-color);border-radius:0 15px 15px 0;}
+  .air-sensor.with-caps .air-slider{position:relative;width:calc(100% - 8px);height:6px;margin:0 4px;background:#333;overflow:hidden;}
+  .air-sensor.no-caps{display:flex;flex-direction:column;background:#000;} .air-sensor.no-caps .air-top{gap:4px;}
+  .air-sensor.no-caps .air-main{flex:1;min-width:0;display:flex;align-items:center;gap:4px;background:#000;color:#fff;padding:0 0 0 4px;}
+  .air-sensor.no-caps .air-icon{width:15px;height:15px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:transparent;color:#fff;cursor:pointer;}
+  .air-sensor.no-caps .air-icon svg{width:15px;height:15px;color:#fff;} .air-sensor.no-caps .air-value{padding:0 4px 0 0;}
+  .air-sensor.no-caps .air-slider{position:relative;width:100%;height:6px;background:#333;overflow:hidden;}
+  .air-slider-fill{position:absolute;left:0;top:0;bottom:0;width:var(--value);background:var(--air-color);}
+  .air-slider-thumb{position:absolute;top:0;bottom:0;left:calc(var(--value) - 2px);width:4px;background:#000;z-index:1;}
+  .air-sensor,.air-sensor *{font-weight:700;} .air-icon svg{width:20px;height:20px;}
+</style>
+</head>
+<body>
+<h1>LCARS Component // CO2</h1>
+<div class="subtitle">Komponenten-Mockup // Spec: spec/components/co2</div>
+<h2>Farbskala</h2>
+<div class="spec">CO2: &lt;1000 ppm grün, 1000–1500 gelb, 1500–2500 orange, ab 2500 rot.<br>
+Orientierung: <a href="https://www.mdpi.com/2076-3298/8/11/125">MDPI</a>, <a href="https://support.atmotube.com/en/articles/10450324-sensor-thresholds">ATMO</a> und <a href="https://www.ashrae.org/">ASHRAE</a>.<br>
+Capped und Non-Capped — Non-Capped: weißes 15px-Icon, 4px-Abstände, volle Slider-Breite.</div>
+<h2>Capped</h2><div class="grid" id="capped"></div>
+<h2>Non-Capped</h2><div class="grid" id="plain"></div>
+<script>
+const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a4 4 0 0 1 1-7 6 6 0 0 1 11-2 5 5 0 0 1 4 9"/><path d="M7 21h10"/><path d="M9 13h6"/></svg>';
+const demos = [
+  {id:'sensor.co2_low',name:'CO2 gut',value:800,unit:'ppm'},
+  {id:'sensor.co2_mid',name:'CO2 mittel',value:1200,unit:'ppm'},
+  {id:'sensor.co2_high',name:'CO2 schlecht',value:2000,unit:'ppm'},
+  {id:'sensor.co2_worst',name:'CO2 sehr schlecht',value:3000,unit:'ppm'}
+];
+function colorFor(value){if(value<1000)return '#66BB6A';if(value<1500)return '#FFD54A';if(value<2500)return '#FF9800';return '#F44336';}
+function airHtml(d,caps){
+  const color=colorFor(d.value), percent=Math.max(0,Math.min(100,d.value/4000*100)), style=`--air-color:${color};--value:${percent}%`;
+  const value=`${d.value} ${d.unit}`;
+  if(caps)return `<div class="air-sensor with-caps" style="${style}"><button class="air-icon" onclick="moreInfo('${d.id}')">${icon}</button><div class="air-center"><div class="air-top"><div class="air-main"><span class="air-name">${d.name}</span></div><div class="air-value"><span class="air-value-text">${value}</span></div></div><div class="air-slider"><div class="air-slider-fill"></div><div class="air-slider-thumb"></div></div></div><div class="air-cap"></div></div>`;
+  return `<div class="air-sensor no-caps" style="${style}"><div class="air-top"><div class="air-main"><button class="air-icon" onclick="moreInfo('${d.id}')">${icon}</button><span class="air-name">${d.name}</span></div><div class="air-value"><span class="air-value-text">${value}</span></div></div><div class="air-slider"><div class="air-slider-fill"></div><div class="air-slider-thumb"></div></div></div>`;
+}
+function render(id,caps){document.getElementById(id).innerHTML=demos.map(d=>`<div class="item">${airHtml(d,caps)}<div class="entity-id">${d.id} // ${d.value} ${d.unit}</div></div>`).join('');}
+function moreInfo(id){alert('HA More-Info // '+id);}
+render('capped',true);render('plain',false);
+</script>
+</body>
+</html>

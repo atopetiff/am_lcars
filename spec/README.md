@@ -149,6 +149,24 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Farben](components/humidity-no-caps/colors.md)
 - [Icon-Klick](components/humidity-no-caps/icon-click.md)
 
+### VOC
+
+- [Basis](components/voc/basis.md)
+- [Layout](components/voc/layout.md)
+- [Farbskala](components/voc/scale.md)
+
+### CO2
+
+- [Basis](components/co2/basis.md)
+- [Layout](components/co2/layout.md)
+- [Farbskala](components/co2/scale.md)
+
+### Air Quality (AQI)
+
+- [Basis](components/air-quality/basis.md)
+- [Layout](components/air-quality/layout.md)
+- [Farbskala](components/air-quality/scale.md)
+
 ### Slider Sensor
 
 - [Basis](components/slider-sensor/basis.md)

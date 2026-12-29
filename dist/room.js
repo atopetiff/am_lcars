@@ -171,6 +171,9 @@ function amCardTagFor(entity, state, options = {}) {
   if (domain === 'sensor') {
     if (deviceClass === 'temperature') return 'am-lcars-temperature-card';
     if (deviceClass === 'humidity') return 'am-lcars-humidity-card';
+    if (['volatile_organic_compounds', 'volatile_organic_compounds_parts'].includes(deviceClass)) return 'am-lcars-voc-card';
+    if (deviceClass === 'carbon_dioxide') return 'am-lcars-co2-card';
+    if (['aqi', 'air_quality'].includes(deviceClass)) return 'am-lcars-air-quality-card';
     return 'am-lcars-sensor-card';
   }
   if (domain === 'binary_sensor') return 'am-lcars-binary-card';

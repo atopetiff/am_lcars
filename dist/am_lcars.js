@@ -12,6 +12,9 @@ import './components/media-card.js';
 import './components/sensor-card.js';
 import './components/temperature-card.js';
 import './components/humidity-card.js';
+import './components/voc-card.js';
+import './components/co2-card.js';
+import './components/air-quality-card.js';
 import './components/binary-card.js';
 
 import './room.js';

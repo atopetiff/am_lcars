@@ -3,6 +3,8 @@
 - Der Raum-`.grid` erhält `caps` aus der Editor-Option `grid_caps`.
 - `grid_caps: false` (Standard) verwendet die Non-Capped-Variante; `grid_caps: true` verwendet die Capped-Variante.
 - Sensor, Temperature, Humidity und Binary Sensor rendern ihre jeweils passende Variante.
+- `volatile_organic_compounds` und `volatile_organic_compounds_parts` verwenden die VOC-Karte, `carbon_dioxide` die CO2-Karte und `aqi` beziehungsweise `air_quality` die AQI-Karte.
+- VOC, CO2 und AQI unterstützen Capped und Non-Capped mit ihrer jeweiligen Rot-nach-Grün-Farbskala.
 - `grid_as_sensor: false` (Standard) behält die normale Domain-Zuordnung bei.
 - `grid_as_sensor: true` verwendet für Domains außer `sensor` und `binary_sensor` die generische Sensor-Karte `am-lcars-sensor-card`.
 - Sensor und Binary Sensor behalten auch bei `grid_as_sensor: true` ihre spezialisierten Karten.

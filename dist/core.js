@@ -251,16 +251,17 @@ const amSharedCss = `
   .lock-icon :is(ha-icon,ha-state-icon),.lock-toggle :is(ha-icon,ha-state-icon),.lock-door :is(ha-icon,ha-state-icon),.media-play :is(ha-icon,ha-state-icon),
   .media-prev :is(ha-icon,ha-state-icon),.media-next :is(ha-icon,ha-state-icon){width:24px;height:24px;color:#000;--mdc-icon-size:24px}
   .sensor-icon :is(ha-icon,ha-state-icon),.temp-icon :is(ha-icon,ha-state-icon),.humidity-icon :is(ha-icon,ha-state-icon),.slider-sensor-icon :is(ha-icon,ha-state-icon),
-  .binary-icon :is(ha-icon,ha-state-icon){width:20px;height:20px;color:#000;--mdc-icon-size:20px}
-  .sensor.no-caps,.temp-sensor.no-caps,.humidity-sensor.no-caps,.slider-sensor.no-caps,.binary-sensor.no-caps{--am-no-caps-icon-size:calc(var(--am-base-height-sensor,30px) / 2);}
-  .sensor.no-caps .sensor-icon :is(ha-icon,ha-state-icon),.temp-sensor.no-caps .temp-icon :is(ha-icon,ha-state-icon),.humidity-sensor.no-caps .humidity-icon :is(ha-icon,ha-state-icon),.slider-sensor.no-caps .slider-sensor-icon :is(ha-icon,ha-state-icon),.binary-sensor.no-caps .binary-icon :is(ha-icon,ha-state-icon){color:#fff}
+  .binary-icon :is(ha-icon,ha-state-icon),.air-icon :is(ha-icon,ha-state-icon){width:20px;height:20px;color:#000;--mdc-icon-size:20px}
+  .sensor.no-caps,.temp-sensor.no-caps,.humidity-sensor.no-caps,.slider-sensor.no-caps,.binary-sensor.no-caps,.air-sensor.no-caps{--am-no-caps-icon-size:calc(var(--am-base-height-sensor,30px) / 2);}
+  .sensor.no-caps .sensor-icon :is(ha-icon,ha-state-icon),.temp-sensor.no-caps .temp-icon :is(ha-icon,ha-state-icon),.humidity-sensor.no-caps .humidity-icon :is(ha-icon,ha-state-icon),.slider-sensor.no-caps .slider-sensor-icon :is(ha-icon,ha-state-icon),.binary-sensor.no-caps .binary-icon :is(ha-icon,ha-state-icon),.air-sensor.no-caps .air-icon :is(ha-icon,ha-state-icon){color:#fff}
   .media-cover :is(ha-icon,ha-state-icon){width:32px;height:32px;color:#000;--mdc-icon-size:32px}
   .media-cover img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
   am-lcars-room .slider,am-lcars-room .climate,am-lcars-room .cover,am-lcars-room .lock,
   am-lcars-room .media,am-lcars-room .sensor,am-lcars-room .temp-sensor,am-lcars-room .humidity-sensor,
-  am-lcars-room .slider-sensor,am-lcars-room .binary-sensor{width:100%;max-width:100%}
+  am-lcars-room .slider-sensor,am-lcars-room .binary-sensor,am-lcars-room .air-sensor{width:100%;max-width:100%}
   am-lcars-room .grid,am-lcars-room .content{max-width:100%;min-width:0}
   am-lcars-room .grid>*,am-lcars-room .content>*{min-width:0;max-width:100%}
+  am-lcars-room .grid>am-lcars-voc-card,am-lcars-room .grid>am-lcars-co2-card,am-lcars-room .grid>am-lcars-air-quality-card{flex-basis:300px}
   am-lcars-room .grid *,am-lcars-room .content *{max-width:100%}
   am-lcars-room .grid>*{height:auto!important}
 `;

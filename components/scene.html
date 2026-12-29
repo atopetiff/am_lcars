@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Components — Scene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--orange:#ff9c00;--peach:#ffcc99;--purple:#cc99cc;--tan:#ccaa99}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);font-family:'Antonio','Arial Narrow',Arial,sans-serif}
+  body{padding:24px;max-width:1100px;margin:0 auto}
+  h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;margin:0 0 4px}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;text-transform:uppercase;margin-bottom:16px}
+  .spec b{color:var(--peach);font-weight:400}
+  .grid{display:flex;flex-wrap:wrap;gap:18px}
+  .sw{position:relative;display:flex;align-items:stretch;width:300px;height:45px;border:0;cursor:default;font-family:inherit;padding:0;overflow:hidden;border-radius:22.5px;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e}
+  .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000}
+  .sw .sw-icon svg{width:24px;height:24px}
+  .sw .sw-sep{width:4px;flex-shrink:0;background:#000}
+  .sw .sw-text{flex:1;position:relative;border:0;padding:0;font-family:inherit;cursor:pointer;text-align:left;background:var(--inactive);color:#000}
+  .sw.on .sw-text{background:var(--active);color:#000}
+  .sw .sw-label{position:absolute;right:16px;bottom:5px;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#000;white-space:nowrap}
+  .sw.unavailable{opacity:.5;cursor:default}
+  .sw.unavailable .sw-text{cursor:default}
+  .sw,.sw *{color:#000}
+</style>
+</head>
+<body>
+<h1>LCARS Components // Scene</h1>
+<div class="subtitle">Komponenten-Mockup // Spec: spec/components/scene</div>
+<h2>Spec</h2>
+<div class="spec">
+  Layout, Farben und Höhe wie <b>Switch</b><br>
+  Icon-Klick: <b>HA More-Info</b> (Demo: Alert)<br>
+  Text-Klick: <b>Szene über scene.turn_on aktivieren</b><br>
+  SVG nur als Demo-Icon; finale Icons kommen von der HA-Entität
+</div>
+<h2>Szenen</h2>
+<div class="grid" id="grid"></div>
+<script>
+const sceneIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9c0-2-1-3-3-3h-2a2 2 0 0 1-2-2V5c0-1-1-2-2-2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14" cy="7" r="1"/></svg>';
+const demos = [
+  {name:'Filmabend',on:false},
+  {name:'Nachtmodus',on:true},
+  {name:'Alle aus',on:false,unavailable:true}
+];
+function sceneHtml(d){
+  return `<div class="sw ${d.on?'on':''} ${d.unavailable?'unavailable':''}">
+    <button class="sw-icon" onclick="moreInfo('${d.name}')">${sceneIcon}</button>
+    <span class="sw-sep"></span>
+    <button class="sw-text" onclick="activateScene(this)"><span class="sw-label">${d.name}</span></button>
+  </div>`;
+}
+function activateScene(el){
+  const scene = el.closest('.sw');
+  if(scene.classList.contains('unavailable')) return;
+  scene.classList.add('on');
+}
+function moreInfo(name){
+  alert('HA More-Info // ' + name);
+}
+document.getElementById('grid').innerHTML = demos.map(sceneHtml).join('');
+</script>
+</body>
+</html>

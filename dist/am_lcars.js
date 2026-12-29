@@ -2,6 +2,7 @@ import { amEnsureGlobalStyles } from './core.js';
 
 import './components/entity-card.js';
 import './components/switch-card.js';
+import './components/scene-card.js';
 import './components/slider-card.js';
 import './components/climate-card.js';
 import './components/cover-card.js';

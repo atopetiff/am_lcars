@@ -7,6 +7,7 @@ Das Gesamtmockup ist [index.html](../index.html) und lädt [dashboard.css](dashb
 | Komponente | Mockup | Spec |
 |---|---|---|
 | Switch | [switch.html](switch.html) | [spec/components/switch](../spec/README.md#komponenten) |
+| Scene | [scene.html](scene.html) | [spec/components/scene](../spec/README.md#scene) |
 | Slider | [slider.html](slider.html) | [spec/components/slider](../spec/README.md#slider) |
 | Climate | [climate.html](climate.html) | [spec/components/climate](../spec/README.md#climate) |
 | Cover | [cover.html](cover.html) | [spec/components/cover](../spec/README.md#cover) |

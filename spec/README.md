@@ -35,6 +35,11 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Icon-Klick: More-Info](components/switch/icon-click.md)
 - [Text-Klick: Status umschalten](components/switch/text-click.md)
 
+### Scene
+
+- [Basis](components/scene/basis.md)
+- [Aktivierung](components/scene/activation.md)
+
 ### Slider
 
 - [Höhe](components/slider/height.md)

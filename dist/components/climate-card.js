@@ -20,10 +20,8 @@ amAddComponentStyles(`
     font-weight:700;letter-spacing:1px;pointer-events:none;}
   .climate-soll-group{position:absolute;top:2px;right:12px;z-index:3;display:flex;align-items:center;
     gap:8px;color:#000;font-size:14px;font-weight:700;letter-spacing:1px;pointer-events:none;}
-  .climate-soll{width:64px;height:18px;border:0;padding:0;background:transparent;color:#000;
-    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;text-align:right;pointer-events:auto;}
-  .climate-soll::-webkit-outer-spin-button,.climate-soll::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
-  .climate-soll[type=number]{-moz-appearance:textfield;appearance:textfield;}
+  .climate-soll{display:block;width:64px;height:18px;line-height:18px;color:#000;
+    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;text-align:right;pointer-events:none;}
   .climate,.climate *{color:#000;}
 `);
 
@@ -47,7 +45,7 @@ function amClimateHtml(info) {
       <input type="range" class="climate-range" min="${min}" max="${max}" step="${step}" value="${target}" aria-label="${amEscape(name)}">
       <span class="climate-ist">IST ${amFormatNumber(actual, info.displayPrecision)}</span>
       <div class="climate-soll-group"><span>SOLL</span>
-        <input type="number" class="climate-soll" min="${min}" max="${max}" step="${step}" value="${amFormatNumber(target, info.displayPrecision)}" aria-label="${amEscape(name)}">
+        <span class="climate-soll">${amFormatNumber(target, info.displayPrecision)}</span>
       </div>
     </div>
   </div>`;
@@ -61,7 +59,7 @@ class AmLcarsClimateCard extends AmLcarsEntityCard {
     const root = this.querySelector('.climate');
     const field = root.querySelector('.climate-field');
     const range = root.querySelector('.climate-range');
-    const number = root.querySelector('.climate-soll');
+    const soll = root.querySelector('.climate-soll');
     const min = Number(range.min);
     const max = Number(range.max);
     const update = (value, call) => {
@@ -69,7 +67,7 @@ class AmLcarsClimateCard extends AmLcarsEntityCard {
       const pct = (next - min) / (max - min) * 100;
       field.style.setProperty('--value', `${pct}%`);
       range.value = next;
-      number.value = amFormatNumber(next, info.displayPrecision);
+      soll.textContent = amFormatNumber(next, info.displayPrecision);
       if (call) amCallService(this, 'climate.set_temperature', { temperature: next });
     };
     amBindMoreInfo(this, '.climate-icon');
@@ -79,7 +77,6 @@ class AmLcarsClimateCard extends AmLcarsEntityCard {
     });
     range.addEventListener('input', () => update(range.value, false));
     range.addEventListener('change', () => update(range.value, true));
-    number.addEventListener('change', () => update(number.value, true));
     });
   }
 }

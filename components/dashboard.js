@@ -76,7 +76,7 @@ function dashClimateHtml(e){
       <input type="range" class="climate-range" data-id="${e.id}" min="${e.min}" max="${e.max}" step="${e.step}" value="${e.target}" oninput="dashClimateRange(this)">
       <span class="climate-ist">IST ${e.actual.toFixed(1)}</span>
       <div class="climate-soll-group"><span>SOLL</span>
-        <input type="number" class="climate-soll" data-id="${e.id}" min="${e.min}" max="${e.max}" step="${e.step}" value="${e.target}" oninput="dashClimateNumber(this)">
+        <span class="climate-soll">${e.target}</span>
       </div>
     </div>
   </div>`;
@@ -87,23 +87,10 @@ function dashClimatePower(id){
 }
 function dashClimateRange(input){
   const field = input.closest('.climate-field');
-  field.querySelector('.climate-soll').value = input.value;
+  field.querySelector('.climate-soll').textContent = input.value;
   field.style.setProperty('--value',dashPct(Number(input.value),Number(input.min),Number(input.max)) + '%');
   const e = dashEntity(input.dataset.id);
   if(e) e.target = Number(input.value);
-}
-function dashClimateNumber(input){
-  if(input.value === '') return;
-  let value = Number(input.value);
-  if(Number.isNaN(value)) return;
-  const field = input.closest('.climate-field');
-  const range = field.querySelector('.climate-range');
-  value = Math.min(Number(range.max),Math.max(Number(range.min),value));
-  range.value = value;
-  input.value = value;
-  field.style.setProperty('--value',dashPct(value,Number(range.min),Number(range.max)) + '%');
-  const e = dashEntity(input.dataset.id);
-  if(e) e.target = value;
 }
 function dashCoverHtml(e){
   const closed = e.position;

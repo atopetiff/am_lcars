@@ -50,11 +50,8 @@
     font-weight:700;letter-spacing:1px;pointer-events:none;}
   .climate-soll-group{position:absolute;top:2px;right:12px;z-index:3;display:flex;align-items:center;
     gap:8px;color:#000;font-size:14px;font-weight:700;letter-spacing:1px;pointer-events:none;}
-  .climate-soll{width:64px;height:18px;border:0;padding:0;background:transparent;color:#000;
-    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;text-align:right;pointer-events:auto;}
-  .climate-soll::-webkit-outer-spin-button,.climate-soll::-webkit-inner-spin-button{
-    -webkit-appearance:none;margin:0;}
-  .climate-soll[type=number]{-moz-appearance:textfield;appearance:textfield;}
+  .climate-soll{display:block;width:64px;height:18px;line-height:18px;color:#000;
+    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;text-align:right;pointer-events:none;}
   .climate,.climate *{color:#000;}
 </style>
 </head>
@@ -65,7 +62,7 @@
 <div class="spec">
   Höhe: <b>45px</b> — Icon-Segment links <b>45px</b> — Power-Schalter zwischen Icon und Slider<br>
   <b>4px schwarze Trennbalken</b> — Icon-Hintergrund immer Aktiv<br>
-  <b>IST oben links</b> — <b>SOLL ganz rechts</b> — keine Celsius-Einheit<br>  Soll numerisch editierbar, Slider synchron<br>
+  <b>IST oben links</b> — <b>SOLL ganz rechts</b> — keine Celsius-Einheit<br>  Soll nur Anzeige, Slider synchron<br>
   Farben: <b>Aktiv Lila #CC99CC</b> / <b>Inaktiv helles Oker #DDA15E</b><br>
   Track volle Höhe — Thumb <b>schwarzer Balken 4px</b> — Rechtsrand gerundet<br>
   Power-Schalter: <b>AN Aktiv / AUS Inaktiv</b> — Icon-Klick: <b>HA More-Info</b> (Demo: Alert)
@@ -96,7 +93,7 @@ function climateHtml(d){
         <span class="climate-ist">IST ${d.actual.toFixed(1)}</span>
         <div class="climate-soll-group">
           <span>SOLL</span>
-          <input type="number" class="climate-soll" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.target}" oninput="updateFromNumber(this)">
+          <span class="climate-soll">${d.target}</span>
         </div>
       </div>
     </div>
@@ -108,19 +105,8 @@ function togglePower(button){
 }
 function updateFromRange(range){
   const field = range.closest('.climate-field');
-  field.querySelector('.climate-soll').value = range.value;
+  field.querySelector('.climate-soll').textContent = range.value;
   const pct = (range.value - range.min) / (range.max - range.min) * 100;
-  field.style.setProperty('--value',pct + '%');
-}
-function updateFromNumber(number){
-  const field = number.closest('.climate-field');
-  const range = field.querySelector('.climate-range');
-  if(number.value === '') return;
-  let value = Number(number.value);
-  if(Number.isNaN(value)) return;
-  value = Math.min(range.max,Math.max(range.min,value));
-  range.value = value;
-  const pct = (value - range.min) / (range.max - range.min) * 100;
   field.style.setProperty('--value',pct + '%');
 }
 function moreInfo(id){

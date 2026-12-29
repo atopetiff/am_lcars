@@ -13,6 +13,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Kiosk Mode](dashboard/kiosk.md)
 - [Raumlayout](dashboard/layout.md)
 - [Alarm-Buttons und Rahmen](dashboard/alarms.md)
+- [Raumfarben](dashboard/room-colors.md)
 
 ## Design
 

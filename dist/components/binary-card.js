@@ -2,7 +2,8 @@ import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amRender, amIco
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
-  .binary-sensor{display:flex;align-items:stretch;width:300px;height:var(--am-base-height-sensor,30px);}
+  .binary-sensor{display:flex;align-items:stretch;width:300px;height:var(--am-base-height-sensor,30px);--active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);--state:var(--inactive);}
+  .binary-sensor.on{--state:var(--active);}
   .binary-main{flex:1;min-width:0;display:flex;align-items:stretch;gap:0;
     background:var(--state);border-radius:var(--am-sensor-radius,15px) 0 0 var(--am-sensor-radius,15px);}
   .binary-label{display:flex;align-items:center;gap:8px;flex-shrink:0;
@@ -25,9 +26,8 @@ amAddComponentStyles(`
 function amBinaryHtml(info) {
   const { unavailable, name, icon, state } = info;
   const on = state?.state === 'on';
-  const color = on ? '#CC99CC' : '#DDA15E';
   const label = on ? 'EIN' : 'AUS';
-  return `<div class="binary-sensor ${unavailable ? 'unavailable' : ''}" style="--state:${color}">
+  return `<div class="binary-sensor ${on ? 'on' : ''} ${unavailable ? 'unavailable' : ''}">
     <div class="binary-main">
       <div class="binary-label">
         <button class="binary-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>

@@ -3,7 +3,7 @@ import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
   .media{display:flex;align-items:stretch;width:660px;height:var(--am-double-height-input,94px);
-    border-radius:var(--am-input-radius,22.5px) 0 0 var(--am-input-radius,22.5px);overflow:hidden;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e;}
+    border-radius:var(--am-input-radius,22.5px) 0 0 var(--am-input-radius,22.5px);overflow:hidden;background:#000;color:#000;--active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);}
   .media-cover{width:var(--am-double-height-input,94px);height:var(--am-double-height-input,94px);flex-shrink:0;border:0;padding:0;font-family:inherit;cursor:pointer;border-radius:var(--am-input-radius,22.5px) 0 0 var(--am-input-radius,22.5px);
     display:flex;align-items:center;justify-content:center;color:#000;font-size:18px;font-weight:700;letter-spacing:2px;}
   .media-sep{width:4px;flex-shrink:0;background:#000;}

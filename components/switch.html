@@ -33,8 +33,8 @@
   .sw{position:relative;display:flex;align-items:stretch;width:300px;height:45px;
     border:none;cursor:default;font-family:inherit;padding:0;overflow:hidden;
     border-radius:22.5px;background:#000;color:#000;
-    /* Nur 2 Farben pro Schalter: Aktiv = Lila, Inaktiv = helles Oker */
-    --active:#cc99cc; --inactive:#dda15e;}
+    /* Aktiv = Raumfarbe 1, Inaktiv = Raumfarbe 3 */
+    --active:var(--am-room-color-1,#cc6699); --inactive:var(--am-room-color-3,#9999ff);}
   .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;font-family:inherit;cursor:pointer;
     /* Icon-Teil: Hintergrund IMMER Aktiv-Farbe, Icon immer schwarz */
     background:var(--active);color:#000;}
@@ -64,7 +64,7 @@
 
 <h2>Spec</h2>
 <div class="spec">
-  Nur <b>2 Farben</b> pro Schalter: <b>Aktiv = Lila #CC99CC</b> / <b>Inaktiv = helles Oker #DDA15E</b><br>
+  Nur <b>2 Farben</b> pro Schalter: <b>Aktiv = Raumfarbe 1 #cc6699</b> / <b>Inaktiv = Raumfarbe 3 #9999ff</b><br>
   Icon und Text: <b>immer schwarz</b><br>
   Höhe: <b>45px</b><br>
   Icon-Teil: <b>Hintergrund immer Aktiv-Farbe</b>, 45px breit, Position links (Default) oder rechts<br>

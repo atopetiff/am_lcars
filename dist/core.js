@@ -1,4 +1,4 @@
-const amDefaultColors = { color1: '#c69', color2: '#cc99cc', color3: '#99f', color4: '#99c' };
+const amDefaultColors = { color1: '#cc6699', color2: '#cc99cc', color3: '#9999ff', color4: '#9999cc' };
 const amDefaultBaseHeightInput = 45;
 const amDefaultBaseHeightSensor = 30;
 const amDefaultAlarmColor = '#cc0000';
@@ -11,6 +11,46 @@ function amEscape(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
+}
+
+function amNormalizeColor(value) {
+  const color = String(value ?? '').trim();
+  if (/^#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/i.test(color)) return color;
+  if (/^[a-z]+$/i.test(color)) return color;
+  if (/^(?:rgb|hsl)a?\([0-9.,%\s+-]+\)$/i.test(color)) return color;
+  return null;
+}
+
+function amParseRoomColors(value) {
+  const values = String(value ?? '').split(',');
+  if (values.length !== 4) return null;
+  const colors = values.map(amNormalizeColor);
+  if (colors.some(color => !color)) return null;
+  return { color1: colors[0], color2: colors[1], color3: colors[2], color4: colors[3] };
+}
+
+function amConfiguredRoomColors(config = {}) {
+  const source = config?.dashboardConfig ? { ...config, ...config.dashboardConfig } : (config || {});
+  const colors = {};
+  for (let index = 1; index <= 4; index += 1) {
+    const key = `color${index}`;
+    colors[key] = amNormalizeColor(source[key] ?? source[`room_color_${index}`]) || amDefaultColors[key];
+  }
+  return colors;
+}
+
+function amResolveRoomColors(hass, areaId, config = {}) {
+  const source = config?.dashboardConfig ? { ...config, ...config.dashboardConfig } : (config || {});
+  const configured = amConfiguredRoomColors(source);
+  if (source.color_overwrite === true || source.colors_overwrite === true || source.room_color_overwrite === true) {
+    return configured;
+  }
+  const colorEntity = Object.values(hass?.entities || {}).find(entity =>
+    entity.area_id === areaId &&
+    (entity.labels || []).some(label => String(label).toLowerCase() === 'lcars_color')
+  );
+  if (!colorEntity) return configured;
+  return amParseRoomColors(hass?.states?.[colorEntity.entity_id]?.state) || configured;
 }
 
 function amIconHtml(icon, entityId) {
@@ -238,6 +278,10 @@ function amEnsureGlobalStyles() {
 
 export {
   amDefaultColors,
+  amNormalizeColor,
+  amParseRoomColors,
+  amConfiguredRoomColors,
+  amResolveRoomColors,
   amDefaultBaseHeightInput,
   amDefaultBaseHeightSensor,
   amDefaultAlarmColor,

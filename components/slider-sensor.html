@@ -10,7 +10,7 @@
 <style>
   :root{
     --orange:#ff9c00; --peach:#ffcc99; --purple:#cc99cc; --tan:#ccaa99;
-    --blue:#99ccff; --active:#cc99cc; --inactive:#dda15e;
+    --blue:#99ccff; --active:var(--am-room-color-1,#cc6699); --inactive:var(--am-room-color-3,#9999ff);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:#000;color:var(--peach);
@@ -57,9 +57,9 @@
 <h2>Spec</h2>
 <div class="spec">
   Read-only <b>Slider-Sensor ohne Farbskala</b><br>
-  Höhe: <b>30px</b> — linke und rechte Caps in <b>Aktiv Lila</b>, äußere Ränder gerundet<br>
+  Höhe: <b>30px</b> — linke und rechte Caps in <b>Raumfarbe 1</b>, äußere Ränder gerundet<br>
   Icon: <b>schwarz im linken Cap</b> — Name: <b>weiß auf Schwarz</b><br>
-  Wert: <b>Aktiv Lila auf Schwarz</b> — Slider-Aktivteil in Aktiv Lila<br>
+  Wert: <b>Raumfarbe 1 auf Schwarz</b> — Slider-Aktivteil in Raumfarbe 1<br>
   Slider: <b>Demo 0–100</b> — finale Min/Max später von HA oder Parameter<br>
   Inaktivteil <b>Oker</b>, Thumb: <b>schwarzer Balken 4px</b><br>
   Links und rechts jeweils <b>4px Abstand</b> zwischen Caps und Slider<br>

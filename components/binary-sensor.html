@@ -10,7 +10,7 @@
 <style>
   :root{
     --orange:#ff9c00; --peach:#ffcc99; --purple:#cc99cc; --tan:#ccaa99;
-    --blue:#99ccff; --active:#cc99cc; --inactive:#dda15e;
+    --blue:#99ccff; --active:var(--am-room-color-1,#cc6699); --inactive:var(--am-room-color-3,#9999ff);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:#000;color:var(--peach);
@@ -56,8 +56,8 @@
 <div class="spec">
   Vorschlag für einen <b>Read-only Ein/Aus-Sensor</b> auf Basis des Temperatur-Sensors<br>
   Höhe: <b>30px</b> — linker Block mit Icon und Name, schwarzer Wertbereich, rechter Cap<br>
-  <b>EIN:</b> nur Aktiv Lila — <b>AUS:</b> Aktiv Lila + Inaktiv Oker<br>
-  Icon+Name immer Aktiv Lila — Freier Bereich danach, Cap, Wert und Strich: EIN Aktiv, AUS Inaktiv<br>
+  <b>EIN:</b> nur Raumfarbe 1 — <b>AUS:</b> Raumfarbe 1 + Raumfarbe 3<br>
+  Icon+Name immer Raumfarbe 1 — Freier Bereich danach, Cap, Wert und Strich: EIN Raumfarbe 1, AUS Raumfarbe 3<br>
   Trennung nach Icon+Name: <b>4px schwarzer Balken</b><br>
   Text und Icon links <b>schwarz</b> — Wert auf Schwarz in Statusfarbe<br>
   Nur Anzeige, keine Statusänderung durch Benutzer — Icon-Klick optional More-Info<br>
@@ -74,8 +74,8 @@ const demos = [
   {id:'binary.heating',name:'Heizung',on:false}
 ];
 function binarySensorHtml(d){
-  const color = d.on ? '#CC99CC' : '#DDA15E';
-  const colorLabel = d.on ? '#CC99CC' : '#CC99CC + #DDA15E';
+  const color = d.on ? 'var(--am-room-color-1,#cc6699)' : 'var(--am-room-color-3,#9999ff)';
+  const colorLabel = d.on ? 'color1' : 'color1 + color3';
   const label = d.on ? 'EIN' : 'AUS';
   return `<div class="item">
     <div class="binary-sensor" style="--state:${color}">

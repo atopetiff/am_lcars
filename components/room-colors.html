@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Components — Raumfarben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--orange:#ff9c00;--peach:#ffcc99;--purple:#cc99cc;--tan:#ccaa99;--voyager1:#cc6699;--voyager2:#cc99cc;--voyager3:#9999ff;--voyager4:#9999cc}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);font-family:'Antonio','Arial Narrow',Arial,sans-serif}
+  body{padding:24px;max-width:1100px;margin:0 auto}
+  h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;margin:0 0 4px}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;text-transform:uppercase;margin-bottom:16px}
+  .spec b{color:var(--peach);font-weight:400}
+  .default-palette,.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .swatch{height:54px;display:flex;align-items:flex-end;padding:6px;background:var(--swatch);color:#000;font-size:12px;font-weight:700}
+  .palette-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .palette-card{--c1:#aa0000;--c2:#aa1111;--c3:#aa2222;--c4:#aa3333;border:1px solid #333;padding:14px;background:#050505}
+  .palette-card h3{color:var(--c1);font-size:17px;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px}
+  .palette-card p{color:var(--tan);font-size:12px;line-height:1.5;margin:0 0 12px}
+  .mini-room{background:#000;padding:8px;border:1px solid #222}
+  .mini-header{height:24px;background:var(--c2);display:flex;align-items:center;justify-content:space-between;padding:0 8px;color:#000;font-size:12px}
+  .mini-title-end{width:24px;height:24px;background:var(--c1)}
+  .mini-nav{height:24px;background:var(--c3);color:#000;display:flex;align-items:center;padding:0 8px;font-size:12px;margin:6px 0}
+  .mini-footer{height:18px;background:var(--c4);margin-top:6px}
+  .sample{display:flex;height:36px;margin-top:8px;--active:var(--c1);--inactive:var(--c3);overflow:hidden;border-radius:18px 0 0 18px}
+  .sample .sample-icon{width:36px;flex-shrink:0;background:var(--active);color:#000;display:flex;align-items:center;justify-content:center}
+  .sample .sample-sep{width:4px;background:#000;flex-shrink:0}
+  .sample .sample-text{flex:1;background:var(--inactive);color:#000;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 8px 4px;font-size:12px}
+  .sample.on .sample-text{background:var(--active)}
+  .helper-state{color:var(--c3);font-size:12px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>LCARS Components // Raumfarben</h1>
+<div class="subtitle">Komponenten-Mockup // Spec: spec/dashboard/room-colors.md</div>
+<h2>Voyager-Default</h2>
+<div class="spec">Vier Farben pro Design: <b>color1 Aktiv</b>, <b>color2 Rahmen/Header</b>, <b>color3 Inaktiv/Navigation</b>, <b>color4 Footer/Info</b>.</div>
+<div class="default-palette">
+  <div class="swatch" style="--swatch:var(--voyager1)">color1 #cc6699</div>
+  <div class="swatch" style="--swatch:var(--voyager2)">color2 #cc99cc</div>
+  <div class="swatch" style="--swatch:var(--voyager3)">color3 #9999ff</div>
+  <div class="swatch" style="--swatch:var(--voyager4)">color4 #9999cc</div>
+</div>
+<h2>Helper, Fallback und Overwrite</h2>
+<div class="palette-grid">
+  <section class="palette-card" style="--c1:#aa5577;--c2:#aa88aa;--c3:#8888cc;--c4:#8888aa">
+    <h3>Helper</h3>
+    <p>Raum-zugeordnete Texthelfer-Entität mit Label <b>LCARS_color</b>.</p>
+    <div class="helper-state">#aa5577,#aa88aa,#8888cc,#8888aa</div>
+    <div class="mini-room"><div class="mini-header">Raum <span class="mini-title-end"></span></div><div class="mini-nav">Räume</div><div class="sample"><div class="sample-icon">●</div><div class="sample-sep"></div><div class="sample-text">Aktiv</div></div><div class="sample"><div class="sample-icon">●</div><div class="sample-sep"></div><div class="sample-text">Inaktiv</div></div><div class="mini-footer"></div></div>
+  </section>
+  <section class="palette-card" style="--c1:#ff8800;--c2:#ffaa44;--c3:#ffcc99;--c4:#d0b0a0">
+    <h3>Globaler Fallback</h3>
+    <p>Ohne gültigen Helper werden die vier globalen Config-Farben verwendet.</p>
+    <div class="helper-state">color1 … color4</div>
+    <div class="mini-room"><div class="mini-header">Raum <span class="mini-title-end"></span></div><div class="mini-nav">Räume</div><div class="sample on"><div class="sample-icon">●</div><div class="sample-sep"></div><div class="sample-text">Aktiv</div></div><div class="sample"><div class="sample-icon">●</div><div class="sample-sep"></div><div class="sample-text">Inaktiv</div></div><div class="mini-footer"></div></div>
+  </section>
+  <section class="palette-card" style="--c1:#102030;--c2:#203040;--c3:#304050;--c4:#405060">
+    <h3>Overwrite</h3>
+    <p><b>color_overwrite: true</b> erzwingt die Config-Farben, auch wenn der Helper andere Werte enthält.</p>
+    <div class="helper-state">Helper wird ignoriert</div>
+    <div class="mini-room"><div class="mini-header">Raum <span class="mini-title-end"></span></div><div class="mini-nav">Räume</div><div class="sample on"><div class="sample-icon">●</div><div class="sample-sep"></div><div class="sample-text">Aktiv</div></div><div class="sample"><div class="sample-icon">●</div><div class="sample-sep"></div><div class="sample-text">Inaktiv</div></div><div class="mini-footer"></div></div>
+  </section>
+</div>
+</body>
+</html>

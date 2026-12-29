@@ -1,5 +1,6 @@
 import {
   amDefaultColors,
+  amResolveRoomColors,
   amDefaultBaseHeightInput,
   amDefaultBaseHeightSensor,
   amDefaultAlarmColor,
@@ -38,12 +39,12 @@ function amRoomStyles(c, absoluteFullscreen = true) {
         "rooms rooms . . . . corner corner corner corner"
         "rooms rooms . buttons buttons . corner corner corner corner";
     }
-    .rooms{grid-area:rooms;background-color:${c.color3};overflow:hidden}
+    .rooms{grid-area:rooms;background-color:var(--am-room-color-3,${c.color3});overflow:hidden}
     .side{grid-area:side;background-color:var(--am-alert-frame-color,${amAlarmRoomColor})}
     .corner{grid-area:corner;z-index:1;position:relative;overflow:hidden;background-color:var(--am-alert-frame-color,${amAlarmRoomColor});border-bottom-right-radius:50px}
     .corner:after{content:"";position:absolute;top:0;left:0;width:calc(100% - 10px);height:calc(100% - 30px);background:black;border-bottom-right-radius:30px}
     .content{grid-area:content;z-index:90}
-    .infoborder{grid-area:infoborder;background-color:${c.color4}}
+    .infoborder{grid-area:infoborder;background-color:var(--am-room-color-4,${c.color4})}
     .footer{grid-area:footer}
     .header{grid-area:header}
     .title{grid-area:title}
@@ -52,23 +53,23 @@ function amRoomStyles(c, absoluteFullscreen = true) {
     .grid>*{flex-basis:120px;flex-grow:1}
     .buttons{grid-area:buttons;display:flex;gap:6px;overflow:hidden}
     .buttons>*{flex-basis:50px;flex-grow:1;flex-shrink:1}
-    .actionborder{grid-area:actionborder;border-top:10px solid ${c.color2};display:flex;flex-direction:column;gap:4px;padding:4px 0;overflow-y:auto;min-height:0}
+    .actionborder{grid-area:actionborder;border-top:10px solid var(--am-room-color-2,${c.color2});display:flex;flex-direction:column;gap:4px;padding:4px 0;overflow-y:auto;min-height:0}
     .content{grid-area:content;background-color:black;margin-top:-15px;margin-bottom:-20px;border-top-left-radius:20px;border-bottom-right-radius:20px;overflow:auto;min-height:0;display:flex;flex-direction:column;gap:6px}
     .content>*{flex-shrink:0}
     .content>.locks,.content>.power,.content>.covers{display:flex;flex-wrap:wrap;gap:6px}
     .content>.locks>*,.content>.power>*,.content>.covers>*{flex-basis:135px;flex-grow:1;flex-shrink:1}
     .content>.climate,.content>.trv,.content>.mediaplayer{display:flex;flex-direction:column;overflow:visible;gap:4px;flex-shrink:0;max-height:none}
     .content>.climate>*,.content>.trv>*,.content>.mediaplayer>*{flex-shrink:0;max-height:none}
-    .footer{grid-area:footer;background-color:${c.color4};border-bottom-left-radius:50px;position:relative}
-    .header{grid-area:header;background-color:${c.color2};border-top-left-radius:50px;position:relative}
+    .footer{grid-area:footer;background-color:var(--am-room-color-4,${c.color4});border-bottom-left-radius:50px;position:relative}
+    .header{grid-area:header;background-color:var(--am-room-color-2,${c.color2});border-top-left-radius:50px;position:relative}
     .title{grid-area:title;background-color:black;display:grid;grid-template-columns:1fr auto 20px;grid-template-rows:1fr;align-items:center;padding-left:4px}
-    .title>.fill{height:100%;background-color:${c.color2}}
+    .title>.fill{height:100%;background-color:var(--am-room-color-2,${c.color2})}
     .title>span{font-family:'Antonio',monospace,Arial,sans-serif;text-transform:uppercase;font-size:22px;line-height:20px;padding:0 4px 1px}
-    .title>.end{height:100%;background-color:${c.color1};border-top-right-radius:100%;border-bottom-right-radius:100%}
+    .title>.end{height:100%;background-color:var(--am-room-color-1,${c.color1});border-top-right-radius:100%;border-bottom-right-radius:100%}
     .footer:after,.header:after{content:"";position:absolute;height:calc(100% - 8px);background:black}
     .footer:after{width:calc(100% - 30px);left:30px;bottom:8px;right:0;border-bottom-left-radius:50px}
     .header:after{width:calc(100% - 80px);left:80px;top:8px;border-top-left-radius:50px}
-    .am-nav{width:100%;height:45px;border:0;border-radius:22.5px;background:${c.color3};color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-weight:700;letter-spacing:1px;cursor:pointer}
+    .am-nav{width:100%;height:45px;border:0;border-radius:22.5px;background:var(--am-room-color-3,${c.color3});color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-weight:700;letter-spacing:1px;cursor:pointer}
 
     @media (width > 450px){
       .room{
@@ -111,7 +112,7 @@ function amRoomStyles(c, absoluteFullscreen = true) {
       .infoborder{position:relative;border-bottom-right-radius:50px}
       .infoborder:after{content:"";background:black;position:absolute;width:calc(100% - 80px);height:calc(100% - 8px);top:0;left:0;border-bottom-right-radius:20px}
       .buttons>*{order:2}
-      .buttons:before{content:"";height:100%;width:20px;background:${c.color2};order:1;border-radius:15px 0 0 15px}
+      .buttons:before{content:"";height:100%;width:20px;background:var(--am-room-color-2,${c.color2});order:1;border-radius:15px 0 0 15px}
       .grid{align-content:space-between;border-radius:0 0 25px 0}
     }
   `;
@@ -180,9 +181,12 @@ class AmLcarsRoom extends HTMLElement {
     this._config = config;
     this.config = config;
     this._dc = { absolute_fullscreen: true, ...(config.dashboardConfig || {}) };
-    this.colors = amDefaultColors;
+    this.colors = this._hass
+      ? amResolveRoomColors(this._hass, config.area_id, this._dc)
+      : { ...amDefaultColors };
     this._roomReady = false;
     this._applyHeightConfig();
+    this._applyColorConfig();
   }
 
   _applyHeightConfig() {
@@ -196,6 +200,13 @@ class AmLcarsRoom extends HTMLElement {
     this.style.setProperty('--am-sensor-radius', `${sensorHeight / 2}px`);
   }
 
+  _applyColorConfig() {
+    if (!this.style || !this.colors) return;
+    for (let index = 1; index <= 4; index += 1) {
+      this.style.setProperty(`--am-room-color-${index}`, this.colors[`color${index}`]);
+    }
+  }
+
   set hass(hass) {
     this._hass = hass;
     if (!this._roomReady) {
@@ -207,6 +218,8 @@ class AmLcarsRoom extends HTMLElement {
 
   _render() {
     if (!this._config || !this._hass) return;
+    this.colors = amResolveRoomColors(this._hass, this._config.area_id, this._dc);
+    this._applyColorConfig();
     this._applyHeightConfig();
     this.innerHTML = `<style>${amRoomStyles(this.colors, this._dc.absolute_fullscreen)}\n${amComponentStyles()}</style>${amRoomHtml(this.config.room)}`;
     this._cards = new Map();
@@ -248,6 +261,12 @@ class AmLcarsRoom extends HTMLElement {
     if (this._roomStructureKey() !== this._structureKey) {
       this._render();
       return;
+    }
+    const colors = amResolveRoomColors(hass, this._config.area_id, this._dc);
+    const previousColors = this.colors || amDefaultColors;
+    if (Object.keys(colors).some(key => colors[key] !== previousColors[key])) {
+      this.colors = colors;
+      this._applyColorConfig();
     }
     this._updateAlarmFrame();
     for (const [entityId, cards] of this._cards) {
@@ -317,7 +336,7 @@ class AmLcarsRoom extends HTMLElement {
     const redActive = this._redAlertEntityId
       && this._hass.states[this._redAlertEntityId]?.state === 'on';
     this.style.setProperty('--am-alert-frame-color',
-      redActive ? (this._dc.alarm_color || amDefaultAlarmColor) : amAlarmRoomColor);
+      redActive ? (this._dc.alarm_color || amDefaultAlarmColor) : (this.colors?.color2 || amAlarmRoomColor));
   }
 
   _addNav(selector, label, path) {

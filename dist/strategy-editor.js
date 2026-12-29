@@ -1,15 +1,37 @@
 import {
   amDefaultBaseHeightInput,
   amDefaultBaseHeightSensor,
-  amDefaultAlarmColor
+  amDefaultAlarmColor,
+  amDefaultColors
 } from './core.js';
 
-const amEditorOptions = [
-  { key: 'base_height_input', label: 'Base Height Input', defaultValue: amDefaultBaseHeightInput, type: 'number' },
-  { key: 'base_height_sensor', label: 'Base Height Sensor', defaultValue: amDefaultBaseHeightSensor, type: 'number' },
-  { key: 'absolute_fullscreen', label: 'Absoluter Fullscreen', defaultValue: true, type: 'checkbox' },
-  { key: 'alarm_color', label: 'Alarm Farbe', defaultValue: amDefaultAlarmColor, type: 'color' }
+const amEditorGroups = [
+  {
+    title: 'Allgemein',
+    options: [
+      { key: 'base_height_input', label: 'Base Height Input', defaultValue: amDefaultBaseHeightInput, type: 'number' },
+      { key: 'base_height_sensor', label: 'Base Height Sensor', defaultValue: amDefaultBaseHeightSensor, type: 'number' },
+      { key: 'absolute_fullscreen', label: 'Absoluter Fullscreen', defaultValue: true, type: 'checkbox' }
+    ]
+  },
+  {
+    title: 'Alarm',
+    options: [
+      { key: 'alarm_color', label: 'Alarm Farbe', defaultValue: amDefaultAlarmColor, type: 'color' }
+    ]
+  },
+  {
+    title: 'Raumfarben (global)',
+    options: [
+      { key: 'color1', alias: 'room_color_1', label: 'Raumfarbe 1', defaultValue: amDefaultColors.color1, type: 'color' },
+      { key: 'color2', alias: 'room_color_2', label: 'Raumfarbe 2', defaultValue: amDefaultColors.color2, type: 'color' },
+      { key: 'color3', alias: 'room_color_3', label: 'Raumfarbe 3', defaultValue: amDefaultColors.color3, type: 'color' },
+      { key: 'color4', alias: 'room_color_4', label: 'Raumfarbe 4', defaultValue: amDefaultColors.color4, type: 'color' },
+      { key: 'color_overwrite', alias: 'room_color_overwrite', label: 'Eigene Farben immer verwenden', defaultValue: false, type: 'checkbox' }
+    ]
+  }
 ];
+const amEditorOptions = amEditorGroups.flatMap(group => group.options);
 
 class AmLcarsStrategyEditor extends HTMLElement {
   setConfig(config) {
@@ -30,6 +52,8 @@ class AmLcarsStrategyEditor extends HTMLElement {
         am-lcars-strategy-editor{display:block;font-family:'Antonio',monospace,Arial,sans-serif}
         .am-editor{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--primary-background-color,#000);color:var(--primary-text-color,#fff)}
         .am-editor-title{font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+        .am-editor-group{display:flex;flex-direction:column;gap:12px}
+        .am-editor-group-title{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--secondary-text-color,#bbb)}
         .am-editor-field{display:flex;flex-direction:column;gap:4px;font-size:14px}
         .am-editor-field input{height:45px;border:0;border-radius:22.5px;padding:0 12px;background:var(--secondary-background-color,#222);color:inherit;font:inherit}
         .am-editor-field input[type=checkbox]{width:24px;height:24px;border-radius:4px;padding:0}
@@ -37,18 +61,25 @@ class AmLcarsStrategyEditor extends HTMLElement {
       </style>
       <div class="am-editor">
         <div class="am-editor-title">AM LCARS Konfiguration</div>
-        ${amEditorOptions.map(option => {
-          const value = this._config[option.key] ?? option.defaultValue;
-          const input = option.type === 'checkbox'
-            ? `<input type="checkbox" data-key="${option.key}" ${value ? 'checked' : ''}>`
-            : option.type === 'color'
-              ? `<input type="color" data-key="${option.key}" value="${value}">`
-              : `<input type="number" min="10" max="200" step="1" data-key="${option.key}" value="${value}">`;
-          return `<label class="am-editor-field">
-            <span>${option.label}${option.type === 'number' ? ' (px)' : ''}</span>
-            ${input}
-          </label>`;
-        }).join('')}
+        ${amEditorGroups.map(group => `
+          <section class="am-editor-group">
+            <div class="am-editor-group-title">${group.title}</div>
+            ${group.options.map(option => {
+              const value = this._config[option.key]
+                ?? (option.alias ? this._config[option.alias] : undefined)
+                ?? option.defaultValue;
+              const input = option.type === 'checkbox'
+                ? `<input type="checkbox" data-key="${option.key}" ${value ? 'checked' : ''}>`
+                : option.type === 'color'
+                  ? `<input type="color" data-key="${option.key}" value="${value}">`
+                  : `<input type="number" min="10" max="200" step="1" data-key="${option.key}" value="${value}">`;
+              return `<label class="am-editor-field">
+                <span>${option.label}${option.type === 'number' ? ' (px)' : ''}</span>
+                ${input}
+              </label>`;
+            }).join('')}
+          </section>
+        `).join('')}
       </div>
     `;
     this.querySelectorAll('input[data-key]').forEach(input => {
@@ -63,6 +94,7 @@ class AmLcarsStrategyEditor extends HTMLElement {
     const option = amEditorOptions.find(entry => entry.key === key);
     if (!option) return;
     const config = { ...this._config };
+    if (option.alias) delete config[option.alias];
     if (option.type === 'checkbox' || option.type === 'color') {
       if (value === option.defaultValue) delete config[key];
       else config[key] = value;

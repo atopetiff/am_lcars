@@ -1,4 +1,4 @@
 # Media-Farben
 
-- Nur zwei Farben für Controls: Aktiv Lila `#CC99CC`, Inaktiv helles Oker `#DDA15E`.
+- Controls: Aktiv Raumfarbe 1 (`color1`, Voyager-Standard `#cc6699`), Inaktiv Raumfarbe 3 (`color3`, Voyager-Standard `#9999ff`).
 - Texte und Icons immer schwarz.

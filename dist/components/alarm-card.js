@@ -27,7 +27,7 @@ class AmLcarsAlarmCard extends AmLcarsEntityCard {
     const activeColor = this._config.alarmType === 'red'
       ? (this._config.alarmColor || amDefaultAlarmColor)
       : amDefaultYellowAlertColor;
-    const color = info.active ? activeColor : amAlarmRoomColor;
+    const color = info.active ? activeColor : `var(--am-room-color-2, ${amAlarmRoomColor})`;
     const fallbackName = this._config.alarmType === 'red' ? 'Red Alert' : 'Yellow Alert';
     const name = info.name === info.entity.entity_id ? fallbackName : info.name;
     amRender(this, `

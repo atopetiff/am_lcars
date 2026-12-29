@@ -284,7 +284,7 @@ function dashSliderSensorHtml(e){
   </div>`;
 }
 function dashBinaryHtml(e){
-  const color = e.on ? '#CC99CC' : '#DDA15E';
+  const color = e.on ? 'var(--am-room-color-1,#cc6699)' : 'var(--am-room-color-3,#9999ff)';
   const label = e.on ? 'EIN' : 'AUS';
   return `<div class="binary-sensor" style="--state:${color}">
     <div class="binary-main">

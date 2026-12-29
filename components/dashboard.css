@@ -156,9 +156,9 @@
 .humidity-sensor.no-caps .humidity-top{display:flex;align-items:stretch;gap:0;width:100%;height:24px;}
 .humidity-sensor.no-caps .humidity-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
   background:#000;color:#fff;padding:0 8px 0 0;}
-.humidity-sensor.no-caps .humidity-icon{width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+.humidity-sensor.no-caps .humidity-icon{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
   border:0;padding:0;background:transparent;color:#fff;cursor:pointer;}
-.humidity-sensor.no-caps .humidity-icon svg{width:18px;height:18px;color:#fff;}
+.humidity-sensor.no-caps .humidity-icon svg{width:20px;height:20px;color:#fff;}
 .humidity-sensor.no-caps .humidity-slider{position:relative;width:100%;height:6px;margin-top:0;
   background:#333;overflow:hidden;}
 .humidity-slider-fill{position:absolute;left:0;top:0;bottom:0;width:var(--value);background:var(--humidity);}
@@ -186,9 +186,9 @@
 .slider-sensor.no-caps .slider-sensor-top{display:flex;align-items:stretch;gap:0;width:100%;height:24px;}
 .slider-sensor.no-caps .slider-sensor-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
   background:#000;color:#fff;padding:0 8px 0 0;}
-.slider-sensor.no-caps .slider-sensor-icon{width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+.slider-sensor.no-caps .slider-sensor-icon{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
   border:0;padding:0;background:transparent;color:#fff;cursor:pointer;}
-.slider-sensor.no-caps .slider-sensor-icon svg{width:18px;height:18px;color:#fff;}
+.slider-sensor.no-caps .slider-sensor-icon svg{width:20px;height:20px;color:#fff;}
 .slider-sensor.no-caps .slider-sensor-slider{position:relative;width:100%;height:6px;margin-top:0;
   background:var(--inactive);overflow:hidden;}
 .slider-sensor-fill{position:absolute;left:0;top:0;bottom:0;width:var(--value);background:var(--active);}

@@ -15,10 +15,13 @@ amAddComponentStyles(`
   .temp-value-text{align-self:flex-start;display:block;line-height:1;}
   .temp-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:var(--temp);}
   .temp-cap{width:var(--am-base-height-sensor,30px);flex-shrink:0;background:var(--temp);border-radius:0 var(--am-sensor-radius,15px) var(--am-sensor-radius,15px) 0;}
-  .temp-sensor.no-caps{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;background:#000;}
+  .temp-sensor.no-caps{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;background:#000;}
   .temp-sensor.no-caps .temp-main{grid-column:1;grid-row:1;border-radius:0;background:#000;color:#fff;}
-  .temp-sensor.no-caps .temp-icon,.temp-sensor.no-caps .temp-name{color:#fff;}
-  .temp-sensor.no-caps .temp-value{grid-column:2;grid-row:1;background:#000;color:var(--temp);}
+  .temp-sensor.no-caps .temp-icon{width:var(--am-no-caps-icon-size,20px);height:var(--am-no-caps-icon-size,20px);color:#fff;}
+  .temp-sensor.no-caps .temp-icon :is(ha-icon,ha-state-icon){width:var(--am-no-caps-icon-size,20px);height:var(--am-no-caps-icon-size,20px);--mdc-icon-size:var(--am-no-caps-icon-size,20px);}
+  .temp-sensor.no-caps .temp-name{color:#fff;}
+  .temp-sensor.no-caps .temp-value{position:static;grid-column:2;grid-row:1;background:#000;color:var(--temp);}
+  .temp-sensor.no-caps .temp-value-line{left:0;right:auto;bottom:0;width:100%;height:2px;}
   .temp-sensor.no-caps .temp-cap{display:none;}
   .temp-sensor,.temp-sensor *{font-weight:700;}
 `);

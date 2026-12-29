@@ -41,7 +41,7 @@ function amMediaHtml(info) {
   const picture = attrs.entity_picture;
   const cover = picture
     ? `<img src="${amEscape(picture)}" alt="">`
-    : amIconHtml(icon);
+    : amIconHtml(icon, info.entity.entity_id);
   return `<div class="media ${unavailable ? 'unavailable' : ''}" style="--volume:${volume}%" title="${amEscape(name)}">
     <button class="media-cover" type="button">${cover}</button>
     <span class="media-sep"></span>

@@ -54,7 +54,7 @@ strategy:
 - Kiosk Mode über `input_boolean.lcars_kiosk` für `hide_header` (Fallback `false`)
 - Absoluter Fullscreen (Standard `true`) mit Sidebar-Breitenberücksichtigung im nicht-fullscreen Modus
 - Responsive Raumlayout mit Graph-/Grid-Scrolling und Breakpoints bei `450px` und `550px`
-- Ausschließlich `entity.icon` für Entitätsicons und numerische Anzeigen mit der `display_precision` der Entität
+- HA-eigene Entitätsicons über `ha-state-icon`, einschließlich Standard- und Helper-Icons; numerische Anzeigen mit der `display_precision` der Entität
 - Mehrere Climate-Entitäten im Control-Bereich ohne Höhenbegrenzung
 - Segmente werden über Labels befüllt (`licht`, `thermostat`, `cover`, `mediaplayer`, `info`, …)
 

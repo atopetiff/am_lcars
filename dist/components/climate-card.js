@@ -37,7 +37,7 @@ function amClimateHtml(info) {
   const step = Number(attrs.target_temp_step ?? 0.5);
   const pct = Math.max(0, Math.min(100, (target - min) / (max - min) * 100));
   return `<div class="climate ${on ? 'on' : ''} ${unavailable ? 'unavailable' : ''}" style="--value:${pct}%" title="${amEscape(name)}">
-    <button class="climate-icon" type="button">${amIconHtml(icon)}</button>
+    <button class="climate-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
     <span class="climate-sep"></span>
     <button class="climate-power" type="button"><ha-icon icon="mdi:power"></ha-icon></button>
     <span class="climate-sep"></span>

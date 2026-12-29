@@ -29,7 +29,7 @@ function amCoverHtml(info) {
   const position = Number(attrs.current_position ?? (state?.state === 'closed' ? 0 : 100));
   const closed = 100 - position;
   return `<div class="cover ${unavailable ? 'unavailable' : ''}" style="--closed:${closed}%" title="${amEscape(name)}">
-    <button class="cover-icon" type="button">${amIconHtml(icon)}</button>
+    <button class="cover-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
     <span class="cover-sep"></span>
     <button class="cover-close ${closed === 100 ? 'active' : ''}" type="button">ZU</button>
     <span class="cover-sep"></span>

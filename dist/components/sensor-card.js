@@ -22,7 +22,7 @@ function amSensorHtml(info) {
   const value = amFormatValue(state?.state || 'unknown', unit, info.displayPrecision);
   return `<div class="sensor ${unavailable ? 'unavailable' : ''}">
     <div class="sensor-main">
-      <button class="sensor-icon" type="button">${amIconHtml(icon)}</button>
+      <button class="sensor-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
       <span class="sensor-name">${amEscape(name)}</span>
     </div>
     <div class="sensor-value"><span class="sensor-value-text">${amEscape(value)}</span><div class="sensor-value-line"></div></div>

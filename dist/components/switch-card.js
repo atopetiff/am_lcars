@@ -22,7 +22,7 @@ class AmLcarsSwitchCard extends AmLcarsEntityCard {
     const { active, unavailable, name, icon } = amInfo(this);
     amRender(this, `
       <div class="am-entity am-switch ${active ? 'active' : ''} ${unavailable ? 'unavailable' : ''}">
-        <div class="am-icon">${amIconHtml(icon)}</div>
+        <div class="am-icon">${amIconHtml(icon, this._config.entity.entity_id)}</div>
         <div class="am-sep"></div>
         <div class="am-name">${amEscape(name)}</div>
       </div>

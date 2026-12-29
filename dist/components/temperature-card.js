@@ -25,7 +25,7 @@ function amTemperatureHtml(info) {
   const unit = attrs.unit_of_measurement || '°C';
   return `<div class="temp-sensor ${unavailable ? 'unavailable' : ''}" style="--temp:${color}">
     <div class="temp-main">
-      <button class="temp-icon" type="button">${amIconHtml(icon)}</button>
+      <button class="temp-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
       <span class="temp-name">${amEscape(name)}</span>
     </div>
     <div class="temp-value"><span class="temp-value-text">${amEscape(amFormatValue(state?.state || 'unknown', unit, info.displayPrecision))}</span><div class="temp-value-line"></div></div>

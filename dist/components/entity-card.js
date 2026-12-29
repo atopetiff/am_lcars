@@ -7,7 +7,7 @@ amAddComponentStyles(`
   .am-entity.readonly{cursor:default}
   .am-entity.unavailable{opacity:.5}
   .am-icon{width:var(--am-base-height-input,45px);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--active,#cc99cc)}
-  .am-icon ha-icon{--mdc-icon-size:24px;color:#000}
+  .am-icon :is(ha-icon,ha-state-icon){width:24px;height:24px;--mdc-icon-size:24px;color:#000}
   .am-sep{width:4px;flex-shrink:0;background:#000}
   .am-name{flex:1;min-width:0;display:flex;align-items:center;padding:0 8px;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .am-value{display:flex;align-items:center;padding:0 8px;font-size:14px;font-weight:700;letter-spacing:1px;white-space:nowrap}
@@ -38,7 +38,7 @@ class AmLcarsEntityCard extends HTMLElement {
     }
     amRender(this, `
       <div class="am-entity ${active ? 'active' : ''} ${readOnly ? 'readonly' : ''} ${unavailable ? 'unavailable' : ''}">
-        <div class="am-icon">${amIconHtml(icon)}</div>
+        <div class="am-icon">${amIconHtml(icon, this._config.entity.entity_id)}</div>
         <div class="am-sep"></div>
         <div class="am-name">${amEscape(name)}</div>
         <div class="am-value">${amEscape(value)}</div>

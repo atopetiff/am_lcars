@@ -30,7 +30,7 @@ function amBinaryHtml(info) {
   return `<div class="binary-sensor ${unavailable ? 'unavailable' : ''}" style="--state:${color}">
     <div class="binary-main">
       <div class="binary-label">
-        <button class="binary-icon" type="button">${amIconHtml(icon)}</button>
+        <button class="binary-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
         <span class="binary-name">${amEscape(name)}</span>
       </div>
       <div class="binary-separator"></div>

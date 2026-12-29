@@ -18,7 +18,7 @@ function amLockHtml(info) {
   const locked = state?.state === 'locked';
   const doorOpen = state?.state === 'open';
   return `<div class="lock ${unavailable ? 'unavailable' : ''}" title="${amEscape(name)}">
-    <button class="lock-icon" type="button">${amIconHtml(icon)}</button>
+    <button class="lock-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
     <span class="lock-sep"></span>
     <button class="lock-toggle ${locked ? 'locked' : ''}" type="button">
       <ha-icon icon="${locked ? 'mdi:lock' : 'mdi:lock-open'}"></ha-icon>

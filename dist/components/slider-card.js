@@ -27,7 +27,7 @@ function amSliderHtml(info) {
     ? Number(attrs.brightness || 0) / 255 * 100
     : Number(attrs.percentage || 0);
   return `<div class="slider ${unavailable ? 'unavailable' : ''}" style="--value:${value}%" title="${amEscape(name)}">
-    <button class="slider-icon" type="button">${amIconHtml(icon)}</button>
+    <button class="slider-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
     <span class="slider-sep"></span>
     <div class="slider-field">
       <div class="slider-track"></div>

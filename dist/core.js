@@ -10,7 +10,8 @@ function amEscape(value) {
   })[char]);
 }
 
-function amIconHtml(icon) {
+function amIconHtml(icon, entityId) {
+  if (entityId) return `<ha-state-icon data-am-entity-id="${amEscape(entityId)}"></ha-state-icon>`;
   return icon ? `<ha-icon icon="${amEscape(icon)}"></ha-icon>` : '';
 }
 
@@ -35,8 +36,8 @@ function amInfo(card) {
   const active = ['on', 'playing', 'heat', 'locked', 'open'].includes(state?.state);
   const unavailable = !state || state.state === 'unavailable';
   const name = entity.name || attrs.friendly_name || entity.entity_id;
-  const icon = entity.icon || '';
   const registryEntity = card._hass.entities?.[entity.entity_id] || entity;
+  const icon = registryEntity.icon || attrs.icon || '';
   const displayPrecision = registryEntity.display_precision
     ?? entity.display_precision
     ?? attrs.display_precision
@@ -45,6 +46,22 @@ function amInfo(card) {
     ?? registryEntity.sensor?.display_precision
     ?? entity.sensor?.display_precision;
   return { entity, state, domain, attrs, active, unavailable, name, icon, displayPrecision };
+}
+
+function amBindEntityIcons(card) {
+  if (!card?._hass || !card.querySelectorAll) return;
+  const configuredEntity = card._config?.entity;
+  for (const element of card.querySelectorAll('ha-state-icon[data-am-entity-id]')) {
+    const entityId = element.getAttribute('data-am-entity-id');
+    const state = card._hass.states?.[entityId];
+    const registryEntity = card._hass.entities?.[entityId]
+      || (configuredEntity?.entity_id === entityId ? configuredEntity : undefined);
+    const icon = registryEntity?.icon || state?.attributes?.icon || '';
+    element.hass = card._hass;
+    element.stateObj = state;
+    element.state = state;
+    element.icon = icon || undefined;
+  }
 }
 
 function amDispatch(card, tapAction) {
@@ -142,10 +159,12 @@ function amRender(card, html, bind) {
   if (!card._amDomReady) {
     card.innerHTML = html;
     card._amDomReady = true;
+    amBindEntityIcons(card);
     if (bind) bind();
     return;
   }
   amPatchDom(card, html);
+  amBindEntityIcons(card);
 }
 
 const amTempScale = [
@@ -184,13 +203,14 @@ const amSharedCss = `
     display:block;font-family:'Antonio',monospace,Arial,sans-serif;
   }
   .unavailable{opacity:.5}
-  .slider-icon ha-icon,.climate-icon ha-icon,.climate-power ha-icon,.cover-icon ha-icon,
-  .lock-icon ha-icon,.lock-toggle ha-icon,.lock-door ha-icon,.media-play ha-icon,
-  .media-prev ha-icon,.media-next ha-icon{width:24px;height:24px;color:#000;--mdc-icon-size:24px}
-  .sensor-icon ha-icon,.temp-icon ha-icon,.humidity-icon ha-icon,.slider-sensor-icon ha-icon,
-  .binary-icon ha-icon{width:20px;height:20px;color:#000;--mdc-icon-size:20px}
-  .humidity-sensor.no-caps .humidity-icon ha-icon,.slider-sensor.no-caps .slider-sensor-icon ha-icon{color:#fff}
-  .media-cover ha-icon{width:32px;height:32px;color:#000;--mdc-icon-size:32px}
+  ha-state-icon[data-am-entity-id]{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+  .slider-icon :is(ha-icon,ha-state-icon),.climate-icon :is(ha-icon,ha-state-icon),.climate-power :is(ha-icon,ha-state-icon),.cover-icon :is(ha-icon,ha-state-icon),
+  .lock-icon :is(ha-icon,ha-state-icon),.lock-toggle :is(ha-icon,ha-state-icon),.lock-door :is(ha-icon,ha-state-icon),.media-play :is(ha-icon,ha-state-icon),
+  .media-prev :is(ha-icon,ha-state-icon),.media-next :is(ha-icon,ha-state-icon){width:24px;height:24px;color:#000;--mdc-icon-size:24px}
+  .sensor-icon :is(ha-icon,ha-state-icon),.temp-icon :is(ha-icon,ha-state-icon),.humidity-icon :is(ha-icon,ha-state-icon),.slider-sensor-icon :is(ha-icon,ha-state-icon),
+  .binary-icon :is(ha-icon,ha-state-icon){width:20px;height:20px;color:#000;--mdc-icon-size:20px}
+  .humidity-sensor.no-caps .humidity-icon :is(ha-icon,ha-state-icon),.slider-sensor.no-caps .slider-sensor-icon :is(ha-icon,ha-state-icon){color:#fff}
+  .media-cover :is(ha-icon,ha-state-icon){width:32px;height:32px;color:#000;--mdc-icon-size:32px}
   .media-cover img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
   am-lcars-room .slider,am-lcars-room .climate,am-lcars-room .cover,am-lcars-room .lock,
   am-lcars-room .media,am-lcars-room .sensor,am-lcars-room .temp-sensor,am-lcars-room .humidity-sensor,
@@ -219,6 +239,7 @@ export {
   amDefaultBaseHeightSensor,
   amEscape,
   amIconHtml,
+  amBindEntityIcons,
   amInfo,
   amFormatNumber,
   amFormatValue,

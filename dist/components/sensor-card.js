@@ -42,7 +42,7 @@ class AmLcarsSensorCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
     amRender(this, amSensorHtml(amInfo(this), this._config.caps !== false), () => {
-      amBindMoreInfo(this, '.sensor-icon');
+      amBindMoreInfo(this, '.sensor');
     });
   }
 }

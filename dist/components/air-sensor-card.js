@@ -195,7 +195,7 @@ class AmLcarsAirSensorCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
     amRender(this, amAirSensorHtml(amInfo(this), this._config.caps !== false, this._kind()), () => {
-      amBindMoreInfo(this, '.air-icon');
+      amBindMoreInfo(this, '.air-sensor');
     });
   }
 }

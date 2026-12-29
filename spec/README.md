@@ -106,7 +106,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Ausrichtung](components/sensor/alignment.md)
 - [Nur Anzeige](components/sensor/read-only.md)
 - [Farben](components/sensor/colors.md)
-- [Icon-Klick](components/sensor/icon-click.md)
+- [Karten-Klick: More-Info](components/sensor/icon-click.md)
 
 ### Sensor ohne Caps
 
@@ -114,7 +114,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Layout](components/sensor-no-caps/layout.md)
 - [Nur Anzeige](components/sensor-no-caps/read-only.md)
 - [Farben](components/sensor-no-caps/colors.md)
-- [Icon-Klick](components/sensor-no-caps/icon-click.md)
+- [Karten-Klick: More-Info](components/sensor-no-caps/icon-click.md)
 
 ### Temperature
 
@@ -123,14 +123,14 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Farbskala](components/temperature/scale.md)
 - [Farbbezug](components/temperature/color-target.md)
 - [Typografie](components/temperature/typography.md)
-- [Icon-Klick](components/temperature/icon-click.md)
+- [Karten-Klick: More-Info](components/temperature/icon-click.md)
 
 ### Temperature ohne Caps
 
 - [Basis](components/temperature-no-caps/basis.md)
 - [Layout](components/temperature-no-caps/layout.md)
 - [Farben](components/temperature-no-caps/colors.md)
-- [Icon-Klick](components/temperature-no-caps/icon-click.md)
+- [Karten-Klick: More-Info](components/temperature-no-caps/icon-click.md)
 
 ### Humidity
 
@@ -139,7 +139,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Slider](components/humidity/slider.md)
 - [Farbskala](components/humidity/scale.md)
 - [Farbbezug](components/humidity/color-target.md)
-- [Icon-Klick](components/humidity/icon-click.md)
+- [Karten-Klick: More-Info](components/humidity/icon-click.md)
 
 ### Humidity ohne Caps
 
@@ -147,7 +147,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Layout](components/humidity-no-caps/layout.md)
 - [Slider](components/humidity-no-caps/slider.md)
 - [Farben](components/humidity-no-caps/colors.md)
-- [Icon-Klick](components/humidity-no-caps/icon-click.md)
+- [Karten-Klick: More-Info](components/humidity-no-caps/icon-click.md)
 
 ### VOC
 
@@ -173,7 +173,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Layout](components/slider-sensor/layout.md)
 - [Slider](components/slider-sensor/slider.md)
 - [Farben](components/slider-sensor/colors.md)
-- [Icon-Klick](components/slider-sensor/icon-click.md)
+- [Karten-Klick: More-Info](components/slider-sensor/icon-click.md)
 
 ### Slider Sensor ohne Caps
 
@@ -181,7 +181,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Layout](components/slider-sensor-no-caps/layout.md)
 - [Slider](components/slider-sensor-no-caps/slider.md)
 - [Farben](components/slider-sensor-no-caps/colors.md)
-- [Icon-Klick](components/slider-sensor-no-caps/icon-click.md)
+- [Karten-Klick: More-Info](components/slider-sensor-no-caps/icon-click.md)
 
 ### Binary Sensor
 
@@ -189,7 +189,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Layout](components/binary-sensor/layout.md)
 - [Farben](components/binary-sensor/colors.md)
 - [Nur Anzeige](components/binary-sensor/read-only.md)
-- [Icon-Klick](components/binary-sensor/icon-click.md)
+- [Karten-Klick: More-Info](components/binary-sensor/icon-click.md)
 
 ### Binary Sensor ohne Caps
 
@@ -197,4 +197,4 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Layout](components/binary-sensor-no-caps/layout.md)
 - [Farben](components/binary-sensor-no-caps/colors.md)
 - [Nur Anzeige](components/binary-sensor-no-caps/read-only.md)
-- [Icon-Klick](components/binary-sensor-no-caps/icon-click.md)
+- [Karten-Klick: More-Info](components/binary-sensor-no-caps/icon-click.md)

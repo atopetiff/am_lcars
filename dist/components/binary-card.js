@@ -55,7 +55,7 @@ class AmLcarsBinaryCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
     amRender(this, amBinaryHtml(amInfo(this), this._config.caps !== false), () => {
-      amBindMoreInfo(this, '.binary-icon');
+      amBindMoreInfo(this, '.binary-sensor');
     });
   }
 }

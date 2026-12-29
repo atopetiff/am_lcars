@@ -45,7 +45,7 @@ class AmLcarsTemperatureCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
     amRender(this, amTemperatureHtml(amInfo(this), this._config.caps !== false), () => {
-      amBindMoreInfo(this, '.temp-icon');
+      amBindMoreInfo(this, '.temp-sensor');
     });
   }
 }

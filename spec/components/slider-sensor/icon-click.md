@@ -1,3 +1,3 @@
-# Slider-Sensor — Icon-Klick
+# Slider-Sensor — Karten-Klick
 
-- Optional: Klick auf das Icon öffnet das Home-Assistant-More-Info-Popup, nur zur Ansicht.
+- Optional: Klick anywhere auf die Sensor-Karte öffnet das Home-Assistant-More-Info-Popup, einschließlich Name, Wert, Icon und Slider.

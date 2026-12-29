@@ -76,10 +76,10 @@ const demos = [
 ];
 function sliderSensorHtml(d){
   return `<div class="item">
-    <div class="slider-sensor" style="--value:${d.value}%">
+    <div class="slider-sensor" onclick="moreInfo('${d.id}')" style="--value:${d.value}%">
       <div class="slider-sensor-top">
         <div class="slider-sensor-main">
-          <button class="slider-sensor-icon" onclick="moreInfo('${d.id}')">${icons.gauge}</button>
+          <button class="slider-sensor-icon">${icons.gauge}</button>
           <span class="slider-sensor-name">${d.name}</span>
         </div>
         <div class="slider-sensor-value"><span class="slider-sensor-value-text">${d.value} %</span></div>

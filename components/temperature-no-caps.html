@@ -59,8 +59,8 @@ function colorForTemp(value){
 }
 function tempHtml(d){
   const color = colorForTemp(d.value);
-  return `<div class="item"><div class="temp-sensor" style="--temp:${color}">
-    <div class="temp-main"><button class="temp-icon" onclick="moreInfo('${d.id}')">${icon}</button><span class="temp-name">${d.name}</span></div>
+  return `<div class="item"><div class="temp-sensor" onclick="moreInfo('${d.id}')" style="--temp:${color}">
+    <div class="temp-main"><button class="temp-icon">${icon}</button><span class="temp-name">${d.name}</span></div>
     <div class="temp-value"><span class="temp-value-text">${d.value} °C</span><div class="temp-value-line"></div></div>
   </div><div class="entity-id">${d.id} // ${d.value} °C // ${color}</div></div>`;
 }

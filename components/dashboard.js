@@ -198,9 +198,9 @@ function dashMediaVolume(input){
   root.querySelector('.media-volume-value').textContent = `${e.volume} %`;
 }
 function dashSensorHtml(e){
-  return `<div class="sensor">
+  return `<div class="sensor" onclick="moreInfo('${e.id}')">
     <div class="sensor-main">
-      <button class="sensor-icon" onclick="moreInfo('${e.id}')">${dashIcons.gauge}</button>
+      <button class="sensor-icon">${dashIcons.gauge}</button>
       <span class="sensor-name">${e.name}</span>
     </div>
     <div class="sensor-value"><span class="sensor-value-text">${e.value}</span><div class="sensor-value-line"></div></div>
@@ -215,9 +215,9 @@ function dashColorForTemp(temp){
 }
 function dashTemperatureHtml(e){
   const color = dashColorForTemp(e.temp);
-  return `<div class="temp-sensor" style="--temp:${color}">
+  return `<div class="temp-sensor" onclick="moreInfo('${e.id}')" style="--temp:${color}">
     <div class="temp-main">
-      <button class="temp-icon" onclick="moreInfo('${e.id}')">${dashIcons.temp}</button>
+      <button class="temp-icon">${dashIcons.temp}</button>
       <span class="temp-name">${e.name}</span>
     </div>
     <div class="temp-value"><span class="temp-value-text">${e.temp} °C</span><div class="temp-value-line"></div></div>
@@ -235,8 +235,8 @@ function dashColorForHumidity(value){
 function dashHumidityHtml(e){
   const color = dashColorForHumidity(e.value);
   if(e.caps){
-    return `<div class="humidity-sensor with-caps" style="--humidity:${color};--value:${e.value}%">
-      <button class="humidity-icon" onclick="moreInfo('${e.id}')">${dashIcons.humidity}</button>
+    return `<div class="humidity-sensor with-caps" onclick="moreInfo('${e.id}')" style="--humidity:${color};--value:${e.value}%">
+      <button class="humidity-icon">${dashIcons.humidity}</button>
       <div class="humidity-center">
         <div class="humidity-top">
           <div class="humidity-main"><span class="humidity-name">${e.name}</span></div>
@@ -247,10 +247,10 @@ function dashHumidityHtml(e){
       <div class="humidity-cap"></div>
     </div>`;
   }
-  return `<div class="humidity-sensor no-caps" style="--humidity:${color};--value:${e.value}%">
+  return `<div class="humidity-sensor no-caps" onclick="moreInfo('${e.id}')" style="--humidity:${color};--value:${e.value}%">
     <div class="humidity-top">
       <div class="humidity-main">
-        <button class="humidity-icon" onclick="moreInfo('${e.id}')">${dashIcons.humidity}</button>
+        <button class="humidity-icon">${dashIcons.humidity}</button>
         <span class="humidity-name">${e.name}</span>
       </div>
       <div class="humidity-value"><span class="humidity-value-text">${e.value} %</span></div>
@@ -260,8 +260,8 @@ function dashHumidityHtml(e){
 }
 function dashSliderSensorHtml(e){
   if(e.caps){
-    return `<div class="slider-sensor with-caps" style="--value:${e.value}%">
-      <button class="slider-sensor-icon" onclick="moreInfo('${e.id}')">${dashIcons.gauge}</button>
+    return `<div class="slider-sensor with-caps" onclick="moreInfo('${e.id}')" style="--value:${e.value}%">
+      <button class="slider-sensor-icon">${dashIcons.gauge}</button>
       <div class="slider-sensor-center">
         <div class="slider-sensor-top">
           <div class="slider-sensor-main"><span class="slider-sensor-name">${e.name}</span></div>
@@ -272,10 +272,10 @@ function dashSliderSensorHtml(e){
       <div class="slider-sensor-cap"></div>
     </div>`;
   }
-  return `<div class="slider-sensor no-caps" style="--value:${e.value}%">
+  return `<div class="slider-sensor no-caps" onclick="moreInfo('${e.id}')" style="--value:${e.value}%">
     <div class="slider-sensor-top">
       <div class="slider-sensor-main">
-        <button class="slider-sensor-icon" onclick="moreInfo('${e.id}')">${dashIcons.gauge}</button>
+        <button class="slider-sensor-icon">${dashIcons.gauge}</button>
         <span class="slider-sensor-name">${e.name}</span>
       </div>
       <div class="slider-sensor-value"><span class="slider-sensor-value-text">${e.value} %</span></div>
@@ -286,10 +286,10 @@ function dashSliderSensorHtml(e){
 function dashBinaryHtml(e){
   const color = e.on ? 'var(--am-room-color-1,#cc6699)' : 'var(--am-room-color-3,#9999ff)';
   const label = e.on ? 'EIN' : 'AUS';
-  return `<div class="binary-sensor" style="--state:${color}">
+  return `<div class="binary-sensor" onclick="moreInfo('${e.id}')" style="--state:${color}">
     <div class="binary-main">
       <div class="binary-label">
-        <button class="binary-icon" onclick="moreInfo('${e.id}')">${dashIcons.power}</button>
+        <button class="binary-icon">${dashIcons.power}</button>
         <span class="binary-name">${e.name}</span>
       </div>
       <div class="binary-separator"></div>

@@ -54,8 +54,8 @@ const demos = [
 ];
 function binaryHtml(d){
   const label = d.on ? 'EIN' : 'AUS';
-  return `<div class="item"><div class="binary-sensor ${d.on ? 'on' : ''}">
-    <div class="binary-main"><div class="binary-label"><button class="binary-icon" onclick="moreInfo('${d.id}')">${icon}</button><span class="binary-name">${d.name}</span></div><div class="binary-separator"></div><div class="binary-free"></div></div>
+  return `<div class="item"><div class="binary-sensor ${d.on ? 'on' : ''}" onclick="moreInfo('${d.id}')">
+    <div class="binary-main"><div class="binary-label"><button class="binary-icon">${icon}</button><span class="binary-name">${d.name}</span></div><div class="binary-separator"></div><div class="binary-free"></div></div>
     <div class="binary-value"><span class="binary-value-text">${label}</span><div class="binary-value-line"></div></div>
   </div><div class="entity-id">${d.id} // ${label}</div></div>`;
 }

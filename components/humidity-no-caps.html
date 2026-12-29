@@ -95,10 +95,10 @@ function colorForHumidity(value){
 function humidityHtml(d){
   const color = colorForHumidity(d.value);
   return `<div class="item">
-    <div class="humidity-sensor" style="--humidity:${color};--value:${d.value}%">
+    <div class="humidity-sensor" onclick="moreInfo('${d.id}')" style="--humidity:${color};--value:${d.value}%">
       <div class="humidity-top">
         <div class="humidity-main">
-          <button class="humidity-icon" onclick="moreInfo('${d.id}')">${icons.humidity}</button>
+          <button class="humidity-icon">${icons.humidity}</button>
           <span class="humidity-name">${d.name}</span>
         </div>
         <div class="humidity-value"><span class="humidity-value-text">${d.value} %</span></div>

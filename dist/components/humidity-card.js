@@ -68,7 +68,7 @@ class AmLcarsHumidityCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
     amRender(this, amHumidityHtml(amInfo(this), this._config.caps !== false), () => {
-      amBindMoreInfo(this, '.humidity-icon');
+      amBindMoreInfo(this, '.humidity-sensor');
     });
   }
 }

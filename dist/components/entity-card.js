@@ -46,7 +46,7 @@ class AmLcarsEntityCard extends HTMLElement {
       </div>
     `, () => {
       const root = this.querySelector('.am-entity');
-      if (!readOnly) root.addEventListener('click', () => this._action(domain));
+      if (!readOnly || ['sensor', 'binary_sensor'].includes(domain)) root.addEventListener('click', () => this._action(domain));
     });
   }
 

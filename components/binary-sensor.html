@@ -78,10 +78,10 @@ function binarySensorHtml(d){
   const colorLabel = d.on ? 'color1' : 'color1 + color3';
   const label = d.on ? 'EIN' : 'AUS';
   return `<div class="item">
-    <div class="binary-sensor" style="--state:${color}">
+    <div class="binary-sensor" onclick="moreInfo('${d.id}')" style="--state:${color}">
       <div class="binary-main">
         <div class="binary-label">
-          <button class="binary-icon" onclick="moreInfo('${d.id}')">${icons.power}</button>
+          <button class="binary-icon">${icons.power}</button>
           <span class="binary-name">${d.name}</span>
         </div>
         <div class="binary-separator"></div>

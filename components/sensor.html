@@ -67,9 +67,9 @@ const demos = [
 ];
 function sensorHtml(d){
   return `<div class="item">
-    <div class="sensor">
+    <div class="sensor" onclick="moreInfo('${d.id}')">
       <div class="sensor-main">
-        <button class="sensor-icon" onclick="moreInfo('${d.id}')">${icons[d.icon]}</button>
+        <button class="sensor-icon">${icons[d.icon]}</button>
         <span class="sensor-name">${d.name}</span>
       </div>
       <div class="sensor-value"><span class="sensor-value-text">${d.value}</span><div class="sensor-value-line"></div></div>

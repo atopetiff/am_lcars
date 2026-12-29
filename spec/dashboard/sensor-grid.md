@@ -1,7 +1,11 @@
 # Sensor-Grid
 
-- Der Raum-`.grid` verwendet für `sensor`- und `binary_sensor`-Entitäten `caps: false`.
-- Sensor, Temperature, Humidity und Binary Sensor rendern dort ihre Non-Capped-Variante.
+- Der Raum-`.grid` erhält `caps` aus der Editor-Option `grid_caps`.
+- `grid_caps: false` (Standard) verwendet die Non-Capped-Variante; `grid_caps: true` verwendet die Capped-Variante.
+- Sensor, Temperature, Humidity und Binary Sensor rendern ihre jeweils passende Variante.
+- `grid_as_sensor: false` (Standard) behält die normale Domain-Zuordnung bei.
+- `grid_as_sensor: true` verwendet für Domains außer `sensor` und `binary_sensor` die generische Sensor-Karte `am-lcars-sensor-card`.
+- Sensor und Binary Sensor behalten auch bei `grid_as_sensor: true` ihre spezialisierten Karten.
 - Andere Komponenten und die übrigen Raumsegmente behalten ihre Standarddarstellung.
 - Die Standardvariante der Einzelkomponenten bleibt mit `caps: true` beziehungsweise ohne Konfiguration unverändert.
 - Der vorhandene Slider-Sensor ohne Caps bleibt eine eigene Komponentenvariante; für ihn wird keine neue Entitätszuordnung erfunden.

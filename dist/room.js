@@ -155,8 +155,9 @@ function amNavigate(element, path) {
   }));
 }
 
-function amCardTagFor(entity, state) {
+function amCardTagFor(entity, state, options = {}) {
   const domain = entity.entity_id.split('.')[0];
+  if (options.asSensor && !['sensor', 'binary_sensor'].includes(domain)) return 'am-lcars-sensor-card';
   const attrs = state?.attributes || {};
   const deviceClass = attrs.device_class;
   if (domain === 'light' && attrs.brightness !== undefined && attrs.brightness !== null) return 'am-lcars-slider-card';
@@ -180,7 +181,7 @@ class AmLcarsRoom extends HTMLElement {
   setConfig(config) {
     this._config = config;
     this.config = config;
-    this._dc = { absolute_fullscreen: true, ...(config.dashboardConfig || {}) };
+    this._dc = { absolute_fullscreen: true, grid_caps: false, grid_as_sensor: false, ...(config.dashboardConfig || {}) };
     this.colors = this._hass
       ? amResolveRoomColors(this._hass, config.area_id, this._dc)
       : { ...amDefaultColors };
@@ -310,7 +311,7 @@ class AmLcarsRoom extends HTMLElement {
     this._addCards('.trv', trv);
     this._addCards('.covers', covers);
     this._addCards('.mediaplayer', media);
-    this._addCards('.grid', infos, { caps: false });
+    this._addCards('.grid', infos, { caps: this._dc?.grid_caps === true });
     this._addCards('.buttons', yellowAlert ? [yellowAlert] : [], { alarmType: 'yellow' }, 'am-lcars-alarm-card');
     this._addCards('.buttons', redAlert ? [redAlert] : [], { alarmType: 'red', alarmColor: this._dc.alarm_color }, 'am-lcars-alarm-card');
     this._addNav('.rooms', 'Räume', `${this._config.basepath}/floor-${this._config.floor_id}`);
@@ -319,9 +320,10 @@ class AmLcarsRoom extends HTMLElement {
   _addCards(selector, entities, config = {}, tag = null) {
     const container = this.querySelector(selector);
     if (!container) return;
+    const asSensor = selector === '.grid' && this._dc?.grid_as_sensor === true;
     for (const entity of entities) {
       const state = this._hass.states[entity.entity_id];
-      const card = document.createElement(tag || amCardTagFor(entity, state));
+      const card = document.createElement(tag || amCardTagFor(entity, state, { asSensor }));
       card.setConfig({ ...config, entity });
       card.hass = this._hass;
       container.appendChild(card);

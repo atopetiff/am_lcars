@@ -5,6 +5,9 @@
   - `base_height_input`: Base Height Input, Standardwert `45px`
   - `base_height_sensor`: Base Height Sensor, Standardwert `30px`
   - `absolute_fullscreen`: Absoluter Fullscreen, Standardwert `true`
+- Grid-Gruppe:
+  - `grid_caps`: Boolean, Standardwert `false`; `true` verwendet die Capped-Variante im Grid, `false` die Non-Capped-Variante
+  - `grid_as_sensor`: Boolean, Standardwert `false`; `true` stellt Entitäten anderer Domains im Grid als Sensor dar, ausgenommen `sensor` und `binary_sensor`
 - Alarm-Gruppe:
   - `alarm_color`: Alarmfarbe für RedAlert-Button, Elbow und rechten Rahmen, Standardwert `#cc0000` als Farbfeld
 - Gruppe `Raumfarben (global)`:
@@ -15,4 +18,4 @@
   - `color_overwrite`: Boolean, Standard `false`; bei `true` haben die globalen Farben immer Vorrang vor dem Raum-Helper
 - Die vier Raumfarben werden als Farbfelder angeboten. Das Setzen eines Standardwerts entfernt den Config-Eintrag.
 - Änderungen werden als `config-changed` an Home Assistant gemeldet.
-- Die Werte werden an die Raumkarte weitergereicht; Höhen werden als CSS-Variablen, Farben als Raumvariablen und `alarm_color` an Alarm-Karte und Rahmen verwendet.
+- Die Werte werden an die Raumkarte weitergereicht; Höhen werden als CSS-Variablen, Farben als Raumvariablen, `alarm_color` an Alarm-Karte und Rahmen und die Grid-Optionen an die Grid-Kartenauswahl verwendet.

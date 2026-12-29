@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCARS Components — Alarm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--orange:#ff9c00;--peach:#ffcc99;--purple:#cc99cc;--tan:#ccaa99;--alarm:#cc0000;--yellow:#d2bf50;--room:#fuchsia}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#000;color:var(--peach);font-family:'Antonio','Arial Narrow',Arial,sans-serif}
+  body{padding:24px;max-width:1100px;margin:0 auto}
+  h1{color:var(--orange);font-size:26px;letter-spacing:3px;text-transform:uppercase;margin:0 0 4px}
+  .subtitle{color:var(--tan);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px}
+  h2{color:var(--purple);font-size:18px;letter-spacing:2px;text-transform:uppercase;margin:28px 0 12px;border-left:8px solid var(--purple);padding-left:12px}
+  .spec{color:var(--tan);font-size:13px;letter-spacing:1px;line-height:1.7;text-transform:uppercase;margin-bottom:16px}
+  .spec b{color:var(--peach);font-weight:400}
+  .alarm-demo{position:relative;width:434px;max-width:100%;height:120px;background:#000;overflow:hidden;--button-color:var(--room);--frame-color:var(--room)}
+  .buttons{position:absolute;left:4px;right:58px;bottom:0;height:30px;display:flex;gap:6px}
+  .alarm-button{flex:1;min-width:0;display:flex;height:30px;background:var(--button-color);color:#000}
+  .alarm-button .icon{width:35px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:var(--button-color);color:#000;cursor:pointer}
+  .alarm-button .icon svg{width:20px;height:20px}
+  .alarm-button .separator{width:4px;flex-shrink:0;background:#000}
+  .alarm-button .label{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 8px 4px;background:var(--button-color);color:#000;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  .corner{position:absolute;right:0;bottom:0;width:58px;height:60px;background:var(--frame-color);border-bottom-right-radius:50px;overflow:hidden}
+  .corner:after{content:"";position:absolute;top:0;left:0;width:calc(100% - 10px);height:calc(100% - 30px);background:#000;border-bottom-right-radius:30px}
+  .side{position:absolute;right:0;top:0;bottom:0;width:10px;background:var(--frame-color)}
+  .alarm-button.yellow{--button-color:var(--yellow)}
+  .red .alarm-button:last-child{--button-color:var(--alarm)}
+  .red .corner,.red .side{--frame-color:var(--alarm)}
+</style>
+</head>
+<body>
+<h1>LCARS Components // Alarm</h1>
+<div class="subtitle">Komponenten-Mockup // Spec: spec/dashboard/alarms.md</div>
+<h2>Spec</h2>
+<div class="spec">
+  Erste Entität pro Label: <b>YellowAlert</b> und <b>RedAlert</b><br>
+  Quadratisch, <b>30px</b> hoch, Icon <b>35px</b>, Trenner <b>4px schwarz</b><br>
+  Inaktiv: <b>fuchsia</b> — YellowAlert aktiv: <b>#d2bf50</b> — RedAlert aktiv: <b>alarm_color (#cc0000)</b><br>
+  Elbow: <b>10px rechts / 30px unten</b>, äußerer Radius <b>50px</b>, innerer Radius <b>30px</b>
+</div>
+<h2>RedAlert aktiv</h2>
+<div class="alarm-demo red">
+  <div class="buttons">
+    <div class="alarm-button yellow">
+      <button class="icon" aria-label="Yellow Alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17v1"/></svg></button>
+      <span class="separator"></span><div class="label">Yellow Alert</div>
+    </div>
+    <div class="alarm-button">
+      <button class="icon" aria-label="Red Alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4l2-3Z"/><path d="M10 21h4"/></svg></button>
+      <span class="separator"></span><div class="label">Red Alert</div>
+    </div>
+  </div>
+  <div class="corner"></div><div class="side"></div>
+</div>
+<h2>Normal</h2>
+<div class="alarm-demo normal">
+  <div class="buttons">
+    <div class="alarm-button">
+      <button class="icon" aria-label="Yellow Alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17v1"/></svg></button>
+      <span class="separator"></span><div class="label">Yellow Alert</div>
+    </div>
+    <div class="alarm-button">
+      <button class="icon" aria-label="Red Alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4l2-3Z"/><path d="M10 21h4"/></svg></button>
+      <span class="separator"></span><div class="label">Red Alert</div>
+    </div>
+  </div>
+  <div class="corner"></div><div class="side"></div>
+</div>
+</body>
+</html>

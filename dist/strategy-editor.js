@@ -1,9 +1,14 @@
-import { amDefaultBaseHeightInput, amDefaultBaseHeightSensor } from './core.js';
+import {
+  amDefaultBaseHeightInput,
+  amDefaultBaseHeightSensor,
+  amDefaultAlarmColor
+} from './core.js';
 
 const amEditorOptions = [
   { key: 'base_height_input', label: 'Base Height Input', defaultValue: amDefaultBaseHeightInput, type: 'number' },
   { key: 'base_height_sensor', label: 'Base Height Sensor', defaultValue: amDefaultBaseHeightSensor, type: 'number' },
-  { key: 'absolute_fullscreen', label: 'Absoluter Fullscreen', defaultValue: true, type: 'checkbox' }
+  { key: 'absolute_fullscreen', label: 'Absoluter Fullscreen', defaultValue: true, type: 'checkbox' },
+  { key: 'alarm_color', label: 'Alarm Farbe', defaultValue: amDefaultAlarmColor, type: 'color' }
 ];
 
 class AmLcarsStrategyEditor extends HTMLElement {
@@ -28,6 +33,7 @@ class AmLcarsStrategyEditor extends HTMLElement {
         .am-editor-field{display:flex;flex-direction:column;gap:4px;font-size:14px}
         .am-editor-field input{height:45px;border:0;border-radius:22.5px;padding:0 12px;background:var(--secondary-background-color,#222);color:inherit;font:inherit}
         .am-editor-field input[type=checkbox]{width:24px;height:24px;border-radius:4px;padding:0}
+        .am-editor-field input[type=color]{width:60px;padding:2px}
       </style>
       <div class="am-editor">
         <div class="am-editor-title">AM LCARS Konfiguration</div>
@@ -35,9 +41,11 @@ class AmLcarsStrategyEditor extends HTMLElement {
           const value = this._config[option.key] ?? option.defaultValue;
           const input = option.type === 'checkbox'
             ? `<input type="checkbox" data-key="${option.key}" ${value ? 'checked' : ''}>`
-            : `<input type="number" min="10" max="200" step="1" data-key="${option.key}" value="${value}">`;
+            : option.type === 'color'
+              ? `<input type="color" data-key="${option.key}" value="${value}">`
+              : `<input type="number" min="10" max="200" step="1" data-key="${option.key}" value="${value}">`;
           return `<label class="am-editor-field">
-            <span>${option.label}${option.type === 'checkbox' ? '' : ' (px)'}</span>
+            <span>${option.label}${option.type === 'number' ? ' (px)' : ''}</span>
             ${input}
           </label>`;
         }).join('')}
@@ -55,7 +63,7 @@ class AmLcarsStrategyEditor extends HTMLElement {
     const option = amEditorOptions.find(entry => entry.key === key);
     if (!option) return;
     const config = { ...this._config };
-    if (option.type === 'checkbox') {
+    if (option.type === 'checkbox' || option.type === 'color') {
       if (value === option.defaultValue) delete config[key];
       else config[key] = value;
     } else {

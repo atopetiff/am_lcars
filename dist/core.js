@@ -1,6 +1,9 @@
 const amDefaultColors = { color1: '#c69', color2: '#cc99cc', color3: '#99f', color4: '#99c' };
 const amDefaultBaseHeightInput = 45;
 const amDefaultBaseHeightSensor = 30;
+const amDefaultAlarmColor = '#cc0000';
+const amDefaultYellowAlertColor = '#d2bf50';
+const amAlarmRoomColor = 'fuchsia';
 const amFontUrl = new URL('./Antonio.woff2', import.meta.url).href;
 const amFontFace = `@font-face{font-family:'Antonio';src:url('${amFontUrl}') format('woff2');font-style:normal;font-display:swap}`;
 
@@ -237,6 +240,9 @@ export {
   amDefaultColors,
   amDefaultBaseHeightInput,
   amDefaultBaseHeightSensor,
+  amDefaultAlarmColor,
+  amDefaultYellowAlertColor,
+  amAlarmRoomColor,
   amEscape,
   amIconHtml,
   amBindEntityIcons,

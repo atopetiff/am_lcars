@@ -2,10 +2,16 @@ import {
   amDefaultColors,
   amDefaultBaseHeightInput,
   amDefaultBaseHeightSensor,
+  amDefaultAlarmColor,
+  amAlarmRoomColor,
   amEscape,
   amStateChanged,
   amComponentStyles
 } from './core.js';
+
+function amHasAlarmLabel(entity, label) {
+  return (entity.labels || []).some(entry => String(entry).toLowerCase() === label);
+}
 
 function amRoomStyles(c, absoluteFullscreen = true) {
   const fullscreen = absoluteFullscreen !== false;
@@ -33,8 +39,9 @@ function amRoomStyles(c, absoluteFullscreen = true) {
         "rooms rooms . buttons buttons . corner corner corner corner";
     }
     .rooms{grid-area:rooms;background-color:${c.color3};overflow:hidden}
-    .side{grid-area:side;background-color:${c.color2}}
-    .corner{grid-area:corner;z-index:1}
+    .side{grid-area:side;background-color:var(--am-alert-frame-color,${amAlarmRoomColor})}
+    .corner{grid-area:corner;z-index:1;position:relative;overflow:hidden;background-color:var(--am-alert-frame-color,${amAlarmRoomColor});border-bottom-right-radius:50px}
+    .corner:after{content:"";position:absolute;top:0;left:0;width:calc(100% - 10px);height:calc(100% - 30px);background:black;border-bottom-right-radius:30px}
     .content{grid-area:content;z-index:90}
     .infoborder{grid-area:infoborder;background-color:${c.color4}}
     .footer{grid-area:footer}
@@ -204,6 +211,7 @@ class AmLcarsRoom extends HTMLElement {
     this.innerHTML = `<style>${amRoomStyles(this.colors, this._dc.absolute_fullscreen)}\n${amComponentStyles()}</style>${amRoomHtml(this.config.room)}`;
     this._cards = new Map();
     this._fillSegments();
+    this._updateAlarmFrame();
     this._lastStates = {};
     for (const entityId of this._cards.keys()) {
       this._lastStates[entityId] = this._hass.states[entityId];
@@ -222,7 +230,9 @@ class AmLcarsRoom extends HTMLElement {
       .filter(entity =>
         entity.area_id === areaId ||
         (entity.device_id && devices.includes(entity.device_id)) ||
-        (entity.labels || []).includes('everyroom')
+        (entity.labels || []).includes('everyroom') ||
+        amHasAlarmLabel(entity, 'yellowalert') ||
+        amHasAlarmLabel(entity, 'redalert')
       )
       .map(entity => [
         entity.entity_id,
@@ -239,6 +249,7 @@ class AmLcarsRoom extends HTMLElement {
       this._render();
       return;
     }
+    this._updateAlarmFrame();
     for (const [entityId, cards] of this._cards) {
       const oldState = this._lastStates[entityId];
       const newState = hass.states[entityId];
@@ -254,6 +265,9 @@ class AmLcarsRoom extends HTMLElement {
       .filter(device => device.area_id === areaId)
       .map(device => device.id);
     const allEntities = Object.values(this._hass.entities || {});
+    const yellowAlert = allEntities.find(entity => amHasAlarmLabel(entity, 'yellowalert'));
+    const redAlert = allEntities.find(entity => amHasAlarmLabel(entity, 'redalert'));
+    this._redAlertEntityId = redAlert?.entity_id || null;
     const roomEntities = allEntities.filter(entity =>
       entity.area_id === areaId || (entity.device_id && devices.includes(entity.device_id))
     );
@@ -278,22 +292,32 @@ class AmLcarsRoom extends HTMLElement {
     this._addCards('.covers', covers);
     this._addCards('.mediaplayer', media);
     this._addCards('.grid', infos);
+    this._addCards('.buttons', yellowAlert ? [yellowAlert] : [], { alarmType: 'yellow' }, 'am-lcars-alarm-card');
+    this._addCards('.buttons', redAlert ? [redAlert] : [], { alarmType: 'red', alarmColor: this._dc.alarm_color }, 'am-lcars-alarm-card');
     this._addNav('.rooms', 'Räume', `${this._config.basepath}/floor-${this._config.floor_id}`);
   }
 
-  _addCards(selector, entities) {
+  _addCards(selector, entities, config = {}, tag = null) {
     const container = this.querySelector(selector);
     if (!container) return;
     for (const entity of entities) {
       const state = this._hass.states[entity.entity_id];
-      const card = document.createElement(amCardTagFor(entity, state));
-      card.setConfig({ entity });
+      const card = document.createElement(tag || amCardTagFor(entity, state));
+      card.setConfig({ ...config, entity });
       card.hass = this._hass;
       container.appendChild(card);
       const cards = this._cards.get(entity.entity_id) || [];
       cards.push(card);
       this._cards.set(entity.entity_id, cards);
     }
+  }
+
+  _updateAlarmFrame() {
+    if (!this.style || !this._hass) return;
+    const redActive = this._redAlertEntityId
+      && this._hass.states[this._redAlertEntityId]?.state === 'on';
+    this.style.setProperty('--am-alert-frame-color',
+      redActive ? (this._dc.alarm_color || amDefaultAlarmColor) : amAlarmRoomColor);
   }
 
   _addNav(selector, label, path) {

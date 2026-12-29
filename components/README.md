@@ -20,3 +20,4 @@ Das Gesamtmockup ist [index.html](../index.html) und lädt [dashboard.css](dashb
 | Slider Sensor | [slider-sensor.html](slider-sensor.html) | [spec/components/slider-sensor](../spec/README.md#slider-sensor) |
 | Slider Sensor ohne Caps | [slider-sensor-no-caps.html](slider-sensor-no-caps.html) | [spec/components/slider-sensor-no-caps](../spec/README.md#slider-sensor-ohne-caps) |
 | Binary Sensor | [binary-sensor.html](binary-sensor.html) | [spec/components/binary-sensor](../spec/README.md#binary-sensor) |
+| Alarm | [alarm.html](alarm.html) | [Alarm-Buttons und Rahmen](../spec/dashboard/alarms.md) |

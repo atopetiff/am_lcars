@@ -50,12 +50,13 @@ strategy:
 - Jeder Raum öffnet eine eigene Raumseite
 - Raum-Control-View mit wiederverwendbaren Entity-Karten
 - Feingranulare Updates: nur geänderte Entity-Karten und deren geänderte DOM-Werte
-- Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`) und `base_height_sensor` (Standard `30px`)
+- Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`), `base_height_sensor` (Standard `30px`) und `alarm_color` (Standard `#cc0000`)
 - Kiosk Mode über `input_boolean.lcars_kiosk` für `hide_header` (Fallback `false`)
 - Absoluter Fullscreen (Standard `true`) mit Sidebar-Breitenberücksichtigung im nicht-fullscreen Modus
 - Responsive Raumlayout mit Graph-/Grid-Scrolling und Breakpoints bei `450px` und `550px`
 - HA-eigene Entitätsicons über `ha-state-icon`, einschließlich Standard- und Helper-Icons; numerische Anzeigen mit der `display_precision` der Entität
 - Mehrere Climate-Entitäten im Control-Bereich ohne Höhenbegrenzung
+- Alarm-Buttons für `YellowAlert` und `RedAlert` inkl. Elbow, rechtem Rahmen und konfigurierbarer Alarmfarbe
 - Segmente werden über Labels befüllt (`licht`, `thermostat`, `cover`, `mediaplayer`, `info`, …)
 
 ## Mockup-Ziel

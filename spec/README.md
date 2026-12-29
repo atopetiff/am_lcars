@@ -12,6 +12,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Strategie-Editor](dashboard/editor.md)
 - [Kiosk Mode](dashboard/kiosk.md)
 - [Raumlayout](dashboard/layout.md)
+- [Alarm-Buttons und Rahmen](dashboard/alarms.md)
 
 ## Design
 

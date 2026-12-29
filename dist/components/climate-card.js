@@ -2,15 +2,15 @@ import { amAddComponentStyles, amInfo, amEscape, amBindMoreInfo, amCallService, 
 import { AmLcarsEntityCard } from './entity-card.js';
 
 amAddComponentStyles(`
-  .climate{position:relative;display:flex;align-items:stretch;width:540px;height:var(--am-base-height-input,45px);
+  .climate{position:relative;display:flex;align-items:stretch;width:540px;
     border-radius:var(--am-input-radius,22.5px);overflow:hidden;background:#000;color:#000;--active:#cc99cc;--inactive:#dda15e;}
-  .climate-icon{width:var(--am-base-height-input,45px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  .climate-icon{width:var(--am-base-height-input,45px);height:var(--am-base-height-input,45px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
-  .climate-sep{width:4px;flex-shrink:0;background:#000;}
-  .climate-power{width:var(--am-base-height-input,45px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  .climate-sep{width:4px;height:var(--am-base-height-input,45px);flex-shrink:0;background:#000;}
+  .climate-power{width:var(--am-base-height-input,45px);height:var(--am-base-height-input,45px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--inactive);color:#000;}
   .climate.on .climate-power{background:var(--active);}
-  .climate-field{flex:1;position:relative;background:var(--inactive);color:#000;min-width:0;}
+  .climate-field{flex:1;position:relative;height:var(--am-base-height-input,45px);background:var(--inactive);color:#000;min-width:0;}
   .climate-track{position:absolute;inset:0;
     background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
   .climate-thumb{position:absolute;top:0;bottom:0;left:calc(var(--value) - 2px);width:4px;

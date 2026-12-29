@@ -20,15 +20,15 @@
   .grid{display:flex;flex-direction:column;gap:14px;}
   .item{margin-bottom:4px;}
   .entity-id{color:var(--tan);font-size:11px;margin-top:3px;letter-spacing:1px;}
-  .binary-sensor{position:relative;width:300px;height:30px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;background:#000;--active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);--state:var(--inactive);}
+  .binary-sensor{position:relative;width:300px;height:30px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;column-gap:4px;background:#000;--active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);--state:var(--inactive);}
   .binary-sensor.on{--state:var(--active);}
   .binary-main{grid-column:1;grid-row:1;flex:1;min-width:0;display:flex;align-items:stretch;gap:0;background:#000;}
-  .binary-label{display:flex;align-items:center;gap:8px;flex-shrink:0;background:#000;color:#fff;padding:0 8px;}
+  .binary-label{display:flex;align-items:center;gap:4px;flex-shrink:0;background:#000;color:#fff;padding:0 0 0 4px;}
   .binary-separator,.binary-free{display:none;}
-  .binary-icon{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:transparent;color:#fff;cursor:pointer;}
-  .binary-icon svg{width:20px;height:20px;color:#fff;}
+  .binary-icon{width:15px;height:15px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:transparent;color:#fff;cursor:pointer;}
+  .binary-icon svg{width:15px;height:15px;color:#fff;}
   .binary-name{color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .binary-value{grid-column:2;grid-row:1;position:static;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;background:#000;color:var(--state);font-size:16px;font-weight:700;letter-spacing:1px;white-space:nowrap;padding:0 4px;line-height:1;}
+  .binary-value{grid-column:2;grid-row:1;position:static;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;background:#000;color:var(--state);font-size:16px;font-weight:700;letter-spacing:1px;white-space:nowrap;padding:0 4px 0 0;line-height:1;}
   .binary-value-text{align-self:flex-start;display:block;line-height:1;}
   .binary-value-line{position:absolute;left:0;right:auto;bottom:0;width:100%;height:2px;background:var(--state);}
 </style>
@@ -39,7 +39,7 @@
 <h2>Spec</h2>
 <div class="spec">
   Non-Capped-Variante des <b>Binary Sensors</b> — Nur Anzeige<br>
-  Höhe: <b>30px</b> — keine Caps, Icon quadratisch maximal 2/3 der Höhe (20px)<br>
+  Höhe: <b>30px</b> — keine Caps, Icon quadratisch halbe Höhe (15px), Abstände 4px<br>
   Icon und Name weiß auf Schwarz; <b>EIN/AUS</b> und volle Statuslinie in <b>color1/color3</b><br>
   Demo-Breite <b>300px</b>, finale Breite responsiv
 </div>

@@ -20,11 +20,13 @@ amAddComponentStyles(`
   .humidity-sensor.with-caps .humidity-slider{position:relative;width:calc(100% - 8px);height:6px;margin:0 4px;
     background:#333;overflow:hidden;}
   .humidity-sensor.no-caps{display:flex;flex-direction:column;background:#000;}
-  .humidity-sensor.no-caps .humidity-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
-    background:#000;color:#fff;padding:0 8px 0 0;}
-  .humidity-sensor.no-caps .humidity-icon{width:var(--am-no-caps-icon-size,20px);height:var(--am-no-caps-icon-size,20px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  .humidity-sensor.no-caps .humidity-top{gap:4px;}
+  .humidity-sensor.no-caps .humidity-main{flex:1;min-width:0;display:flex;align-items:center;gap:4px;
+    background:#000;color:#fff;padding:0 0 0 4px;}
+  .humidity-sensor.no-caps .humidity-icon{width:var(--am-no-caps-icon-size,15px);height:var(--am-no-caps-icon-size,15px);flex-shrink:0;display:flex;align-items:center;justify-content:center;
     border:0;padding:0;background:transparent;color:#fff;cursor:pointer;}
-  .humidity-sensor.no-caps .humidity-icon :is(ha-icon,ha-state-icon){width:var(--am-no-caps-icon-size,20px);height:var(--am-no-caps-icon-size,20px);--mdc-icon-size:var(--am-no-caps-icon-size,20px);}
+  .humidity-sensor.no-caps .humidity-icon :is(ha-icon,ha-state-icon){width:var(--am-no-caps-icon-size,15px);height:var(--am-no-caps-icon-size,15px);--mdc-icon-size:var(--am-no-caps-icon-size,15px);}
+  .humidity-sensor.no-caps .humidity-value{padding:0 4px 0 0;}
   .humidity-sensor.no-caps .humidity-slider{position:relative;width:100%;height:6px;background:#333;overflow:hidden;}
   .humidity-slider-fill{position:absolute;left:0;top:0;bottom:0;width:var(--value);background:var(--humidity);}
   .humidity-slider-thumb{position:absolute;top:0;bottom:0;left:calc(var(--value) - 2px);width:4px;

@@ -252,7 +252,7 @@ const amSharedCss = `
   .media-prev :is(ha-icon,ha-state-icon),.media-next :is(ha-icon,ha-state-icon){width:24px;height:24px;color:#000;--mdc-icon-size:24px}
   .sensor-icon :is(ha-icon,ha-state-icon),.temp-icon :is(ha-icon,ha-state-icon),.humidity-icon :is(ha-icon,ha-state-icon),.slider-sensor-icon :is(ha-icon,ha-state-icon),
   .binary-icon :is(ha-icon,ha-state-icon){width:20px;height:20px;color:#000;--mdc-icon-size:20px}
-  .sensor.no-caps,.temp-sensor.no-caps,.humidity-sensor.no-caps,.slider-sensor.no-caps,.binary-sensor.no-caps{--am-no-caps-icon-size:calc(var(--am-base-height-sensor,30px) * 2 / 3);}
+  .sensor.no-caps,.temp-sensor.no-caps,.humidity-sensor.no-caps,.slider-sensor.no-caps,.binary-sensor.no-caps{--am-no-caps-icon-size:calc(var(--am-base-height-sensor,30px) / 2);}
   .sensor.no-caps .sensor-icon :is(ha-icon,ha-state-icon),.temp-sensor.no-caps .temp-icon :is(ha-icon,ha-state-icon),.humidity-sensor.no-caps .humidity-icon :is(ha-icon,ha-state-icon),.slider-sensor.no-caps .slider-sensor-icon :is(ha-icon,ha-state-icon),.binary-sensor.no-caps .binary-icon :is(ha-icon,ha-state-icon){color:#fff}
   .media-cover :is(ha-icon,ha-state-icon){width:32px;height:32px;color:#000;--mdc-icon-size:32px}
   .media-cover img{width:100%;height:100%;object-fit:cover;border-radius:inherit}

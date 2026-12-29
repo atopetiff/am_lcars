@@ -14,12 +14,12 @@ amAddComponentStyles(`
   .sensor-value-text{align-self:flex-start;display:block;line-height:1;}
   .sensor-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:#fff;}
   .sensor-cap{width:var(--am-base-height-sensor,30px);flex-shrink:0;background:#fff;border-radius:0 var(--am-sensor-radius,15px) var(--am-sensor-radius,15px) 0;}
-  .sensor.no-caps{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;background:#000;}
-  .sensor.no-caps .sensor-main{grid-column:1;grid-row:1;border-radius:0;background:#000;color:#fff;}
-  .sensor.no-caps .sensor-icon{width:var(--am-no-caps-icon-size,20px);height:var(--am-no-caps-icon-size,20px);color:#fff;}
-  .sensor.no-caps .sensor-icon :is(ha-icon,ha-state-icon){width:var(--am-no-caps-icon-size,20px);height:var(--am-no-caps-icon-size,20px);--mdc-icon-size:var(--am-no-caps-icon-size,20px);}
+  .sensor.no-caps{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;column-gap:4px;background:#000;}
+  .sensor.no-caps .sensor-main{grid-column:1;grid-row:1;gap:4px;padding:0 0 0 4px;border-radius:0;background:#000;color:#fff;}
+  .sensor.no-caps .sensor-icon{width:var(--am-no-caps-icon-size,15px);height:var(--am-no-caps-icon-size,15px);color:#fff;}
+  .sensor.no-caps .sensor-icon :is(ha-icon,ha-state-icon){width:var(--am-no-caps-icon-size,15px);height:var(--am-no-caps-icon-size,15px);--mdc-icon-size:var(--am-no-caps-icon-size,15px);}
   .sensor.no-caps .sensor-name{color:#fff;}
-  .sensor.no-caps .sensor-value{position:static;grid-column:2;grid-row:1;background:#000;color:#fff;}
+  .sensor.no-caps .sensor-value{position:static;grid-column:2;grid-row:1;padding:0 4px 0 0;background:#000;color:#fff;}
   .sensor.no-caps .sensor-value-line{left:0;right:auto;bottom:0;width:100%;height:2px;}
   .sensor.no-caps .sensor-cap{display:none;}
 `);

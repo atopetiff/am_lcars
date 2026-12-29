@@ -27,7 +27,7 @@ const amEditorGroups = [
       { key: 'color2', alias: 'room_color_2', label: 'Raumfarbe 2', defaultValue: amDefaultColors.color2, type: 'color' },
       { key: 'color3', alias: 'room_color_3', label: 'Raumfarbe 3', defaultValue: amDefaultColors.color3, type: 'color' },
       { key: 'color4', alias: 'room_color_4', label: 'Raumfarbe 4', defaultValue: amDefaultColors.color4, type: 'color' },
-      { key: 'color_overwrite', alias: 'room_color_overwrite', label: 'Eigene Farben immer verwenden', defaultValue: false, type: 'checkbox' }
+      { key: 'color_overwrite', alias: 'room_color_overwrite', label: 'Immer Config-Farben verwenden (Helper ignorieren)', defaultValue: false, type: 'checkbox' }
     ]
   }
 ];

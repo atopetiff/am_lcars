@@ -310,7 +310,7 @@ class AmLcarsRoom extends HTMLElement {
     this._addCards('.trv', trv);
     this._addCards('.covers', covers);
     this._addCards('.mediaplayer', media);
-    this._addCards('.grid', infos);
+    this._addCards('.grid', infos, { caps: false });
     this._addCards('.buttons', yellowAlert ? [yellowAlert] : [], { alarmType: 'yellow' }, 'am-lcars-alarm-card');
     this._addCards('.buttons', redAlert ? [redAlert] : [], { alarmType: 'red', alarmColor: this._dc.alarm_color }, 'am-lcars-alarm-card');
     this._addNav('.rooms', 'Räume', `${this._config.basepath}/floor-${this._config.floor_id}`);

@@ -15,15 +15,20 @@ amAddComponentStyles(`
   .temp-value-text{align-self:flex-start;display:block;line-height:1;}
   .temp-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:var(--temp);}
   .temp-cap{width:var(--am-base-height-sensor,30px);flex-shrink:0;background:var(--temp);border-radius:0 var(--am-sensor-radius,15px) var(--am-sensor-radius,15px) 0;}
+  .temp-sensor.no-caps{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;background:#000;}
+  .temp-sensor.no-caps .temp-main{grid-column:1;grid-row:1;border-radius:0;background:#000;color:#fff;}
+  .temp-sensor.no-caps .temp-icon,.temp-sensor.no-caps .temp-name{color:#fff;}
+  .temp-sensor.no-caps .temp-value{grid-column:2;grid-row:1;background:#000;color:var(--temp);}
+  .temp-sensor.no-caps .temp-cap{display:none;}
   .temp-sensor,.temp-sensor *{font-weight:700;}
 `);
 
-function amTemperatureHtml(info) {
+function amTemperatureHtml(info, caps = true) {
   const { unavailable, name, icon, state, attrs } = info;
   const temp = Number(state?.state);
   const color = amColorForTemp(temp);
   const unit = attrs.unit_of_measurement || '°C';
-  return `<div class="temp-sensor ${unavailable ? 'unavailable' : ''}" style="--temp:${color}">
+  return `<div class="temp-sensor ${caps ? '' : 'no-caps'} ${unavailable ? 'unavailable' : ''}" style="--temp:${color}">
     <div class="temp-main">
       <button class="temp-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
       <span class="temp-name">${amEscape(name)}</span>
@@ -36,7 +41,7 @@ function amTemperatureHtml(info) {
 class AmLcarsTemperatureCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
-    amRender(this, amTemperatureHtml(amInfo(this)), () => {
+    amRender(this, amTemperatureHtml(amInfo(this), this._config.caps !== false), () => {
       amBindMoreInfo(this, '.temp-icon');
     });
   }

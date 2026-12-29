@@ -14,13 +14,18 @@ amAddComponentStyles(`
   .sensor-value-text{align-self:flex-start;display:block;line-height:1;}
   .sensor-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:#fff;}
   .sensor-cap{width:var(--am-base-height-sensor,30px);flex-shrink:0;background:#fff;border-radius:0 var(--am-sensor-radius,15px) var(--am-sensor-radius,15px) 0;}
+  .sensor.no-caps{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;background:#000;}
+  .sensor.no-caps .sensor-main{grid-column:1;grid-row:1;border-radius:0;background:#000;color:#fff;}
+  .sensor.no-caps .sensor-icon,.sensor.no-caps .sensor-name{color:#fff;}
+  .sensor.no-caps .sensor-value{grid-column:2;grid-row:1;background:#000;color:#fff;}
+  .sensor.no-caps .sensor-cap{display:none;}
 `);
 
-function amSensorHtml(info) {
+function amSensorHtml(info, caps = true) {
   const { unavailable, name, icon, state, attrs } = info;
   const unit = attrs.unit_of_measurement || '';
   const value = amFormatValue(state?.state || 'unknown', unit, info.displayPrecision);
-  return `<div class="sensor ${unavailable ? 'unavailable' : ''}">
+  return `<div class="sensor ${caps ? '' : 'no-caps'} ${unavailable ? 'unavailable' : ''}">
     <div class="sensor-main">
       <button class="sensor-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
       <span class="sensor-name">${amEscape(name)}</span>
@@ -33,7 +38,7 @@ function amSensorHtml(info) {
 class AmLcarsSensorCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
-    amRender(this, amSensorHtml(amInfo(this)), () => {
+    amRender(this, amSensorHtml(amInfo(this), this._config.caps !== false), () => {
       amBindMoreInfo(this, '.sensor-icon');
     });
   }

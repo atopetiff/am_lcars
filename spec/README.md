@@ -14,6 +14,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Raumlayout](dashboard/layout.md)
 - [Alarm-Buttons und Rahmen](dashboard/alarms.md)
 - [Raumfarben](dashboard/room-colors.md)
+- [Sensor-Grid](dashboard/sensor-grid.md)
 
 ## Design
 
@@ -107,6 +108,14 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Farben](components/sensor/colors.md)
 - [Icon-Klick](components/sensor/icon-click.md)
 
+### Sensor ohne Caps
+
+- [Basis](components/sensor-no-caps/basis.md)
+- [Layout](components/sensor-no-caps/layout.md)
+- [Nur Anzeige](components/sensor-no-caps/read-only.md)
+- [Farben](components/sensor-no-caps/colors.md)
+- [Icon-Klick](components/sensor-no-caps/icon-click.md)
+
 ### Temperature
 
 - [Basis](components/temperature/basis.md)
@@ -115,6 +124,13 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Farbbezug](components/temperature/color-target.md)
 - [Typografie](components/temperature/typography.md)
 - [Icon-Klick](components/temperature/icon-click.md)
+
+### Temperature ohne Caps
+
+- [Basis](components/temperature-no-caps/basis.md)
+- [Layout](components/temperature-no-caps/layout.md)
+- [Farben](components/temperature-no-caps/colors.md)
+- [Icon-Klick](components/temperature-no-caps/icon-click.md)
 
 ### Humidity
 
@@ -156,3 +172,11 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Farben](components/binary-sensor/colors.md)
 - [Nur Anzeige](components/binary-sensor/read-only.md)
 - [Icon-Klick](components/binary-sensor/icon-click.md)
+
+### Binary Sensor ohne Caps
+
+- [Basis](components/binary-sensor-no-caps/basis.md)
+- [Layout](components/binary-sensor-no-caps/layout.md)
+- [Farben](components/binary-sensor-no-caps/colors.md)
+- [Nur Anzeige](components/binary-sensor-no-caps/read-only.md)
+- [Icon-Klick](components/binary-sensor-no-caps/icon-click.md)

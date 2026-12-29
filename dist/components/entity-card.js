@@ -16,8 +16,9 @@ amAddComponentStyles(`
 class AmLcarsEntityCard extends HTMLElement {
   setConfig(config) {
     const entityChanged = this._config?.entity?.entity_id !== config.entity?.entity_id;
+    const variantChanged = this._config?.caps !== config.caps;
     this._config = config;
-    if (entityChanged) this._amDomReady = false;
+    if (entityChanged || variantChanged) this._amDomReady = false;
   }
 
   set hass(hass) {

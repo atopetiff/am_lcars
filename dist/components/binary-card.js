@@ -20,14 +20,19 @@ amAddComponentStyles(`
   .binary-value-text{align-self:flex-start;display:block;line-height:1;}
   .binary-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:var(--state);}
   .binary-cap{width:var(--am-base-height-sensor,30px);flex-shrink:0;background:var(--state);border-radius:0 var(--am-sensor-radius,15px) var(--am-sensor-radius,15px) 0;}
+  .binary-sensor.no-caps{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:100%;background:#000;}
+  .binary-sensor.no-caps .binary-main{grid-column:1;grid-row:1;border-radius:0;}
+  .binary-sensor.no-caps .binary-label{border-radius:0;}
+  .binary-sensor.no-caps .binary-value{grid-column:2;grid-row:1;}
+  .binary-sensor.no-caps .binary-cap{display:none;}
   .binary-sensor,.binary-sensor *{font-weight:700;}
 `);
 
-function amBinaryHtml(info) {
+function amBinaryHtml(info, caps = true) {
   const { unavailable, name, icon, state } = info;
   const on = state?.state === 'on';
   const label = on ? 'EIN' : 'AUS';
-  return `<div class="binary-sensor ${on ? 'on' : ''} ${unavailable ? 'unavailable' : ''}">
+  return `<div class="binary-sensor ${on ? 'on' : ''} ${caps ? '' : 'no-caps'} ${unavailable ? 'unavailable' : ''}">
     <div class="binary-main">
       <div class="binary-label">
         <button class="binary-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
@@ -44,7 +49,7 @@ function amBinaryHtml(info) {
 class AmLcarsBinaryCard extends AmLcarsEntityCard {
   _render() {
     if (!this._config || !this._hass) return;
-    amRender(this, amBinaryHtml(amInfo(this)), () => {
+    amRender(this, amBinaryHtml(amInfo(this), this._config.caps !== false), () => {
       amBindMoreInfo(this, '.binary-icon');
     });
   }

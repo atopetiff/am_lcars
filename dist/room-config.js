@@ -95,7 +95,7 @@ class AmLcarsRoomConfig extends AmLcarsRoom {
     this._addCards('.hiddenbtn', groups.hiddenButtons);
     this._addSectionHeader('.colorheader', 'Color');
     this._addCards('.color', groups.colors);
-    this._addCards('.grid', amInfoEntities(roomEntities, allEntities), { caps: this._dc?.grid_caps === true });
+    this._addCards('.grid', amInfoEntities(roomEntities, allEntities));
   }
 
   _addSchedulerCard() {

@@ -53,6 +53,7 @@ strategy:
 - Direkte Navigation zwischen Control und Config sowie der Räume-Button mit `16px`-Uppercase-Beschriftungen rechts unten; der Räume-Button füllt seinen Bereich und die Ansichten nutzen Raumfarben für aktive und inaktive Zustände
 - Feingranulare Updates: nur geänderte Entity-Karten und deren geänderte DOM-Werte
 - Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`), `base_height_sensor` (Standard `30px`), `alarm_color` (Standard `#cc0000`) sowie den globalen Raumfarben `color1`–`color4` und `color_overwrite`
+- Globaler `sensor_caps`-Schalter für Capped/Non-Capped-Sensoren in Control, Config und später All; `grid_caps` bleibt optionaler Grid-Override. `number`, `input_number` und Slider-Labels verwenden die LCARS-Slider-Komponente mit Min, Max und Step aus der HA-Entity
 - Kiosk Mode über `input_boolean.lcars_kiosk` für `hide_header` (Fallback `false`)
 - Absoluter Fullscreen (Standard `true`) mit Sidebar-Breitenberücksichtigung im nicht-fullscreen Modus
 - Responsive Raumlayout mit Graph-/Grid-Scrolling und Breakpoints bei `450px` und `550px`
@@ -64,7 +65,7 @@ strategy:
 
 ## Sensor-Farbskalen und Slider-Bereiche
 
-Die folgenden Werte sind Orientierungen für die Anzeige, keine Gesundheitsdiagnose. Externe Quellen und eigene Projektvorgaben sind ausdrücklich getrennt gekennzeichnet. Slider-Werte werden für die Darstellung auf `0–100%` begrenzt.
+Die folgenden Werte sind Orientierungen für die Anzeige, keine Gesundheitsdiagnose. Externe Quellen und eigene Projektvorgaben sind ausdrücklich getrennt gekennzeichnet. Light-/Fan-Slider verwenden `0–100%`; HA-Number-/Input-Number- und Slider-Label-Entities verwenden `min`, `max` und `step` der HA-Entity.
 
 ### Temperature
 
@@ -167,7 +168,7 @@ Die folgenden Werte sind Orientierungen für die Anzeige, keine Gesundheitsdiagn
 ### Übrige Sensor-Karten
 
 - Generischer Sensor und Binary Sensor haben keine Farbskala und keinen Skalen-Slider.
-- Slider Sensor hat ausdrücklich **keine Farbskala**. Sein Demo-Slider verwendet Minimum `0` und Maximum `100` — Projektvorgabe gemäß [Slider-Sensor-Spec](spec/components/slider-sensor/slider.md); finale Werte können von Home Assistant oder Parametern kommen.
+- Slider Sensor hat ausdrücklich **keine Farbskala**. Sein Demo-Slider verwendet Minimum `0` und Maximum `100` — Projektvorgabe gemäß [Slider-Sensor-Spec](spec/components/slider-sensor/slider.md). Konfigurierte Slider-Entities verwenden stattdessen `am-lcars-slider-card` mit Min, Max und Step aus Home Assistant.
 
 ## Mockup-Ziel
 

@@ -1,14 +1,14 @@
 # Sensor-Grid
 
-- Der Raum-`.grid` erhält `caps` aus der Editor-Option `grid_caps`; dasselbe gilt für das Info-Grid der Config-Ansicht.
+- Sensor-Karten in Control, Config und später All erhalten `caps` aus der Editor-Option `sensor_caps`: `true` = Capped, `false` = Non-Capped (Standard).
+- Der Raum-`.grid` und das Info-Grid der Config-Ansicht verwenden ebenfalls `sensor_caps`, sofern kein explizites `grid_caps` gesetzt ist. `grid_caps` ist ein optionaler Grid-Override.
 - `grid_as_sensor` und `color_overwrite` werden ebenfalls in Control und Config gemeinsam verwendet.
-- `grid_caps: false` (Standard) verwendet die Non-Capped-Variante; `grid_caps: true` verwendet die Capped-Variante.
 - Sensor, Temperature, Humidity und Binary Sensor rendern ihre jeweils passende Variante.
 - `volatile_organic_compounds` und `volatile_organic_compounds_parts` verwenden die VOC-Karte, `carbon_dioxide` die CO2-Karte und `aqi` beziehungsweise `air_quality` die AQI-Karte.
 - VOC, CO2 und AQI unterstützen Capped und Non-Capped mit ihrer jeweiligen Rot-nach-Grün-Farbskala.
 - `grid_as_sensor: false` (Standard) behält die normale Domain-Zuordnung bei.
-- `grid_as_sensor: true` verwendet für Domains außer `sensor` und `binary_sensor` die generische Sensor-Karte `am-lcars-sensor-card`.
+- `grid_as_sensor: true` verwendet für Domains außer `sensor` und `binary_sensor` die generische Sensor-Karte `am-lcars-sensor-card`, sofern keine Slider-Konfiguration vorliegt; das Slider-Mapping hat Vorrang.
 - Sensor und Binary Sensor behalten auch bei `grid_as_sensor: true` ihre spezialisierten Karten.
 - Andere Komponenten und die übrigen Raumsegmente behalten ihre Standarddarstellung.
-- Die Standardvariante der Einzelkomponenten bleibt mit `caps: true` beziehungsweise ohne Konfiguration unverändert.
-- Der vorhandene Slider-Sensor ohne Caps bleibt eine eigene Komponentenvariante; für ihn wird keine neue Entitätszuordnung erfunden.
+- Die Standardvariante der Einzelkomponenten bleibt bei direkter Verwendung mit `caps: true` beziehungsweise ohne Konfiguration unverändert; Raum-Karten setzen `caps` über `sensor_caps`.
+- `number` und `input_number` sowie Entities mit `lcars_sensor_slider`, `lcars_slider`, `slider` oder `lcars_slider_min_…`/`lcars_slider_max_…` verwenden `am-lcars-slider-card`. Die eigenständige Slider-Sensor-Komponente bleibt unverändert.

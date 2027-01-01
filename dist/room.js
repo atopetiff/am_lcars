@@ -165,8 +165,30 @@ function amNavigate(element, path) {
   }));
 }
 
+const amCapsCardTags = new Set([
+  'am-lcars-sensor-card',
+  'am-lcars-temperature-card',
+  'am-lcars-humidity-card',
+  'am-lcars-voc-card',
+  'am-lcars-co2-card',
+  'am-lcars-air-quality-card',
+  'am-lcars-binary-card'
+]);
+
+function amIsSliderEntity(entity) {
+  const domain = entity.entity_id.split('.')[0];
+  if (['number', 'input_number'].includes(domain)) return true;
+  return (entity.labels || []).some(entry => {
+    const label = String(entry).toLowerCase();
+    return ['lcars_sensor_slider', 'lcars_slider', 'slider'].includes(label)
+      || label.startsWith('lcars_slider_min_')
+      || label.startsWith('lcars_slider_max_');
+  });
+}
+
 function amCardTagFor(entity, state, options = {}) {
   const domain = entity.entity_id.split('.')[0];
+  if (amIsSliderEntity(entity)) return 'am-lcars-slider-card';
   if (options.asSensor && !['sensor', 'binary_sensor'].includes(domain)) return 'am-lcars-sensor-card';
   const attrs = state?.attributes || {};
   const deviceClass = attrs.device_class;
@@ -192,16 +214,24 @@ function amCardTagFor(entity, state, options = {}) {
 
 class AmLcarsRoom extends HTMLElement {
   setConfig(config) {
+    const previousDc = this._dc;
+    const wasReady = this._roomReady;
     this._config = config;
     this.config = config;
     this._view = config.view === 'config' ? 'config' : 'control';
-    this._dc = { absolute_fullscreen: true, grid_caps: false, grid_as_sensor: false, ...(config.dashboardConfig || {}) };
+    this._dc = { absolute_fullscreen: true, sensor_caps: false, grid_as_sensor: false, ...(config.dashboardConfig || {}) };
     this.colors = this._hass
       ? amResolveRoomColors(this._hass, config.area_id, this._dc)
       : { ...amDefaultColors };
     this._roomReady = false;
     this._applyHeightConfig();
     this._applyColorConfig();
+    const capsChanged = wasReady && previousDc && (
+      previousDc.sensor_caps !== this._dc.sensor_caps
+      || previousDc.grid_caps !== this._dc.grid_caps
+      || previousDc.grid_as_sensor !== this._dc.grid_as_sensor
+    );
+    if (capsChanged && this._hass) this._render();
   }
 
   _applyHeightConfig() {
@@ -331,7 +361,7 @@ class AmLcarsRoom extends HTMLElement {
     this._addCards('.trv', trv);
     this._addCards('.covers', covers);
     this._addCards('.mediaplayer', media);
-    this._addCards('.grid', infos, { caps: this._dc?.grid_caps === true });
+    this._addCards('.grid', infos);
     this._fillAlarmSegments(allEntities);
   }
 
@@ -364,14 +394,24 @@ class AmLcarsRoom extends HTMLElement {
     this._cards.set(entityId, cards);
   }
 
+  _capsForSelector(selector) {
+    if (selector === '.grid' && this._dc?.grid_caps !== undefined) return this._dc.grid_caps === true;
+    return this._dc?.sensor_caps === true;
+  }
+
   _addCards(selector, entities, config = {}, tag = null) {
     const container = this.querySelector(selector);
     if (!container) return;
     const asSensor = selector === '.grid' && this._dc?.grid_as_sensor === true;
     for (const entity of entities) {
       const state = this._hass.states[entity.entity_id];
-      const card = document.createElement(tag || amCardTagFor(entity, state, { asSensor }));
-      card.setConfig({ ...config, entity });
+      const cardTag = tag || amCardTagFor(entity, state, { asSensor });
+      const cardConfig = { ...config, entity };
+      if (cardConfig.caps === undefined && amCapsCardTags.has(cardTag)) {
+        cardConfig.caps = this._capsForSelector(selector);
+      }
+      const card = document.createElement(cardTag);
+      card.setConfig(cardConfig);
       card.hass = this._hass;
       container.appendChild(card);
       this._trackCard(entity.entity_id, card);
@@ -404,4 +444,4 @@ class AmLcarsRoom extends HTMLElement {
 
 customElements.define('am-lcars-room', AmLcarsRoom);
 
-export { AmLcarsRoom, amCardTagFor, amRoomHtml };
+export { AmLcarsRoom, amCardTagFor, amIsSliderEntity, amRoomHtml };

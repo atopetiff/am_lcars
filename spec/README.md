@@ -51,6 +51,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Trennbalken](components/slider/separator.md)
 - [Wert-Position](components/slider/value-position.md)
 - [Numerische Eingabe](components/slider/value-input.md)
+- [HA-Entities und Bereiche](components/slider/ha-entities.md)
 - [Farben](components/slider/colors.md)
 - [Slider-Hintergründe](components/slider/slider-backgrounds.md)
 - [Icon-Klick: More-Info](components/slider/icon-click.md)

@@ -12,7 +12,8 @@ const amEditorGroups = [
     options: [
       { key: 'base_height_input', label: 'Base Height Input', defaultValue: amDefaultBaseHeightInput, type: 'number' },
       { key: 'base_height_sensor', label: 'Base Height Sensor', defaultValue: amDefaultBaseHeightSensor, type: 'number' },
-      { key: 'absolute_fullscreen', label: 'Absoluter Fullscreen', defaultValue: true, type: 'checkbox' }
+      { key: 'absolute_fullscreen', label: 'Absoluter Fullscreen', defaultValue: true, type: 'checkbox' },
+      { key: 'sensor_caps', label: 'Sensor-Capped-Variante global (Control/Config/All)', defaultValue: false, type: 'checkbox' }
     ]
   },
   {

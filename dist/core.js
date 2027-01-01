@@ -88,7 +88,7 @@ function amInfo(card) {
     ?? entity.options?.display_precision
     ?? registryEntity.sensor?.display_precision
     ?? entity.sensor?.display_precision;
-  return { entity, state, domain, attrs, active, unavailable, name, icon, displayPrecision };
+  return { entity, state, domain, attrs, active, unavailable, name, icon, displayPrecision, registryEntity };
 }
 
 function amBindEntityIcons(card) {

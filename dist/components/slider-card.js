@@ -20,20 +20,61 @@ amAddComponentStyles(`
   .slider,.slider *{color:#000;}
 `);
 
+function amFiniteNumber(...values) {
+  for (const value of values) {
+    if (value === undefined || value === null || value === '') continue;
+    const number = Number(value);
+    if (Number.isFinite(number)) return number;
+  }
+  return undefined;
+}
+
+function amSliderRange(info) {
+  const { domain, attrs, entity, registryEntity } = info;
+  if (['light', 'fan'].includes(domain)) return { min: 0, max: 100, step: 1 };
+  const min = amFiniteNumber(
+    attrs.min, attrs.min_value, registryEntity?.options?.min, entity?.options?.min,
+    registryEntity?.min, entity?.min, 0
+  ) ?? 0;
+  const max = amFiniteNumber(
+    attrs.max, attrs.max_value, registryEntity?.options?.max, entity?.options?.max,
+    registryEntity?.max, entity?.max, 100
+  ) ?? 100;
+  const step = amFiniteNumber(attrs.step, registryEntity?.options?.step, entity?.options?.step, entity?.step)
+    ?? (max > min ? (max - min) / 100 : 1);
+  return { min, max, step: step > 0 ? step : 1 };
+}
+
+function amSliderValue(info, bounds) {
+  const { domain, attrs, state } = info;
+  if (domain === 'light') return Number(attrs.brightness || 0) / 255 * 100;
+  if (domain === 'fan') return Number(attrs.percentage || 0);
+  return amFiniteNumber(state?.state) ?? bounds.min;
+}
+
+function amSliderService(info, value) {
+  const { domain } = info;
+  if (domain === 'light') return { service: 'light.turn_on', data: { brightness_pct: Math.round(value) } };
+  if (domain === 'fan') return { service: 'fan.set_percentage', data: { percentage: Math.round(value) } };
+  if (['number', 'input_number'].includes(domain)) return { service: `${domain}.set_value`, data: { value } };
+  return null;
+}
+
 function amSliderHtml(info) {
-  const { unavailable, name, icon, domain, attrs } = info;
-  const isLight = domain === 'light';
-  const value = isLight
-    ? Number(attrs.brightness || 0) / 255 * 100
-    : Number(attrs.percentage || 0);
-  return `<div class="slider ${unavailable ? 'unavailable' : ''}" style="--value:${value}%" title="${amEscape(name)}">
+  const { unavailable, name, icon, domain } = info;
+  const bounds = amSliderRange(info);
+  const value = amSliderValue(info, bounds);
+  const clamped = Math.max(bounds.min, Math.min(bounds.max, value));
+  const percent = bounds.max === bounds.min ? 0 : (clamped - bounds.min) / (bounds.max - bounds.min) * 100;
+  const disabled = ['light', 'fan', 'number', 'input_number'].includes(domain) ? '' : ' disabled';
+  return `<div class="slider ${unavailable ? 'unavailable' : ''}" style="--value:${percent}%" title="${amEscape(name)}">
     <button class="slider-icon" type="button">${amIconHtml(icon, info.entity.entity_id)}</button>
     <span class="slider-sep"></span>
     <div class="slider-field">
       <div class="slider-track"></div>
       <div class="slider-thumb"></div>
-      <input type="range" class="slider-range" min="0" max="100" step="1" value="${value}" aria-label="${amEscape(name)}">
-      <input type="number" class="slider-value" min="0" max="100" step="1" value="${amFormatNumber(value, info.displayPrecision)}" aria-label="${amEscape(name)}">
+      <input type="range" class="slider-range" min="${bounds.min}" max="${bounds.max}" step="${bounds.step}" value="${clamped}" aria-label="${amEscape(name)}"${disabled}>
+      <input type="number" class="slider-value" min="${bounds.min}" max="${bounds.max}" step="${bounds.step}" value="${amFormatNumber(clamped, info.displayPrecision)}" aria-label="${amEscape(name)}"${disabled}>
     </div>
   </div>`;
 }
@@ -44,23 +85,24 @@ class AmLcarsSliderCard extends AmLcarsEntityCard {
     const info = amInfo(this);
     amRender(this, amSliderHtml(info), () => {
     const root = this.querySelector('.slider');
-    const range = root.querySelector('.slider-range');
+    const rangeInput = root.querySelector('.slider-range');
     const number = root.querySelector('.slider-value');
-    const isLight = info.domain === 'light';
+    const bounds = amSliderRange(info);
     const update = (value, call) => {
-      const next = Math.max(0, Math.min(100, Number(value) || 0));
-      root.style.setProperty('--value', `${next}%`);
-      range.value = next;
+      const numeric = amFiniteNumber(value) ?? bounds.min;
+      const next = Math.max(bounds.min, Math.min(bounds.max, numeric));
+      const percent = bounds.max === bounds.min ? 0 : (next - bounds.min) / (bounds.max - bounds.min) * 100;
+      root.style.setProperty('--value', `${percent}%`);
+      rangeInput.value = next;
       number.value = amFormatNumber(next, info.displayPrecision);
       if (call) {
-        const serviceValue = Math.round(next);
-        amCallService(this, isLight ? 'light.turn_on' : 'fan.set_percentage',
-          isLight ? { brightness_pct: serviceValue } : { percentage: serviceValue });
+        const action = amSliderService(info, next);
+        if (action) amCallService(this, action.service, action.data);
       }
     };
     amBindMoreInfo(this, '.slider-icon');
-    range.addEventListener('input', () => update(range.value, false));
-    range.addEventListener('change', () => update(range.value, true));
+    rangeInput.addEventListener('input', () => update(rangeInput.value, false));
+    rangeInput.addEventListener('change', () => update(rangeInput.value, true));
     number.addEventListener('change', () => update(number.value, true));
     });
   }
@@ -68,4 +110,4 @@ class AmLcarsSliderCard extends AmLcarsEntityCard {
 
 customElements.define('am-lcars-slider-card', AmLcarsSliderCard);
 
-export { AmLcarsSliderCard };
+export { AmLcarsSliderCard, amSliderHtml, amSliderRange };

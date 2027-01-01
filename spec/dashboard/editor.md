@@ -5,8 +5,9 @@
   - `base_height_input`: Base Height Input, Standardwert `45px`
   - `base_height_sensor`: Base Height Sensor, Standardwert `30px`
   - `absolute_fullscreen`: Absoluter Fullscreen, Standardwert `true`
+  - `sensor_caps`: Boolean, Standardwert `false`; steuert Capped (`true`) oder Non-Capped (`false`) Sensor-Karten in Control, Config und später All
 - Grid-Gruppe:
-  - `grid_caps`: Boolean, Standardwert `false`; `true` verwendet die Capped-Variante im Grid, `false` die Non-Capped-Variante
+  - `grid_caps`: Boolean, optionaler Grid-Override; `true` verwendet die Capped-Variante im Grid, `false` die Non-Capped-Variante. Ohne diesen expliziten Wert gilt `sensor_caps`.
   - `grid_as_sensor`: Boolean, Standardwert `false`; `true` stellt Entitäten anderer Domains im Grid als Sensor dar, ausgenommen `sensor` und `binary_sensor`
 - Config-Gruppe:
   - `use_scheduler_card`: Boolean, Standardwert `false`; schaltet die Scheduler Card in der Config-Ansicht ein. Das Feld ist disabled, solange `scheduler-card` nicht installiert ist; die Runtime rendert sie nur bei verfügbarer Komponente.
@@ -20,4 +21,4 @@
   - `color_overwrite`: Boolean, Standard `false`; bei `true` haben die globalen Farben immer Vorrang vor dem Raum-Helper
 - Die vier Raumfarben werden als Farbfelder angeboten. Das Setzen eines Standardwerts entfernt den Config-Eintrag.
 - Änderungen werden als `config-changed` an Home Assistant gemeldet.
-- Die Werte werden an die Raumkarte weitergereicht; Höhen werden als CSS-Variablen, Farben als Raumvariablen, `alarm_color` an Alarm-Karte und Rahmen und die Grid-Optionen an die Grid-Kartenauswahl verwendet.
+- Die Werte werden an die Raumkarte weitergereicht; Höhen werden als CSS-Variablen, Farben als Raumvariablen, `alarm_color` an Alarm-Karte und Rahmen, `sensor_caps` an allen Sensor-Karten und `grid_caps` als Grid-Override verwendet.

@@ -31,3 +31,4 @@ Das Gesamtmockup ist [index.html](../index.html) und lädt [dashboard.css](dashb
 | Raum-Config | [room-config.html](room-config.html) | [Raum-Config und Scheduler](../spec/dashboard/room-config.md) |
 | Raum-All | [room-all.html](room-all.html) | [All-Ansicht](../spec/dashboard/all.md) |
 | Raum-Statistik | [room-stats.html](room-stats.html) | [Statistik](../spec/dashboard/statistics.md) |
+| Etagen-Design-Entwürfe | [floor-designs.html](floor-designs.html) | [Hausübersicht](../spec/dashboard/overview.md) |

@@ -60,6 +60,113 @@ strategy:
 - Vier Raumfarben pro Design über `LCARS_color`-Texthelfer, globale Config als Fallback und optionalen Overwrite; Voyager-Default `#cc6699,#cc99cc,#9999ff,#9999cc`
 - Segmente werden über Labels befüllt (`licht`, `thermostat`, `cover`, `mediaplayer`, `info`, …)
 
+## Sensor-Farbskalen und Slider-Bereiche
+
+Die folgenden Werte sind Orientierungen für die Anzeige, keine Gesundheitsdiagnose. Externe Quellen und eigene Projektvorgaben sind ausdrücklich getrennt gekennzeichnet. Slider-Werte werden für die Darstellung auf `0–100%` begrenzt.
+
+### Temperature
+
+**Farbskala:** Projektvorgabe gemäß [Temperature-Spec](spec/components/temperature/scale.md).
+
+| Temperaturbereich | Farbe |
+|---|---|
+| &lt;0 °C | Weiß `#FFFFFF` |
+| 0–&lt;5 °C | Eisblau sehr hell `#E6F7FF` |
+| 5–&lt;10 °C | Eisblau `#BFEFFF` |
+| 10–&lt;14 °C | Blau `#5AA9FF` |
+| 14–&lt;16 °C | Hellgelb `#FFF3A0` |
+| 16–&lt;18 °C | Gelb `#FFD54A` |
+| 18–&lt;21 °C | Grün `#66BB6A` |
+| 21–&lt;23 °C | Dunkelgelb `#B8860B` |
+| 23–&lt;26 °C | Orange `#FF9800` |
+| 26–&lt;30 °C | Rot `#F44336` |
+| 30–&lt;35 °C | Hellviolett `#C99CFF` |
+| &gt;=35 °C | Violett `#8E44AD` |
+
+**Slider:** Die Temperature-Karte hat keine Slider-Komponente und daher keine Slider-Min-/Max-Werte.
+
+### Humidity
+
+**Farbskala:** Projektvorgabe gemäß [Humidity-Spec](spec/components/humidity/scale.md).
+
+| Luftfeuchte | Farbe |
+|---|---|
+| &lt;30 % | Rot `#F44336` |
+| 30–&lt;40 % | Gelb `#FFD54A` |
+| 40–&lt;45 % | Hellgrün `#B9F6CA` |
+| 45–60 % | Grün `#66BB6A` |
+| &gt;60–70 % | Grünblau `#4DB6AC` |
+| &gt;70 % | Blau `#5AA9FF` |
+
+**Slider:** Minimum `0 %`, Maximum `100 %` — Projektvorgabe gemäß [Humidity-Slider-Spec](spec/components/humidity/slider.md).
+
+### VOC
+
+**Device Classes:** `volatile_organic_compounds` und `volatile_organic_compounds_parts`.
+
+**Masse-Skala (`µg/m³`):** Orientierung gemäß [EASLAB TVOC](https://easlab.com/iaqref.htm); `mg/m³`-Werte werden für die Farbberechnung in `µg/m³` umgerechnet.
+
+| VOC-Bereich | Farbe |
+|---|---|
+| &lt;300 µg/m³ | Grün `#66BB6A` |
+| 300–&lt;500 µg/m³ | Gelb `#FFD54A` |
+| 500–&lt;1000 µg/m³ | Orange `#FF9800` |
+| 1000–&lt;3000 µg/m³ | Rot `#F44336` |
+| &gt;=3000 µg/m³ | Dunkelrot `#7B1F3A` |
+
+**Verhältnis-Skala (`ppb`/`ppm`):** Orientierung gemäß [ATMO Sensor Thresholds](https://support.atmotube.com/en/articles/10450324-sensor-thresholds). Die Werte sind gerätespezifisch und nicht direkt mit der Masse-Skala gleichzusetzen.
+
+| ppb-Bereich | ppm-Bereich | Farbe |
+|---|---|---|
+| &lt;88 ppb | &lt;0.088 ppm | Grün `#66BB6A` |
+| 88–&lt;262 ppb | 0.088–&lt;0.262 ppm | Gelb `#FFD54A` |
+| 262–&lt;661 ppb | 0.262–&lt;0.661 ppm | Orange `#FF9800` |
+| 661–&lt;2201 ppb | 0.661–&lt;2.201 ppm | Rot `#F44336` |
+| &gt;=2201 ppb | &gt;=2.201 ppm | Dunkelrot `#7B1F3A` |
+
+**Slider:** Minimum `0`; Maximum `3000 µg/m³`, `3000 ppb` oder `3 ppm` — Projektumsetzung der Anzeige, auf den jeweiligen Skalenbereich begrenzt.
+
+**Hinweis:** [US EPA](https://www.epa.gov/indoor-air-quality-iaq/volatile-organic-compounds-impact-indoor-air-quality) weist darauf hin, dass keine bundeseinheitlich verbindlichen VOC-Grenzwerte für Nicht-Industriemessungen bestehen.
+
+### CO2
+
+**Device Class:** `carbon_dioxide` mit `ppm`.
+
+**Farbskala:** Orientierung gemäß [MDPI-CO2-Review](https://www.mdpi.com/2076-3298/8/11/125) und [ATMO Sensor Thresholds](https://support.atmotube.com/en/articles/10450324-sensor-thresholds).
+
+| CO2-Bereich | Farbe |
+|---|---|
+| &lt;1000 ppm | Grün `#66BB6A` |
+| 1000–&lt;1500 ppm | Gelb `#FFD54A` |
+| 1500–&lt;2500 ppm | Orange `#FF9800` |
+| &gt;=2500 ppm | Rot `#F44336` |
+
+**Slider:** Minimum `0 ppm`, Maximum `4000 ppm` — Projektumsetzung der Anzeige.
+
+[ASHRAE](https://www.ashrae.org/file%20library/about/position%20documents/pd-on-indoor-carbon-dioxide-english.pdf) beschreibt CO2 vor allem als Lüftungsindikator, nicht als alleinigen Luftqualitätsnachweis.
+
+### Luftqualität / AQI
+
+**Device Class:** `aqi` (optional `air_quality` als Alias).
+
+**Farbskala:** Offizielle US-AQI-Kategorien gemäß [AirNow AQI Basics](https://www.airnow.gov/aqi/aqi-basics/) und [US EPA](https://www.epa.gov/wildfire-smoke-course/communicating-air-quality-conditions-air-quality-index).
+
+| AQI-Bereich | Kategorie | Farbe |
+|---|---|---|
+| 0–50 | Good | Grün `#66BB6A` |
+| 51–100 | Moderate | Gelb `#FFD54A` |
+| 101–150 | Unhealthy for Sensitive Groups | Orange `#FF9800` |
+| 151–200 | Unhealthy | Rot `#F44336` |
+| 201–300 | Very Unhealthy | Lila `#C99CFF` |
+| 301+ | Hazardous | Maroon `#8E44AD` |
+
+**Slider:** Minimum `0 AQI`, Maximum `500 AQI` — Anzeige entsprechend der US-AQI-Skala; Werte werden begrenzt. Textzustände werden auf repräsentative AQI-Werte abgebildet.
+
+### Übrige Sensor-Karten
+
+- Generischer Sensor und Binary Sensor haben keine Farbskala und keinen Skalen-Slider.
+- Slider Sensor hat ausdrücklich **keine Farbskala**. Sein Demo-Slider verwendet Minimum `0` und Maximum `100` — Projektvorgabe gemäß [Slider-Sensor-Spec](spec/components/slider-sensor/slider.md); finale Werte können von Home Assistant oder Parametern kommen.
+
 ## Mockup-Ziel
 
 - **Hausübersicht („Ship Overview")**: Deckplan-artiges Raster aller Räume als Kacheln mit Status (Temperatur, Leistung, aktive Entitäten)

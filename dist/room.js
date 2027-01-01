@@ -399,14 +399,15 @@ class AmLcarsRoom extends HTMLElement {
   }
 
   _capsForSelector(selector) {
-    if (selector === '.grid' && this._dc?.grid_caps !== undefined) return this._dc.grid_caps === true;
+    const gridSelector = selector === '.grid' || selector.startsWith('.grid ');
+    if (gridSelector && this._dc?.grid_caps !== undefined) return this._dc.grid_caps === true;
     return this._dc?.sensor_caps === true;
   }
 
   _addCards(selector, entities, config = {}, tag = null) {
     const container = this.querySelector(selector);
     if (!container) return;
-    const asSensor = selector === '.grid' && this._dc?.grid_as_sensor === true;
+    const asSensor = (selector === '.grid' || selector.startsWith('.grid ')) && this._dc?.grid_as_sensor === true;
     for (const entity of entities) {
       const state = this._hass.states[entity.entity_id];
       const cardTag = tag || amCardTagFor(entity, state, { asSensor });

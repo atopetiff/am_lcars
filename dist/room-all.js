@@ -1,10 +1,27 @@
 import { AmLcarsRoom, amNavigate, amRoomHtml } from './room.js';
 import {
   amHasAnyLabel,
-  amInfoEntities,
   amRoomEntities,
   amUniqueEntities
 } from './config.js';
+
+const amAllGridGroupDefinitions = [
+  { key: 'light', title: 'Licht', labels: ['licht'] },
+  { key: 'power', title: 'PowerToggles', labels: ['powertoggle'] },
+  { key: 'button', title: 'Buttons', labels: ['button'] },
+  { key: 'floorview', title: 'Floor View', labels: ['floorview'] },
+  { key: 'roomcontrol', title: 'Room Control', labels: ['roomcontrol', 'lcars_room_control'] },
+  { key: 'windows', title: 'Fenster', labels: ['fenster'] },
+  { key: 'batteries', title: 'Battery', labels: ['battery'] },
+  { key: 'climates', title: 'Klima', labels: ['thermostat'] },
+  { key: 'trvs', title: 'TRVs', labels: ['heizung'] },
+  { key: 'covers', title: 'Covers', labels: ['cover'] },
+  { key: 'media', title: 'Media', labels: ['mediaplayer'] },
+  { key: 'info', title: 'Info', labels: ['info'] },
+  { key: 'config', title: 'Config', labels: ['config', 'lcars_config', 'hiddenbutton', 'lcars_color', 'everyconfig', 'globalconfig'] }
+];
+
+const amAllSpecialLabels = [...new Set(amAllGridGroupDefinitions.flatMap(group => group.labels))];
 
 function amAllDevices(hass, areaId) {
   return Object.entries(hass.devices || {})
@@ -14,7 +31,8 @@ function amAllDevices(hass, areaId) {
 
 function amAllGroups(roomEntities, deviceIds) {
   const unassigned = roomEntities.filter(entity =>
-    !entity.device_id || !deviceIds.has(String(entity.device_id))
+    !amHasAnyLabel(entity, amAllSpecialLabels) &&
+    (!entity.device_id || !deviceIds.has(String(entity.device_id)))
   );
   const automations = unassigned.filter(entity =>
     entity.platform === 'automation' || entity.entity_id.startsWith('automation.')
@@ -24,28 +42,40 @@ function amAllGroups(roomEntities, deviceIds) {
   );
   const scenes = unassigned.filter(entity => entity.entity_id.startsWith('scene.'));
   const domainIds = new Set([...automations, ...scripts, ...scenes].map(entity => entity.entity_id));
-  const configs = unassigned.filter(entity =>
-    !domainIds.has(entity.entity_id) && amHasAnyLabel(entity, ['config', 'lcars_config', 'hiddenbutton'])
-  );
-  const configIds = new Set(configs.map(entity => entity.entity_id));
-  const helpers = unassigned.filter(entity =>
-    !domainIds.has(entity.entity_id) && !configIds.has(entity.entity_id)
-  );
+  const helpers = unassigned.filter(entity => !domainIds.has(entity.entity_id));
   return {
     helpers: amUniqueEntities(helpers),
-    config: amUniqueEntities(configs),
     scenes: amUniqueEntities(scenes),
     scripts: amUniqueEntities(scripts),
     automations: amUniqueEntities(automations)
   };
 }
 
+function amAllGridGroups(roomEntities, allEntities) {
+  const globalEntities = allEntities.filter(entity =>
+    amHasAnyLabel(entity, ['everyconfig', 'globalconfig']) ||
+    (amHasAnyLabel(entity, ['everyroom', 'lcars_everyroom']) && amHasAnyLabel(entity, ['info']))
+  );
+  const candidates = amUniqueEntities([...roomEntities, ...globalEntities]);
+  return amAllGridGroupDefinitions.map(group => ({
+    key: group.key,
+    title: group.title,
+    entities: amUniqueEntities(candidates.filter(entity => amHasAnyLabel(entity, group.labels)))
+  }));
+}
+
+function amAllGridHtml(groups) {
+  return groups.map(group => `
+    <section class="all-grid-group ${group.key}">
+      <div class="all-grid-title">${group.title}</div>
+      <div class="all-grid-cards ${group.key}"></div>
+    </section>`).join('');
+}
+
 function amAllContentHtml() {
   return `
     <div class="helpersheader textheader"></div>
     <div class="helpers allcards"></div>
-    <div class="configheader textheader"></div>
-    <div class="config allcards"></div>
     <div class="scenesheader textheader"></div>
     <div class="scenes allcards"></div>
     <div class="scriptsheader textheader"></div>
@@ -58,6 +88,13 @@ function amAllContentHtml() {
 
 function amAllStyles() {
   return `
+    :is(am-lcars-room-all){display:block;background:#000;overflow:hidden}
+    .grid{flex-direction:column;flex-wrap:nowrap;}
+    .all-grid-group{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;min-width:0;max-width:100%;height:auto;}
+    .all-grid-title{display:flex;align-items:center;height:20px;min-height:20px;padding:0 8px;background:#000;color:var(--am-room-color-3,#9999ff);border-left:15px solid var(--am-room-color-3,#9999ff);border-right:15px solid var(--am-room-color-3,#9999ff);font:700 20px/20px 'Antonio',monospace,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;border-radius:10px;}
+    .all-grid-cards{display:flex;flex-wrap:wrap;gap:4px;min-width:0;max-width:100%;}
+    .all-grid-cards>*{flex:1 1 135px;min-width:0;max-width:100%;}
+    .all-grid-cards *{min-width:0;max-width:100%;}
     .allcards{display:flex;flex-wrap:wrap;gap:6px;}
     .allcards>*{flex:1 1 135px;min-width:0;max-width:100%;}
     .devices{display:flex;flex-direction:column;gap:4px;}
@@ -109,14 +146,14 @@ class AmLcarsRoomAll extends AmLcarsRoom {
     const devices = amAllDevices(this._hass, this._config.area_id);
     const deviceIds = new Set(devices.map(device => device.id));
     const groups = amAllGroups(roomEntities, deviceIds);
+    const gridGroups = amAllGridGroups(roomEntities, allEntities);
+    this.querySelector('.grid').innerHTML = amAllGridHtml(gridGroups);
+    for (const group of gridGroups) {
+      this._addCards(`.grid .all-grid-cards.${group.key}`, group.entities);
+    }
     this._fillAlarmSegments(allEntities);
-    const gridEntities = amInfoEntities(roomEntities, allEntities)
-      .filter(entity => !entity.device_id || !deviceIds.has(String(entity.device_id)));
-    this._addCards('.grid', gridEntities);
     this._addSectionHeader('.helpersheader', 'Helpers');
     this._addCards('.helpers', groups.helpers);
-    this._addSectionHeader('.configheader', 'Config');
-    this._addCards('.config', groups.config);
     this._addSectionHeader('.scenesheader', 'Scenes');
     this._addCards('.scenes', groups.scenes);
     this._addSectionHeader('.scriptsheader', 'Scripts');
@@ -149,7 +186,9 @@ class AmLcarsRoomAll extends AmLcarsRoom {
     toggle.setAttribute('aria-controls', entitiesContainer.id);
     container.append(header, entitiesContainer);
     this.querySelector('.devices').appendChild(container);
-    const deviceEntities = allEntities.filter(entity => String(entity.device_id) === device.id);
+    const deviceEntities = allEntities.filter(entity =>
+      String(entity.device_id) === device.id && !amHasAnyLabel(entity, amAllSpecialLabels)
+    );
     const setExpanded = expanded => {
       if (expanded) this._expandedDevices.add(device.id);
       else this._expandedDevices.delete(device.id);
@@ -170,4 +209,13 @@ class AmLcarsRoomAll extends AmLcarsRoom {
 
 customElements.define('am-lcars-room-all', AmLcarsRoomAll);
 
-export { AmLcarsRoomAll, amAllDevices, amAllGroups, amAllContentHtml, amAllStyles };
+export {
+  AmLcarsRoomAll,
+  amAllDevices,
+  amAllGroups,
+  amAllGridGroups,
+  amAllGridHtml,
+  amAllContentHtml,
+  amAllStyles,
+  amAllSpecialLabels
+};

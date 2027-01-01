@@ -264,6 +264,12 @@ const demoDevices = {
     {id:'living_climate',name:'Klima Wohnzimmer',entities:['sensor.living_temp','sensor.living_power']}
   ]
 };
+const demoAllGridGroups = [
+  {title:'Licht',entities:['light.living_ceiling','light.living_floor']},
+  {title:'Info',entities:['sensor.living_humidity']},
+  {title:'Config',entities:['switch.living_socket']},
+  {title:'Klima',entities:['sensor.living_temp']}
+];
 const icons = {
   light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>',
   power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>',
@@ -410,21 +416,29 @@ function deviceOpen(id){
 }
 function renderAll(){
   const es = entitiesForRoom(currentRoom);
+  const gridGroups = demoAllGridGroups.map(group => ({
+    ...group,
+    entities: group.entities.map(id => es.find(entity => entity.id === id)).filter(Boolean)
+  })).filter(group => group.entities.length);
+  const specialIds = new Set(gridGroups.flatMap(group => group.entities.map(entity => entity.id)));
   const groups = (demoDevices[currentRoom.id] || []).map(device => ({
     ...device,
-    entities: device.entities.map(id => es.find(entity => entity.id === id)).filter(Boolean)
-  }));
+    entities: device.entities.map(id => es.find(entity => entity.id === id))
+      .filter(entity => entity && !specialIds.has(entity.id))
+  })).filter(device => device.entities.length);
   const groupedIds = new Set(groups.flatMap(group => group.entities.map(entity => entity.id)));
-  const unassigned = es.filter(entity => !groupedIds.has(entity.id));
+  const unassigned = es.filter(entity => !groupedIds.has(entity.id) && !specialIds.has(entity.id));
+  const gridHtml = gridGroups.map(group => `<div class="section">${group.title}</div>${entityTable(group.entities)}`).join('');
   const deviceHtml = groups.map(device => `<details class="device-details">
     <summary><span>${device.name} // ${device.entities.length}</span><button type="button" onclick="event.stopPropagation();deviceOpen('${device.id}')">Gerät öffnen</button></summary>
     ${entityTable(device.entities)}
   </details>`).join('');
   $('tab-content').innerHTML = `<h2 class="section">All // ${es.length}</h2>
     ${unassigned.length ? `<div class="section">Helpers / Raum</div>${entityTable(unassigned)}` : ''}
+    ${gridHtml}
     <div class="section">Devices</div>
     <div class="device-list">${deviceHtml || '<p class="muted">KEINE GERÄTE VORHANDEN.</p>'}</div>
-    <p class="muted">GERÄTE SIND STANDARDMÄSSIG ZUGEKLAPPT // GERÄT ÖFFNEN = DIREKTER SPRUNG NACH /config/devices/device/&lt;id&gt;</p>`;
+    <p class="muted">SPEZIALLABELS SIND IM GRID GRUPPIERT // GERÄTE SIND STANDARDMÄSSIG ZUGEKLAPPT // GERÄT ÖFFNEN = DIREKTER SPRUNG NACH /config/devices/device/&lt;id&gt;</p>`;
 }
 function tick(){
   $('clock').textContent = new Date().toLocaleTimeString('de-DE');

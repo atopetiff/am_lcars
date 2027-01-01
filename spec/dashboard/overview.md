@@ -6,4 +6,4 @@
 - Jede Raumkachel zeigt dauerhaft Temperature und Humidity. Der Default zeigt Licht und Schalter; die untere Rahmenleiste schaltet zwischen Licht, Climate, Cover und Music.
 - Der obere Rahmen ist etwa 20px dünn. Unten im mittleren Balken sitzt der Schalter für den Alarmmodus; der untere Rahmen ist dicker und enthält die Alarm-Elbows.
 - Viewport-Simulation für iPhone 12 Hochformat, Raspberry Pi 7 Zoll Querformat und kleine Desktopansicht; auf schmalen Displays wird nur die ausgewählte Raumkachel gezeigt.
-- Darstellung mit den bereits definierten Komponenten aus [dashboard.js](../../components/dashboard.js), [dashboard.css](../../components/dashboard.css) und [index.html](../../index.html); keine Runtime-Änderungen. Exakte Labels bleiben offen.
+- Darstellung als eigenständige HTML-Datei mit den bereits definierten Komponenten aus [dashboard.js](../../components/dashboard.js), [dashboard.css](../../components/dashboard.css) und [index.html](../../index.html); JavaScript und CSS sind eingebettet, keine Runtime-Änderungen. Exakte Labels bleiben offen.

@@ -3,7 +3,227 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LCARS — Etagenübersicht</title>
-<link rel="stylesheet" href="dashboard.css">
+<style>
+.slider{position:relative;display:flex;align-items:stretch;width:420px;height:45px;
+  border-radius:22.5px;overflow:hidden;background:#000;color:#000;--active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);}
+.slider-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
+.slider-icon svg{width:24px;height:24px;color:#000;}
+.slider-sep{width:4px;flex-shrink:0;background:#000;}
+.slider-field{flex:1;position:relative;background:var(--inactive);color:#000;min-width:0;}
+.slider-track{position:absolute;inset:0;
+  background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
+.slider-thumb{position:absolute;top:0;bottom:0;left:calc(var(--value) - 2px);width:4px;
+  background:#000;z-index:1;pointer-events:none;}
+.slider-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2;outline:none;}
+.slider-value{position:absolute;top:2px;left:12px;width:80px;height:18px;border:0;padding:0;
+  background:transparent;color:#000;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;z-index:3;}
+.slider-value::-webkit-outer-spin-button,.slider-value::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.slider-value[type=number]{-moz-appearance:textfield;appearance:textfield;}
+.slider.right{flex-direction:row-reverse;border-radius:22.5px;}
+.slider,.slider *{color:#000;}
+
+.climate{position:relative;display:flex;align-items:stretch;width:540px;
+  border-radius:22.5px;overflow:hidden;background:#000;color:#000;--active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);}
+.climate-icon{width:45px;height:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
+.climate-icon svg{width:24px;height:24px;color:#000;}
+.climate-sep{width:4px;height:45px;flex-shrink:0;background:#000;}
+.climate-power{width:45px;height:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--inactive);color:#000;}
+.climate.on .climate-power{background:var(--active);}
+.climate-power svg{width:24px;height:24px;color:#000;}
+.climate-field{flex:1;position:relative;height:45px;background:var(--inactive);color:#000;min-width:0;}
+.climate-track{position:absolute;inset:0;
+  background:linear-gradient(to right,var(--active) 0%,var(--active) var(--value),var(--inactive) var(--value),var(--inactive) 100%);}
+.climate-thumb{position:absolute;top:0;bottom:0;left:calc(var(--value) - 2px);width:4px;
+  background:#000;z-index:1;pointer-events:none;}
+.climate-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2;outline:none;}
+.climate-ist{position:absolute;top:2px;left:12px;z-index:3;color:#000;font-size:14px;
+  font-weight:700;letter-spacing:1px;pointer-events:none;}
+.climate-soll-group{position:absolute;top:2px;right:12px;z-index:3;display:flex;align-items:center;
+  gap:8px;color:#000;font-size:14px;font-weight:700;letter-spacing:1px;pointer-events:none;}
+.climate-soll{display:block;width:64px;height:18px;line-height:18px;color:#000;
+  font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;text-align:right;pointer-events:none;}
+.climate,.climate *{color:#000;}
+
+.cover{position:relative;display:flex;align-items:stretch;width:360px;height:94px;
+  border-radius:22.5px 0 0 22.5px;overflow:hidden;background:#000;color:#000;
+  --active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);--closed:0%;}
+.cover-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
+.cover-icon svg{width:24px;height:24px;color:#000;}
+.cover-sep{width:4px;flex-shrink:0;background:#000;}
+.cover-close{width:45px;flex-shrink:0;border:0;padding:0;font-family:inherit;font-weight:700;
+  font-size:14px;letter-spacing:1px;cursor:pointer;background:var(--inactive);color:#000;}
+.cover-close.active{background:var(--active);}
+.cover-field{flex:1;position:relative;background:var(--inactive);min-width:0;touch-action:none;cursor:ns-resize;}
+.cover-track{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,var(--active) 0%,var(--active) var(--closed),var(--inactive) var(--closed),var(--inactive) 100%);}
+.cover-thumb{position:absolute;left:0;right:0;top:calc(var(--closed) - 2px);height:4px;
+  background:#000;z-index:1;pointer-events:none;}
+.cover-thumb.hidden{display:none;}
+.cover-actions{display:flex;flex-direction:column;gap:4px;width:120px;flex-shrink:0;}
+.cover-action{height:45px;border:0;border-radius:0 22.5px 22.5px 0;background:var(--inactive);
+  color:#000;font-family:inherit;font-weight:700;font-size:14px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;}
+.cover-action.active{background:var(--active);}
+.cover,.cover *{color:#000;}
+
+.lock{position:relative;display:flex;align-items:stretch;width:300px;height:45px;
+  border-radius:22.5px;overflow:hidden;background:#000;color:#000;--active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);}
+.lock-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
+.lock-icon svg{width:24px;height:24px;color:#000;}
+.lock-sep{width:4px;flex-shrink:0;background:#000;}
+.lock-toggle,.lock-door{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--inactive);color:#000;}
+.lock-toggle.locked,.lock-door.open{background:var(--active);}
+.lock-toggle svg,.lock-door svg{width:24px;height:24px;color:#000;}
+.lock,.lock *{color:#000;}
+
+.media{display:flex;align-items:stretch;width:660px;height:94px;
+  border-radius:22.5px 0 0 22.5px;overflow:hidden;background:#000;color:#000;--active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);}
+.media-cover{width:94px;height:94px;flex-shrink:0;border:0;padding:0;font-family:inherit;cursor:pointer;border-radius:22.5px 0 0 22.5px;
+  display:flex;align-items:center;justify-content:center;color:#000;font-size:18px;font-weight:700;letter-spacing:2px;}
+.media-sep{width:4px;flex-shrink:0;background:#000;}
+.media-right{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;}
+.media-row{display:flex;gap:4px;height:45px;min-width:0;}
+.media-text{flex:1;min-width:0;background:var(--inactive);color:#000;padding:3px 12px;
+  display:flex;flex-direction:column;justify-content:center;}
+.media-artist{font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+.media-album{font-size:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.media-play{width:60px;flex-shrink:0;border:0;border-radius:0 22.5px 22.5px 0;
+  background:var(--inactive);color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.media-play.playing{background:var(--active);}
+.media-play svg{width:24px;height:24px;color:#000;}
+.media-prev,.media-next{width:45px;flex-shrink:0;border:0;background:var(--inactive);
+  color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.media-prev svg,.media-next svg{width:24px;height:24px;color:#000;}
+.media-volume{flex:1;position:relative;min-width:0;background:var(--inactive);
+  border-radius:0 22.5px 22.5px 0;overflow:hidden;}
+.media-volume-track{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to right,var(--active) 0%,var(--active) var(--volume),var(--inactive) var(--volume),var(--inactive) 100%);}
+.media-volume-thumb{position:absolute;top:0;bottom:0;left:calc(var(--volume) - 2px);width:4px;
+  background:#000;z-index:1;pointer-events:none;}
+.media-volume-value{position:absolute;top:2px;left:12px;z-index:3;color:#000;font-size:14px;
+  font-weight:700;letter-spacing:1px;pointer-events:none;}
+.media-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2;outline:none;}
+.media,.media *{color:#000;}
+
+.sensor{display:flex;align-items:stretch;gap:0;width:300px;height:30px;}
+.sensor-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+  background:#fff;color:#000;border-radius:15px 0 0 15px;padding:0 8px;}
+.sensor-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
+.sensor-icon svg{width:20px;height:20px;color:#000;}
+.sensor-name{color:#000;font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sensor-value{position:relative;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;
+  background:#000;color:#fff;font-size:16px;font-weight:700;letter-spacing:1px;white-space:nowrap;padding:0 4px;line-height:1;}
+.sensor-value-text{align-self:flex-start;display:block;line-height:1;}
+.sensor-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:#fff;}
+.sensor-cap{width:30px;flex-shrink:0;background:#fff;border-radius:0 15px 15px 0;}
+
+.temp-sensor{display:flex;align-items:stretch;gap:0;width:300px;height:30px;}
+.temp-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+  background:var(--temp);color:#000;border-radius:15px 0 0 15px;padding:0 8px;}
+.temp-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
+.temp-icon svg{width:20px;height:20px;color:#000;}
+.temp-name{color:#000;font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.temp-value{position:relative;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;
+  background:#000;color:var(--temp);font-size:16px;font-weight:700;letter-spacing:1px;
+  white-space:nowrap;padding:0 4px;line-height:1;}
+.temp-value-text{align-self:flex-start;display:block;line-height:1;}
+.temp-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:var(--temp);}
+.temp-cap{width:30px;flex-shrink:0;background:var(--temp);border-radius:0 15px 15px 0;}
+.temp-sensor,.temp-sensor *{font-weight:700;}
+
+.humidity-sensor{width:300px;height:30px;}
+.humidity-sensor.with-caps{display:flex;align-items:stretch;}
+.humidity-sensor.with-caps .humidity-icon{width:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;background:var(--humidity);color:#000;cursor:pointer;border-radius:15px 0 0 15px;}
+.humidity-sensor.with-caps .humidity-icon svg{width:18px;height:18px;color:#000;}
+.humidity-center{flex:1;min-width:0;display:flex;flex-direction:column;background:#000;}
+.humidity-top{display:flex;align-items:stretch;gap:0;width:100%;height:24px;}
+.humidity-sensor.with-caps .humidity-main{flex:1;min-width:0;display:flex;align-items:center;
+  background:#000;color:#fff;padding:0 8px;}
+.humidity-name{color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.humidity-value{position:relative;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;
+  background:#000;color:var(--humidity);font-size:16px;font-weight:700;letter-spacing:1px;
+  white-space:nowrap;padding:0 4px;line-height:1;}
+.humidity-value-text{align-self:flex-start;display:block;line-height:1;}
+.humidity-cap{width:30px;flex-shrink:0;background:var(--humidity);border-radius:0 15px 15px 0;}
+.humidity-sensor.with-caps .humidity-slider{position:relative;width:calc(100% - 8px);height:6px;margin:0 4px;
+  background:#333;overflow:hidden;}
+.humidity-sensor.no-caps .humidity-top{display:flex;align-items:stretch;gap:4px;width:100%;height:24px;}
+.humidity-sensor.no-caps .humidity-main{flex:1;min-width:0;display:flex;align-items:center;gap:4px;
+  background:#000;color:#fff;padding:0 0 0 4px;}
+.humidity-sensor.no-caps .humidity-icon{width:15px;height:15px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;background:transparent;color:#fff;cursor:pointer;}
+.humidity-sensor.no-caps .humidity-icon svg{width:15px;height:15px;color:#fff;}
+.humidity-sensor.no-caps .humidity-value{padding:0 4px 0 0;}
+.humidity-sensor.no-caps .humidity-slider{position:relative;width:100%;height:6px;margin-top:0;
+  background:#333;overflow:hidden;}
+.humidity-slider-fill{position:absolute;left:0;top:0;bottom:0;width:var(--value);background:var(--humidity);}
+.humidity-slider-thumb{position:absolute;top:0;bottom:0;left:calc(var(--value) - 2px);width:4px;
+  background:#000;z-index:1;}
+
+.slider-sensor{width:300px;height:30px;}
+.slider-sensor.with-caps{display:flex;align-items:stretch;}
+.slider-sensor.with-caps .slider-sensor-icon{width:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;background:var(--active);color:#000;cursor:pointer;border-radius:15px 0 0 15px;}
+.slider-sensor.with-caps .slider-sensor-icon svg{width:18px;height:18px;color:#000;}
+.slider-sensor-center{flex:1;min-width:0;display:flex;flex-direction:column;background:#000;}
+.slider-sensor-top{display:flex;align-items:stretch;gap:0;width:100%;height:24px;}
+.slider-sensor.with-caps .slider-sensor-main{flex:1;min-width:0;display:flex;align-items:center;
+  background:#000;color:#fff;padding:0 8px;}
+.slider-sensor-name{color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.slider-sensor-value{position:relative;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;
+  background:#000;color:var(--active);font-size:16px;font-weight:700;letter-spacing:1px;
+  white-space:nowrap;padding:0 4px;line-height:1;}
+.slider-sensor-value-text{align-self:flex-start;display:block;line-height:1;}
+.slider-sensor-cap{width:30px;flex-shrink:0;background:var(--active);border-radius:0 15px 15px 0;}
+.slider-sensor.with-caps .slider-sensor-slider{position:relative;width:calc(100% - 8px);height:6px;margin:0 4px;
+  background:var(--inactive);overflow:hidden;}
+.slider-sensor.no-caps .slider-sensor-top{display:flex;align-items:stretch;gap:4px;width:100%;height:24px;}
+.slider-sensor.no-caps .slider-sensor-main{flex:1;min-width:0;display:flex;align-items:center;gap:4px;
+  background:#000;color:#fff;padding:0 0 0 4px;}
+.slider-sensor.no-caps .slider-sensor-icon{width:15px;height:15px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;background:transparent;color:#fff;cursor:pointer;}
+.slider-sensor.no-caps .slider-sensor-icon svg{width:15px;height:15px;color:#fff;}
+.slider-sensor.no-caps .slider-sensor-value{padding:0 4px 0 0;}
+.slider-sensor.no-caps .slider-sensor-slider{position:relative;width:100%;height:6px;margin-top:0;
+  background:var(--inactive);overflow:hidden;}
+.slider-sensor-fill{position:absolute;left:0;top:0;bottom:0;width:var(--value);background:var(--active);}
+.slider-sensor-thumb{position:absolute;top:0;bottom:0;left:calc(var(--value) - 2px);width:4px;
+  background:#000;z-index:1;}
+
+.binary-sensor{display:flex;align-items:stretch;width:300px;height:30px;}
+.binary-main{flex:1;min-width:0;display:flex;align-items:stretch;gap:0;
+  background:var(--state);border-radius:15px 0 0 15px;}
+.binary-label{display:flex;align-items:center;gap:8px;flex-shrink:0;
+  background:var(--active);color:#000;padding:0 8px;border-radius:15px 0 0 15px;}
+.binary-separator{width:4px;flex-shrink:0;background:#000;}
+.binary-free{flex:1;min-width:0;background:var(--state);}
+.binary-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:0;padding:0;background:transparent;color:#000;cursor:pointer;}
+.binary-icon svg{width:20px;height:20px;color:#000;}
+.binary-name{color:#000;font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.binary-value{position:relative;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;
+  background:#000;color:var(--state);font-size:16px;font-weight:700;letter-spacing:1px;
+  white-space:nowrap;padding:0 4px;line-height:1;}
+.binary-value-text{align-self:flex-start;display:block;line-height:1;}
+.binary-value-line{position:absolute;left:4px;right:4px;bottom:0;height:2px;background:var(--state);}
+.binary-cap{width:30px;flex-shrink:0;background:var(--state);border-radius:0 15px 15px 0;}
+.binary-sensor,.binary-sensor *{font-weight:700;}
+
+</style>
 <style>
   @font-face{font-family:Antonio;src:url('../dist/Antonio.woff2') format('woff2');font-display:swap;}
   :root{--orange:#ff9c00;--peach:#ffcc99;--purple:#cc99cc;--tan:#ccaa99;--blue:#99ccff;--c1:#cc6699;--c2:#cc99cc;--c3:#9999ff;--c4:#9999cc;--alarm:#cc0000;--yellow:#d2bf50;--room:#cc99cc;}
@@ -136,7 +356,325 @@
     <div id="design-content"></div>
   </div>
 </div>
-<script src="dashboard.js"></script>
+<script>
+const dashIcons = {
+  light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>',
+  heat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 8v8M12 8v8M15 8v8"/></svg>',
+  fan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M12 10V4M13.7 13l5 3M10.3 13l-5 3"/></svg>',
+  power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>',
+  cover:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 8h16M4 12h16M4 16h16"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  lockOpen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg>',
+  door:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V3h12v18M4 21h16"/><circle cx="13" cy="12" r="1"/></svg>',
+  humidity:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>',
+  gauge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1"/></svg>',
+  temp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13V5a2 2 0 1 1 4 0v8a4 4 0 1 1-4 0z"/><path d="M12 9v6"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14L8 12zM5 5v14"/></svg>',
+  next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14l11-7zM19 5v14"/></svg>'
+};
+const dashTempScale = [
+  {max:0,color:'#FFFFFF'},{max:5,color:'#E6F7FF'},{max:10,color:'#BFEFFF'},
+  {max:14,color:'#5AA9FF'},{max:16,color:'#FFF3A0'},{max:18,color:'#FFD54A'},
+  {max:21,color:'#66BB6A'},{max:23,color:'#B8860B'},{max:26,color:'#FF9800'},
+  {max:30,color:'#F44336'},{max:35,color:'#C99CFF'},{max:Infinity,color:'#8E44AD'}
+];
+function dashEntity(id){
+  return entities.find(e => e.id === id);
+}
+function dashRefresh(){
+  if(typeof renderControl === 'function') renderControl();
+}
+function dashPct(value,min,max){
+  return (value - min) / (max - min) * 100;
+}
+function dashSliderHtml(e){
+  const pct = dashPct(e.value,e.min,e.max);
+  return `<div class="slider ${e.right?'right':''}">
+    <button class="slider-icon" onclick="moreInfo('${e.id}')">${dashIcons[e.icon] || dashIcons.gauge}</button>
+    <span class="slider-sep"></span>
+    <div class="slider-field" style="--value:${pct}%">
+      <div class="slider-track"></div>
+      <div class="slider-thumb"></div>
+      <input type="range" class="slider-range" data-id="${e.id}" min="${e.min}" max="${e.max}" step="${e.step}" value="${e.value}" oninput="dashSliderRange(this)">
+      <input type="number" class="slider-value" data-id="${e.id}" min="${e.min}" max="${e.max}" step="${e.step}" value="${e.value}" oninput="dashSliderNumber(this)">
+    </div>
+  </div>`;
+}
+function dashSliderRange(input){
+  const field = input.closest('.slider-field');
+  field.querySelector('.slider-value').value = input.value;
+  field.style.setProperty('--value',dashPct(Number(input.value),Number(input.min),Number(input.max)) + '%');
+  const e = dashEntity(input.dataset.id);
+  if(e) e.value = Number(input.value);
+}
+function dashSliderNumber(input){
+  if(input.value === '') return;
+  let value = Number(input.value);
+  if(Number.isNaN(value)) return;
+  const field = input.closest('.slider-field');
+  const range = field.querySelector('.slider-range');
+  value = Math.min(Number(range.max),Math.max(Number(range.min),value));
+  range.value = value;
+  input.value = value;
+  field.style.setProperty('--value',dashPct(value,Number(range.min),Number(range.max)) + '%');
+  const e = dashEntity(input.dataset.id);
+  if(e) e.value = value;
+}
+function dashClimateHtml(e){
+  const pct = dashPct(e.target,e.min,e.max);
+  return `<div class="climate ${e.on?'on':''}">
+    <button class="climate-icon" onclick="moreInfo('${e.id}')">${dashIcons.heat}</button>
+    <span class="climate-sep"></span>
+    <button class="climate-power" onclick="dashClimatePower('${e.id}')">${dashIcons.power}</button>
+    <span class="climate-sep"></span>
+    <div class="climate-field" style="--value:${pct}%">
+      <div class="climate-track"></div>
+      <div class="climate-thumb"></div>
+      <input type="range" class="climate-range" data-id="${e.id}" min="${e.min}" max="${e.max}" step="${e.step}" value="${e.target}" oninput="dashClimateRange(this)">
+      <span class="climate-ist">IST ${e.actual.toFixed(1)}</span>
+      <div class="climate-soll-group"><span>SOLL</span>
+        <span class="climate-soll">${e.target}</span>
+      </div>
+    </div>
+  </div>`;
+}
+function dashClimatePower(id){
+  const e = dashEntity(id);
+  if(e){ e.on = !e.on; dashRefresh(); }
+}
+function dashClimateRange(input){
+  const field = input.closest('.climate-field');
+  field.querySelector('.climate-soll').textContent = input.value;
+  field.style.setProperty('--value',dashPct(Number(input.value),Number(input.min),Number(input.max)) + '%');
+  const e = dashEntity(input.dataset.id);
+  if(e) e.target = Number(input.value);
+}
+function dashCoverHtml(e){
+  const closed = e.position;
+  return `<div class="cover" data-cover="${e.id}" data-name="${e.name}" style="--closed:${closed}%">
+    <button class="cover-icon" onclick="moreInfo('${e.id}')">${dashIcons.cover}</button>
+    <span class="cover-sep"></span>
+    <button class="cover-close ${closed===100?'active':''}" onclick="dashCoverSet('${e.id}',100)">ZU</button>
+    <span class="cover-sep"></span>
+    <div class="cover-field" data-cover="${e.id}" onpointerdown="dashCoverPointerDown(event)" onpointermove="dashCoverPointerMove(event)">
+      <div class="cover-track"></div>
+      <div class="cover-thumb ${closed===0||closed===100?'hidden':''}"></div>
+    </div>
+    <span class="cover-sep"></span>
+    <div class="cover-actions">
+      <button class="cover-action cover-open ${closed===0?'active':''}" onclick="dashCoverSet('${e.id}',0)">AUF</button>
+      <button class="cover-action cover-summer ${closed===87?'active':''}" onclick="dashCoverSet('${e.id}',87)">SOMMER</button>
+    </div>
+  </div>`;
+}
+function dashCoverSet(id,closed){
+  const e = dashEntity(id);
+  if(e) e.position = closed;
+  const root = document.querySelector(`.cover[data-cover="${id}"]`);
+  if(!root) return;
+  root.style.setProperty('--closed',closed + '%');
+  root.querySelector('.cover-thumb').classList.toggle('hidden',closed === 0 || closed === 100);
+  root.querySelector('.cover-close').classList.toggle('active',closed === 100);
+  root.querySelector('.cover-open').classList.toggle('active',closed === 0);
+  root.querySelector('.cover-summer').classList.toggle('active',closed === 87);
+}
+function dashCoverFromEvent(field,event){
+  const rect = field.getBoundingClientRect();
+  const ratio = Math.min(1,Math.max(0,(event.clientY - rect.top) / rect.height));
+  dashCoverSet(field.dataset.cover,Math.round(ratio * 100));
+}
+function dashCoverPointerDown(event){
+  const field = event.currentTarget;
+  field.setPointerCapture(event.pointerId);
+  dashCoverFromEvent(field,event);
+}
+function dashCoverPointerMove(event){
+  if(event.currentTarget.hasPointerCapture(event.pointerId)) dashCoverFromEvent(event.currentTarget,event);
+}
+function dashLockHtml(e){
+  return `<div class="lock">
+    <button class="lock-icon" onclick="moreInfo('${e.id}')">${dashIcons.lock}</button>
+    <span class="lock-sep"></span>
+    <button class="lock-toggle ${e.locked?'locked':''}" onclick="dashToggleLock('${e.id}')">${e.locked?dashIcons.lock:dashIcons.lockOpen}</button>
+    <span class="lock-sep"></span>
+    <button class="lock-door ${e.doorOpen?'open':''}" onclick="dashOpenDoor('${e.id}')">${dashIcons.door}</button>
+  </div>`;
+}
+function dashToggleLock(id){
+  const e = dashEntity(id);
+  if(e){ e.locked = !e.locked; dashRefresh(); }
+}
+function dashOpenDoor(id){
+  const e = dashEntity(id);
+  if(e){ e.doorOpen = true; dashRefresh(); }
+}
+function dashMediaHtml(e){
+  const track = e.tracks[e.trackIndex || 0];
+  const playing = e.playing !== false;
+  const volume = e.volume === undefined ? 65 : e.volume;
+  return `<div class="media" style="--volume:${volume}%">
+    <button class="media-cover" style="background:${track.cover}" onclick="moreInfo('${e.id}')">${track.short}</button>
+    <span class="media-sep"></span>
+    <div class="media-right">
+      <div class="media-row">
+        <div class="media-text">
+          <div class="media-album">${track.title}</div>
+          <div class="media-artist">${track.artist} — ${track.album}</div>
+        </div>
+        <button class="media-play ${playing?'playing':''}" onclick="dashMediaPlay('${e.id}')">${playing?dashIcons.pause:dashIcons.play}</button>
+      </div>
+      <div class="media-row">
+        <button class="media-prev" onclick="dashMediaTrack('${e.id}',-1)">${dashIcons.prev}</button>
+        <button class="media-next" onclick="dashMediaTrack('${e.id}',1)">${dashIcons.next}</button>
+        <div class="media-volume">
+          <div class="media-volume-track"></div>
+          <div class="media-volume-thumb"></div>
+          <span class="media-volume-value">${volume} %</span>
+          <input type="range" class="media-range" data-id="${e.id}" min="0" max="100" value="${volume}" oninput="dashMediaVolume(this)">
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function dashMediaPlay(id){
+  const e = dashEntity(id);
+  if(e){ e.playing = !(e.playing !== false); dashRefresh(); }
+}
+function dashMediaTrack(id,delta){
+  const e = dashEntity(id);
+  if(!e) return;
+  e.trackIndex = ((e.trackIndex || 0) + delta + e.tracks.length) % e.tracks.length;
+  dashRefresh();
+}
+function dashMediaVolume(input){
+  const e = dashEntity(input.dataset.id);
+  if(!e) return;
+  e.volume = Number(input.value);
+  const root = input.closest('.media');
+  root.style.setProperty('--volume',e.volume + '%');
+  root.querySelector('.media-volume-value').textContent = `${e.volume} %`;
+}
+function dashSensorHtml(e){
+  return `<div class="sensor" onclick="moreInfo('${e.id}')">
+    <div class="sensor-main">
+      <button class="sensor-icon">${dashIcons.gauge}</button>
+      <span class="sensor-name">${e.name}</span>
+    </div>
+    <div class="sensor-value"><span class="sensor-value-text">${e.value}</span><div class="sensor-value-line"></div></div>
+    <div class="sensor-cap"></div>
+  </div>`;
+}
+function dashColorForTemp(temp){
+  for(const entry of dashTempScale){
+    if(temp < entry.max) return entry.color;
+  }
+  return dashTempScale[dashTempScale.length - 1].color;
+}
+function dashTemperatureHtml(e){
+  const color = dashColorForTemp(e.temp);
+  return `<div class="temp-sensor" onclick="moreInfo('${e.id}')" style="--temp:${color}">
+    <div class="temp-main">
+      <button class="temp-icon">${dashIcons.temp}</button>
+      <span class="temp-name">${e.name}</span>
+    </div>
+    <div class="temp-value"><span class="temp-value-text">${e.temp} °C</span><div class="temp-value-line"></div></div>
+    <div class="temp-cap"></div>
+  </div>`;
+}
+function dashColorForHumidity(value){
+  if(value < 30) return '#F44336';
+  if(value < 40) return '#FFD54A';
+  if(value < 45) return '#B9F6CA';
+  if(value <= 60) return '#66BB6A';
+  if(value <= 70) return '#4DB6AC';
+  return '#5AA9FF';
+}
+function dashHumidityHtml(e){
+  const color = dashColorForHumidity(e.value);
+  if(e.caps){
+    return `<div class="humidity-sensor with-caps" onclick="moreInfo('${e.id}')" style="--humidity:${color};--value:${e.value}%">
+      <button class="humidity-icon">${dashIcons.humidity}</button>
+      <div class="humidity-center">
+        <div class="humidity-top">
+          <div class="humidity-main"><span class="humidity-name">${e.name}</span></div>
+          <div class="humidity-value"><span class="humidity-value-text">${e.value} %</span></div>
+        </div>
+        <div class="humidity-slider" aria-hidden="true"><div class="humidity-slider-fill"></div><div class="humidity-slider-thumb"></div></div>
+      </div>
+      <div class="humidity-cap"></div>
+    </div>`;
+  }
+  return `<div class="humidity-sensor no-caps" onclick="moreInfo('${e.id}')" style="--humidity:${color};--value:${e.value}%">
+    <div class="humidity-top">
+      <div class="humidity-main">
+        <button class="humidity-icon">${dashIcons.humidity}</button>
+        <span class="humidity-name">${e.name}</span>
+      </div>
+      <div class="humidity-value"><span class="humidity-value-text">${e.value} %</span></div>
+    </div>
+    <div class="humidity-slider" aria-hidden="true"><div class="humidity-slider-fill"></div><div class="humidity-slider-thumb"></div></div>
+  </div>`;
+}
+function dashSliderSensorHtml(e){
+  if(e.caps){
+    return `<div class="slider-sensor with-caps" onclick="moreInfo('${e.id}')" style="--value:${e.value}%">
+      <button class="slider-sensor-icon">${dashIcons.gauge}</button>
+      <div class="slider-sensor-center">
+        <div class="slider-sensor-top">
+          <div class="slider-sensor-main"><span class="slider-sensor-name">${e.name}</span></div>
+          <div class="slider-sensor-value"><span class="slider-sensor-value-text">${e.value} %</span></div>
+        </div>
+        <div class="slider-sensor-slider" aria-hidden="true"><div class="slider-sensor-fill"></div><div class="slider-sensor-thumb"></div></div>
+      </div>
+      <div class="slider-sensor-cap"></div>
+    </div>`;
+  }
+  return `<div class="slider-sensor no-caps" onclick="moreInfo('${e.id}')" style="--value:${e.value}%">
+    <div class="slider-sensor-top">
+      <div class="slider-sensor-main">
+        <button class="slider-sensor-icon">${dashIcons.gauge}</button>
+        <span class="slider-sensor-name">${e.name}</span>
+      </div>
+      <div class="slider-sensor-value"><span class="slider-sensor-value-text">${e.value} %</span></div>
+    </div>
+    <div class="slider-sensor-slider" aria-hidden="true"><div class="slider-sensor-fill"></div><div class="slider-sensor-thumb"></div></div>
+  </div>`;
+}
+function dashBinaryHtml(e){
+  const color = e.on ? 'var(--am-room-color-1,#cc6699)' : 'var(--am-room-color-3,#9999ff)';
+  const label = e.on ? 'EIN' : 'AUS';
+  return `<div class="binary-sensor" onclick="moreInfo('${e.id}')" style="--state:${color}">
+    <div class="binary-main">
+      <div class="binary-label">
+        <button class="binary-icon">${dashIcons.power}</button>
+        <span class="binary-name">${e.name}</span>
+      </div>
+      <div class="binary-separator"></div>
+      <div class="binary-free"></div>
+    </div>
+    <div class="binary-value"><span class="binary-value-text">${label}</span><div class="binary-value-line"></div></div>
+    <div class="binary-cap"></div>
+  </div>`;
+}
+function dashboardComponentHtml(e){
+  switch(e.component){
+    case 'slider': return dashSliderHtml(e);
+    case 'climate': return dashClimateHtml(e);
+    case 'cover': return dashCoverHtml(e);
+    case 'lock': return dashLockHtml(e);
+    case 'media': return dashMediaHtml(e);
+    case 'sensor': return dashSensorHtml(e);
+    case 'temperature': return dashTemperatureHtml(e);
+    case 'humidity': return dashHumidityHtml(e);
+    case 'slider-sensor': return dashSliderSensorHtml(e);
+    case 'binary': return dashBinaryHtml(e);
+    default: return '';
+  }
+}
+
+</script>
 <script>
 const rooms = [
   {id:'living',name:'Wohnzimmer',temp:21.5,humidity:45,actual:21,target:22,light:true,switchOn:false,cover:0},

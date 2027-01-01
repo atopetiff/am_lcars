@@ -8,6 +8,8 @@
 - Grid-Gruppe:
   - `grid_caps`: Boolean, Standardwert `false`; `true` verwendet die Capped-Variante im Grid, `false` die Non-Capped-Variante
   - `grid_as_sensor`: Boolean, Standardwert `false`; `true` stellt Entitäten anderer Domains im Grid als Sensor dar, ausgenommen `sensor` und `binary_sensor`
+- Config-Gruppe:
+  - `use_scheduler_card`: Boolean, Standardwert `false`; schaltet die Scheduler Card in der Config-Ansicht ein. Das Feld ist disabled, solange `scheduler-card` nicht installiert ist; die Runtime rendert sie nur bei verfügbarer Komponente.
 - Alarm-Gruppe:
   - `alarm_color`: Alarmfarbe für RedAlert-Button, Elbow und rechten Rahmen, Standardwert `#cc0000` als Farbfeld
 - Gruppe `Raumfarben (global)`:

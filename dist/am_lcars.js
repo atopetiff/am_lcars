@@ -18,6 +18,7 @@ import './components/air-quality-card.js';
 import './components/binary-card.js';
 
 import './room.js';
+import './room-config.js';
 import './strategy.js';
 
 amEnsureGlobalStyles();

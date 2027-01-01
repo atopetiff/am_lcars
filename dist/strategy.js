@@ -11,6 +11,17 @@ class AmLcarsDashboardStrategy extends HTMLElement {
     const baseHeightInput = Number(config.base_height_input) || amDefaultBaseHeightInput;
     const baseHeightSensor = Number(config.base_height_sensor) || amDefaultBaseHeightSensor;
     const absoluteFullscreen = config.absolute_fullscreen ?? true;
+    const roomCard = (room, view = 'control') => ({
+      type: view === 'config' ? 'custom:am-lcars-room-config' : 'custom:am-lcars-room',
+      ...(view === 'config' ? { view } : {}),
+      room: room.name,
+      area_id: room.area_id,
+      floor_id: room.floor_id,
+      basepath: base,
+      base_height_input: baseHeightInput,
+      base_height_sensor: baseHeightSensor,
+      dashboardConfig: { ...config, absolute_fullscreen: absoluteFullscreen }
+    });
     const views = [
       {
         title: 'Etagen',
@@ -58,18 +69,14 @@ class AmLcarsDashboardStrategy extends HTMLElement {
         path: roomPath(room),
         icon: room.icon || 'mdi:door',
         type: 'panel',
-        cards: [
-          {
-            type: 'custom:am-lcars-room',
-            room: room.name,
-            area_id: room.area_id,
-            floor_id: room.floor_id,
-            basepath: base,
-            base_height_input: baseHeightInput,
-            base_height_sensor: baseHeightSensor,
-            dashboardConfig: { ...config, absolute_fullscreen: absoluteFullscreen }
-          }
-        ]
+        cards: [roomCard(room)]
+      });
+      views.push({
+        title: `${room.name} Config`,
+        path: `${roomPath(room)}-config`,
+        icon: 'mdi:cog',
+        type: 'panel',
+        cards: [roomCard(room, 'config')]
       });
     }
 

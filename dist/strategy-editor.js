@@ -4,6 +4,7 @@ import {
   amDefaultAlarmColor,
   amDefaultColors
 } from './core.js';
+import { amDependenciesInstalled } from './config.js';
 
 const amEditorGroups = [
   {
@@ -19,6 +20,12 @@ const amEditorGroups = [
     options: [
       { key: 'grid_caps', label: 'Grid-Capped-Variante verwenden', defaultValue: false, type: 'checkbox' },
       { key: 'grid_as_sensor', label: 'Nicht-Sensoren im Grid als Sensor darstellen', defaultValue: false, type: 'checkbox' }
+    ]
+  },
+  {
+    title: 'Config',
+    options: [
+      { key: 'use_scheduler_card', label: 'Scheduler Card in Config-Ansicht verwenden', defaultValue: false, type: 'checkbox', dependencies: ['scheduler-card'] }
     ]
   },
   {
@@ -48,12 +55,17 @@ class AmLcarsStrategyEditor extends HTMLElement {
 
   set hass(hass) {
     const firstHass = !this._hass;
+    const schedulerInstalled = amDependenciesInstalled(['scheduler-card']);
     this._hass = hass;
-    if (firstHass) this._render();
+    if (firstHass || schedulerInstalled !== this._schedulerInstalled) {
+      this._schedulerInstalled = schedulerInstalled;
+      this._render();
+    }
   }
 
   _render() {
     if (!this._config) return;
+    this._schedulerInstalled = amDependenciesInstalled(['scheduler-card']);
     this.innerHTML = `
       <style>
         am-lcars-strategy-editor{display:block;font-family:'Antonio',monospace,Arial,sans-serif}
@@ -72,16 +84,19 @@ class AmLcarsStrategyEditor extends HTMLElement {
           <section class="am-editor-group">
             <div class="am-editor-group-title">${group.title}</div>
             ${group.options.map(option => {
-              const value = this._config[option.key]
+              const installed = !option.dependencies || amDependenciesInstalled(option.dependencies);
+              const configuredValue = this._config[option.key]
                 ?? (option.alias ? this._config[option.alias] : undefined)
                 ?? option.defaultValue;
+              const value = installed ? configuredValue : false;
+              const disabled = installed ? '' : ' disabled';
               const input = option.type === 'checkbox'
-                ? `<input type="checkbox" data-key="${option.key}" ${value ? 'checked' : ''}>`
+                ? `<input type="checkbox" data-key="${option.key}" ${value ? 'checked' : ''}${disabled}>`
                 : option.type === 'color'
-                  ? `<input type="color" data-key="${option.key}" value="${value}">`
-                  : `<input type="number" min="10" max="200" step="1" data-key="${option.key}" value="${value}">`;
+                  ? `<input type="color" data-key="${option.key}" value="${value}"${disabled}>`
+                  : `<input type="number" min="10" max="200" step="1" data-key="${option.key}" value="${value}"${disabled}>`;
               return `<label class="am-editor-field">
-                <span>${option.label}${option.type === 'number' ? ' (px)' : ''}</span>
+                <span>${option.label}${option.type === 'number' ? ' (px)' : ''}${installed ? '' : ' (Komponente nicht installiert)'}</span>
                 ${input}
               </label>`;
             }).join('')}
@@ -100,6 +115,7 @@ class AmLcarsStrategyEditor extends HTMLElement {
   _valueChanged(key, value) {
     const option = amEditorOptions.find(entry => entry.key === key);
     if (!option) return;
+    if (option.dependencies && !amDependenciesInstalled(option.dependencies)) return;
     const config = { ...this._config };
     if (option.alias) delete config[option.alias];
     if (option.type === 'checkbox' || option.type === 'color') {

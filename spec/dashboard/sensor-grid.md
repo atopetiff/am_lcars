@@ -1,6 +1,7 @@
 # Sensor-Grid
 
-- Der Raum-`.grid` erhält `caps` aus der Editor-Option `grid_caps`.
+- Der Raum-`.grid` erhält `caps` aus der Editor-Option `grid_caps`; dasselbe gilt für das Info-Grid der Config-Ansicht.
+- `grid_as_sensor` und `color_overwrite` werden ebenfalls in Control und Config gemeinsam verwendet.
 - `grid_caps: false` (Standard) verwendet die Non-Capped-Variante; `grid_caps: true` verwendet die Capped-Variante.
 - Sensor, Temperature, Humidity und Binary Sensor rendern ihre jeweils passende Variante.
 - `volatile_organic_compounds` und `volatile_organic_compounds_parts` verwenden die VOC-Karte, `carbon_dioxide` die CO2-Karte und `aqi` beziehungsweise `air_quality` die AQI-Karte.

@@ -49,6 +49,8 @@ strategy:
 - Etagenansicht listet Räume als klickbare Shortcut-Kacheln
 - Jeder Raum öffnet eine eigene Raumseite
 - Raum-Control-View mit wiederverwendbaren Entity-Karten
+- Raum-Config-View mit denselben Karten, Config-Gruppen und optionaler Scheduler Card (nur bei installierter `scheduler-card` aktivierbar)
+- Direkte Navigation zwischen Control und Config unten rechts mit Raumfarben für aktive und inaktive Ansichten
 - Feingranulare Updates: nur geänderte Entity-Karten und deren geänderte DOM-Werte
 - Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`), `base_height_sensor` (Standard `30px`), `alarm_color` (Standard `#cc0000`) sowie den globalen Raumfarben `color1`–`color4` und `color_overwrite`
 - Kiosk Mode über `input_boolean.lcars_kiosk` für `hide_header` (Fallback `false`)

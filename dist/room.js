@@ -9,9 +9,10 @@ import {
   amStateChanged,
   amComponentStyles
 } from './core.js';
+import { amHasLabel, amHasAnyLabel, amInfoEntities, amRoomEntities, amUniqueEntities } from './config.js';
 
 function amHasAlarmLabel(entity, label) {
-  return (entity.labels || []).some(entry => String(entry).toLowerCase() === label);
+  return amHasLabel(entity, label);
 }
 
 function amRoomStyles(c, absoluteFullscreen = true) {
@@ -70,6 +71,9 @@ function amRoomStyles(c, absoluteFullscreen = true) {
     .footer:after{width:calc(100% - 30px);left:30px;bottom:8px;right:0;border-bottom-left-radius:50px}
     .header:after{width:calc(100% - 80px);left:80px;top:8px;border-top-left-radius:50px}
     .am-nav{width:100%;height:45px;border:0;border-radius:22.5px;background:var(--am-room-color-3,${c.color3});color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-weight:700;letter-spacing:1px;cursor:pointer}
+    .view-nav{display:flex;flex-direction:column;gap:4px;margin-top:auto;}
+    .view-nav .am-nav.active{background:var(--am-room-color-1,${c.color1});color:#000;}
+    .am-section-header{display:flex;align-items:center;min-height:25px;padding:0 8px;background:var(--am-room-color-3,${c.color3});color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:12.5px;}
 
     @media (width > 450px){
       .room{
@@ -118,21 +122,21 @@ function amRoomStyles(c, absoluteFullscreen = true) {
   `;
 }
 
-function amRoomHtml(roomName) {
-  return `
-    <ha-card class="room">
-      <div class="rooms"></div>
-      <div class="side"></div>
-      <div class="corner"></div>
-      <div class="actionborder"></div>
-      <div class="content">
+function amRoomHtml(roomName, contentHtml = null) {
+  const content = contentHtml || `
         <div class="locks"></div>
         <div class="power"></div>
         <div class="climate"></div>
         <div class="trv"></div>
         <div class="covers"></div>
-        <div class="mediaplayer"></div>
-      </div>
+        <div class="mediaplayer"></div>`;
+  return `
+    <ha-card class="room">
+      <div class="rooms"></div>
+      <div class="side"></div>
+      <div class="corner"></div>
+      <div class="actionborder"><div class="view-nav"></div></div>
+      <div class="content">${content}</div>
       <div class="infoborder"></div>
       <div class="footer"></div>
       <div class="header"></div>
@@ -184,6 +188,7 @@ class AmLcarsRoom extends HTMLElement {
   setConfig(config) {
     this._config = config;
     this.config = config;
+    this._view = config.view === 'config' ? 'config' : 'control';
     this._dc = { absolute_fullscreen: true, grid_caps: false, grid_as_sensor: false, ...(config.dashboardConfig || {}) };
     this.colors = this._hass
       ? amResolveRoomColors(this._hass, config.area_id, this._dc)
@@ -220,14 +225,24 @@ class AmLcarsRoom extends HTMLElement {
     this._update(hass);
   }
 
+  _roomHtml() {
+    return amRoomHtml(this.config.room);
+  }
+
+  _additionalStyles() {
+    return '';
+  }
+
   _render() {
     if (!this._config || !this._hass) return;
     this.colors = amResolveRoomColors(this._hass, this._config.area_id, this._dc);
     this._applyColorConfig();
     this._applyHeightConfig();
-    this.innerHTML = `<style>${amRoomStyles(this.colors, this._dc.absolute_fullscreen)}\n${amComponentStyles()}</style>${amRoomHtml(this.config.room)}`;
+    this.innerHTML = `<style>${amRoomStyles(this.colors, this._dc.absolute_fullscreen)}${this._additionalStyles()}\n${amComponentStyles()}</style>${this._roomHtml()}`;
     this._cards = new Map();
     this._fillSegments();
+    this._addNav('.rooms', 'Räume', `${this._config.basepath}/floor-${this._config.floor_id}`);
+    this._addViewNavigation();
     this._updateAlarmFrame();
     this._lastStates = {};
     for (const entityId of this._cards.keys()) {
@@ -247,7 +262,7 @@ class AmLcarsRoom extends HTMLElement {
       .filter(entity =>
         entity.area_id === areaId ||
         (entity.device_id && devices.includes(entity.device_id)) ||
-        (entity.labels || []).includes('everyroom') ||
+        amHasAnyLabel(entity, ['everyroom', 'lcars_everyroom', 'globalconfig', 'everyconfig']) ||
         amHasAlarmLabel(entity, 'yellowalert') ||
         amHasAlarmLabel(entity, 'redalert')
       )
@@ -283,31 +298,23 @@ class AmLcarsRoom extends HTMLElement {
   }
 
   _fillSegments() {
-    const areaId = this._config.area_id;
-    const devices = Object.values(this._hass.devices || {})
-      .filter(device => device.area_id === areaId)
-      .map(device => device.id);
+    this._fillControlSegments();
+  }
+
+  _fillControlSegments() {
     const allEntities = Object.values(this._hass.entities || {});
-    const yellowAlert = allEntities.find(entity => amHasAlarmLabel(entity, 'yellowalert'));
-    const redAlert = allEntities.find(entity => amHasAlarmLabel(entity, 'redalert'));
-    this._redAlertEntityId = redAlert?.entity_id || null;
-    const roomEntities = allEntities.filter(entity =>
-      entity.area_id === areaId || (entity.device_id && devices.includes(entity.device_id))
-    );
-    const everyroom = allEntities.filter(entity => (entity.labels || []).includes('everyroom'));
-    const hasLabel = (entity, label) => (entity.labels || []).includes(label);
-    const unique = entities => [...new Map(entities.map(entity => [entity.entity_id, entity])).values()];
-    const locks = unique(roomEntities.filter(entity => hasLabel(entity, 'lcars_room_control') && entity.entity_id.startsWith('lock.')));
-    const power = unique(roomEntities.filter(entity =>
-      hasLabel(entity, 'powertoggle') || hasLabel(entity, 'licht') ||
-      (hasLabel(entity, 'lcars_room_control') && !entity.entity_id.startsWith('lock.')) ||
-      hasLabel(entity, 'button')
+    const roomEntities = amRoomEntities(this._hass, this._config.area_id);
+    const locks = amUniqueEntities(roomEntities.filter(entity => amHasLabel(entity, 'lcars_room_control') && entity.entity_id.startsWith('lock.')));
+    const power = amUniqueEntities(roomEntities.filter(entity =>
+      amHasLabel(entity, 'powertoggle') || amHasLabel(entity, 'licht') ||
+      (amHasLabel(entity, 'lcars_room_control') && !entity.entity_id.startsWith('lock.')) ||
+      amHasLabel(entity, 'button')
     ));
-    const climate = unique(roomEntities.filter(entity => hasLabel(entity, 'thermostat')));
-    const trv = unique(roomEntities.filter(entity => hasLabel(entity, 'heizung')));
-    const covers = unique(roomEntities.filter(entity => hasLabel(entity, 'cover')));
-    const media = unique(roomEntities.filter(entity => (entity.labels || []).map(label => label.toLowerCase()).includes('mediaplayer')));
-    const infos = unique([...everyroom, ...roomEntities].filter(entity => hasLabel(entity, 'info')));
+    const climate = amUniqueEntities(roomEntities.filter(entity => amHasLabel(entity, 'thermostat')));
+    const trv = amUniqueEntities(roomEntities.filter(entity => amHasLabel(entity, 'heizung')));
+    const covers = amUniqueEntities(roomEntities.filter(entity => amHasLabel(entity, 'cover')));
+    const media = amUniqueEntities(roomEntities.filter(entity => amHasLabel(entity, 'mediaplayer')));
+    const infos = amInfoEntities(roomEntities, allEntities);
     this._addCards('.locks', locks);
     this._addCards('.power', power);
     this._addCards('.climate', climate);
@@ -315,9 +322,36 @@ class AmLcarsRoom extends HTMLElement {
     this._addCards('.covers', covers);
     this._addCards('.mediaplayer', media);
     this._addCards('.grid', infos, { caps: this._dc?.grid_caps === true });
+    this._fillAlarmSegments(allEntities);
+  }
+
+  _fillAlarmSegments(allEntities) {
+    const yellowAlert = allEntities.find(entity => amHasAlarmLabel(entity, 'yellowalert'));
+    const redAlert = allEntities.find(entity => amHasAlarmLabel(entity, 'redalert'));
+    this._redAlertEntityId = redAlert?.entity_id || null;
     this._addCards('.buttons', yellowAlert ? [yellowAlert] : [], { alarmType: 'yellow' }, 'am-lcars-alarm-card');
     this._addCards('.buttons', redAlert ? [redAlert] : [], { alarmType: 'red', alarmColor: this._dc.alarm_color }, 'am-lcars-alarm-card');
-    this._addNav('.rooms', 'Räume', `${this._config.basepath}/floor-${this._config.floor_id}`);
+  }
+
+  _addSectionHeader(selector, label) {
+    const container = this.querySelector(selector);
+    if (!container) return;
+    const header = document.createElement('div');
+    header.className = 'am-section-header';
+    header.textContent = label;
+    container.appendChild(header);
+  }
+
+  _addViewNavigation() {
+    const base = `${this._config.basepath}/room-${this._config.area_id}`;
+    this._addNav('.view-nav', 'Control', base, this._view === 'control');
+    this._addNav('.view-nav', 'Config', `${base}-config`, this._view === 'config');
+  }
+
+  _trackCard(entityId, card) {
+    const cards = this._cards.get(entityId) || [];
+    cards.push(card);
+    this._cards.set(entityId, cards);
   }
 
   _addCards(selector, entities, config = {}, tag = null) {
@@ -330,9 +364,7 @@ class AmLcarsRoom extends HTMLElement {
       card.setConfig({ ...config, entity });
       card.hass = this._hass;
       container.appendChild(card);
-      const cards = this._cards.get(entity.entity_id) || [];
-      cards.push(card);
-      this._cards.set(entity.entity_id, cards);
+      this._trackCard(entity.entity_id, card);
     }
   }
 
@@ -344,11 +376,12 @@ class AmLcarsRoom extends HTMLElement {
       redActive ? (this._dc.alarm_color || amDefaultAlarmColor) : (this.colors?.color2 || amAlarmRoomColor));
   }
 
-  _addNav(selector, label, path) {
+  _addNav(selector, label, path, active = false) {
     const container = this.querySelector(selector);
     if (!container) return;
     const button = document.createElement('button');
-    button.className = 'am-nav';
+    button.className = `am-nav${active ? ' active' : ''}`;
+    if (active) button.setAttribute('aria-current', 'page');
     button.textContent = label;
     button.addEventListener('click', () => amNavigate(button, path));
     container.appendChild(button);
@@ -361,4 +394,4 @@ class AmLcarsRoom extends HTMLElement {
 
 customElements.define('am-lcars-room', AmLcarsRoom);
 
-export { AmLcarsRoom, amCardTagFor };
+export { AmLcarsRoom, amCardTagFor, amRoomHtml };

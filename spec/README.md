@@ -7,6 +7,7 @@ Gruppiert nach Dashboard, globalem Design und Komponenten.
 - [Ziel](dashboard/goal.md)
 - [Hausübersicht](dashboard/overview.md)
 - [Raumansichten](dashboard/room-views.md)
+- [Raum-Config und Scheduler](dashboard/room-config.md)
 - [Entitäten-Laden](dashboard/entity-loading.md)
 - [Statistik](dashboard/statistics.md)
 - [Strategie-Editor](dashboard/editor.md)

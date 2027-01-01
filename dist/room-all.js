@@ -68,20 +68,20 @@ function amAllGridHtml(groups) {
   return groups.map(group => `
     <section class="all-grid-group ${group.key}">
       <div class="all-grid-title">${group.title}</div>
-      <div class="all-grid-cards ${group.key}"></div>
+      <div class="all-grid-cards ${group.key} all-entity-cards"></div>
     </section>`).join('');
 }
 
 function amAllContentHtml() {
   return `
     <div class="helpersheader textheader"></div>
-    <div class="helpers allcards"></div>
+    <div class="helpers allcards all-entity-cards"></div>
     <div class="scenesheader textheader"></div>
-    <div class="scenes allcards"></div>
+    <div class="scenes allcards all-entity-cards"></div>
     <div class="scriptsheader textheader"></div>
-    <div class="scripts allcards"></div>
+    <div class="scripts allcards all-entity-cards"></div>
     <div class="automationsheader textheader"></div>
-    <div class="automations allcards"></div>
+    <div class="automations allcards all-entity-cards"></div>
     <div class="devicesheader textheader"></div>
     <div class="devices"></div>`;
 }
@@ -92,19 +92,18 @@ function amAllStyles() {
     .grid{flex-direction:column;flex-wrap:nowrap;}
     .all-grid-group{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;width:100%;min-width:0;max-width:100%;height:auto;}
     .all-grid-title{display:flex;align-items:center;height:20px;min-height:20px;padding:0 8px;background:#000;color:var(--am-room-color-3,#9999ff);border-left:15px solid var(--am-room-color-3,#9999ff);border-right:15px solid var(--am-room-color-3,#9999ff);font:700 20px/20px 'Antonio',monospace,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;border-radius:10px;}
-    .all-grid-cards{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;width:100%;min-width:0;max-width:100%;}
-    .all-grid-cards>*{flex:0 0 auto;width:100%;min-width:0;max-width:100%;}
-    .all-grid-cards *{min-width:0;max-width:100%;}
-    .all-grid-cards .sensor,.all-grid-cards .temp-sensor,.all-grid-cards .humidity-sensor,.all-grid-cards .slider-sensor,.all-grid-cards .binary-sensor,.all-grid-cards .air-sensor,.all-grid-cards .am-entity,.all-grid-cards .slider,.all-grid-cards .climate,.all-grid-cards .cover,.all-grid-cards .lock,.all-grid-cards .media{width:100%;max-width:100%;min-width:0;overflow:hidden;}
-    .allcards{display:flex;flex-wrap:wrap;gap:6px;}
-    .allcards>*{flex:1 1 135px;min-width:0;max-width:100%;}
+    .all-entity-cards{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;width:100%;min-width:0;max-width:100%;overflow-x:hidden;}
+    .all-entity-cards>*{flex:0 0 auto;width:100%;min-width:0;max-width:100%;}
+    .all-entity-cards *{min-width:0;max-width:100%;}
+    .all-entity-cards .sensor,.all-entity-cards .temp-sensor,.all-entity-cards .humidity-sensor,.all-entity-cards .slider-sensor,.all-entity-cards .binary-sensor,.all-entity-cards .air-sensor,.all-entity-cards .am-entity,.all-entity-cards .slider,.all-entity-cards .climate,.all-entity-cards .cover,.all-entity-cards .lock,.all-entity-cards .media{width:100%;max-width:100%;min-width:0;overflow:hidden;}
+    .allcards{width:100%;min-width:0;max-width:100%;}
     .devices{display:flex;flex-direction:column;gap:4px;}
-    .device{display:grid;grid-template-columns:minmax(0,1fr) 70px;grid-template-rows:auto 1fr auto;gap:4px;padding:0;background:#000;border:0;border-radius:0;}
+    .device{display:grid;grid-template-columns:minmax(0,1fr) 50px;grid-template-rows:auto 1fr auto;gap:4px;padding:0;background:#000;border:0;border-radius:0;}
     .device-elbow{position:relative;min-width:0;background:var(--am-room-color-3,#9999ff);overflow:hidden;}
-    .device-elbow-top{grid-column:2;grid-row:1 / span 2;border-top-right-radius:35px 25px;}
-    .device-elbow-top::after{content:"";position:absolute;right:35px;top:18px;left:0;bottom:0;background:#000;border-top-right-radius:18px 12px;}
-    .device-elbow-bottom{grid-column:2;grid-row:3;min-height:35px;border-bottom-right-radius:35px 25px;}
-    .device-elbow-bottom::after{content:"";position:absolute;right:35px;bottom:18px;left:0;top:0;background:#000;border-bottom-right-radius:18px 12px;}
+    .device-elbow-top{grid-column:2;grid-row:1 / span 2;border-top-right-radius:25px 18px;}
+    .device-elbow-top::after{content:"";position:absolute;right:25px;top:14px;left:0;bottom:0;background:#000;border-top-right-radius:13px 9px;}
+    .device-elbow-bottom{grid-column:2;grid-row:3;min-height:35px;border-bottom-right-radius:25px 18px;}
+    .device-elbow-bottom::after{content:"";position:absolute;right:25px;bottom:14px;left:0;top:0;background:#000;border-bottom-right-radius:13px 9px;}
     .device-header{grid-column:1;grid-row:1;display:flex;align-items:stretch;gap:4px;background:#000;}
     .device-header button{min-height:35px;border:0;border-radius:0;background:var(--am-room-color-3,#9999ff);color:#000;font:700 14px 'Antonio',monospace,Arial,sans-serif;cursor:pointer;}
     .device-toggle{flex:0 0 auto;padding:0 10px;background:var(--am-room-color-1,#cc6699)!important;}
@@ -112,7 +111,7 @@ function amAllStyles() {
     .device-entities{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:4px;min-width:0;}
     .device-entities[hidden]{display:none;}
     .device-entities>*{min-width:0;max-width:100%;}
-    .device-footer{grid-column:1;grid-row:3;align-self:end;height:10px;background:var(--am-room-color-3,#9999ff);border-bottom-left-radius:25px 0;}
+    .device-footer{grid-column:1;grid-row:3;align-self:end;height:10px;background:var(--am-room-color-3,#9999ff);border-bottom-left-radius:18px 0;}
   `;
 }
 
@@ -188,7 +187,7 @@ class AmLcarsRoomAll extends AmLcarsRoom {
     open.title = 'Gerät öffnen';
     header.append(toggle, open);
     const entitiesContainer = document.createElement('div');
-    entitiesContainer.className = 'device-entities';
+    entitiesContainer.className = 'device-entities all-entity-cards';
     entitiesContainer.id = `am-device-entities-${this._deviceSequence++}`;
     toggle.setAttribute('aria-controls', entitiesContainer.id);
     const topElbow = document.createElement('div');

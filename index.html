@@ -115,12 +115,22 @@
     font-size:14px;color:var(--peach);}
   .ent-row .eid{color:var(--tan);font-size:12px;}
   .device-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
-  .device-details{position:relative;padding:0 20px 10px 0;background:var(--tan);border:0;border-radius:25px 0 25px 0;}
-  .device-details::after{content:"";position:absolute;top:25px;left:0;width:calc(100% - 20px);height:calc(100% - 31px);background:#111;border-radius:20px 0 10px 0;pointer-events:none;}
-  .device-details summary,.device-details .ent-scroll{position:relative;z-index:1;}
-  .device-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-weight:700;margin-right:-20px;background:#111;}
-  .device-details summary button{border:0;border-radius:0;background:var(--tan);color:#000;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px 10px;}
-  .device-details[open] summary{margin-bottom:6px;}
+  .device{display:grid;grid-template-columns:minmax(0,1fr) 70px;grid-template-rows:auto 1fr auto;gap:4px;background:#000;}
+  .device-elbow{position:relative;min-width:0;background:var(--tan);overflow:hidden;}
+  .device-elbow-top{grid-column:2;grid-row:1 / span 2;border-top-right-radius:35px 25px;}
+  .device-elbow-top::after{content:"";position:absolute;right:35px;top:18px;left:0;bottom:0;background:#000;border-top-right-radius:18px 12px;}
+  .device-elbow-bottom{grid-column:2;grid-row:3;min-height:35px;border-bottom-right-radius:35px 25px;}
+  .device-elbow-bottom::after{content:"";position:absolute;right:35px;bottom:18px;left:0;top:0;background:#000;border-bottom-right-radius:18px 12px;}
+  .device-header{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#111;}
+  .device-header button{border:0;border-radius:0;background:var(--tan);color:#000;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px 10px;}
+  .device-toggle{background:var(--orange)!important;}
+  .device-open{flex:1;text-align:left;}
+  .device-entities{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .device-entities[hidden]{display:none;}
+  .device-footer{grid-column:1;grid-row:3;align-self:end;height:10px;background:var(--tan);border-bottom-left-radius:25px 0;}
+  .all-grid-group{width:100%;}
+  .all-grid-group .ent-scroll{width:100%;}
+  .all-grid-group .ent-head,.all-grid-group .ent-row{min-width:0;}
   .state-on{color:var(--green);} .state-off{color:var(--red);}
   .badge{display:inline-block;border-radius:999px;padding:1px 12px;font-size:12px;
     font-weight:700;}
@@ -176,8 +186,8 @@
       <div class="tabs" id="tabs">
         <button class="tab active" data-tab="control">Steuerung</button>
         <button class="tab" data-tab="config">Config</button>
-        <button class="tab" data-tab="all">All</button>
         <button class="tab" data-tab="stats">Statistik</button>
+        <button class="tab" data-tab="all">All</button>
       </div>
       <div class="panel" id="tab-content"></div>
     </section>
@@ -416,6 +426,14 @@ function entityTable(items){
 function deviceOpen(id){
   alert('HA Device // /config/devices/device/' + id);
 }
+function toggleDemoDevice(button){
+  const device = button.closest('.device');
+  const entities = device.querySelector('.device-entities');
+  const expanded = entities.hidden;
+  entities.hidden = !expanded;
+  button.textContent = expanded ? 'Zuklappen' : 'Aufklappen';
+  button.setAttribute('aria-expanded', String(expanded));
+}
 function renderAll(){
   const es = entitiesForRoom(currentRoom);
   const gridGroups = demoAllGridGroups.map(group => ({
@@ -430,11 +448,14 @@ function renderAll(){
   })).filter(device => device.entities.length);
   const groupedIds = new Set(groups.flatMap(group => group.entities.map(entity => entity.id)));
   const unassigned = es.filter(entity => !groupedIds.has(entity.id) && !specialIds.has(entity.id));
-  const gridHtml = gridGroups.map(group => `<div class="section">${group.title}</div>${entityTable(group.entities)}`).join('');
-  const deviceHtml = groups.map(device => `<details class="device-details">
-    <summary><span>${device.name} // ${device.entities.length}</span><button type="button" onclick="event.stopPropagation();deviceOpen('${device.id}')">Gerät öffnen</button></summary>
-    ${entityTable(device.entities)}
-  </details>`).join('');
+  const gridHtml = gridGroups.map(group => `<div class="all-grid-group"><div class="section">${group.title}</div>${entityTable(group.entities)}</div>`).join('');
+  const deviceHtml = groups.map(device => `<section class="device" data-device-id="${device.id}">
+    <div class="device-header"><button type="button" class="device-toggle" aria-expanded="false" onclick="toggleDemoDevice(this)">Aufklappen</button><button type="button" class="device-open" onclick="deviceOpen('${device.id}')">${device.name} // ${device.entities.length}</button></div>
+    <div class="device-elbow device-elbow-top" aria-hidden="true"></div>
+    <div class="device-entities" hidden>${entityTable(device.entities)}</div>
+    <div class="device-elbow device-elbow-bottom" aria-hidden="true"></div>
+    <div class="device-footer" aria-hidden="true"></div>
+  </section>`).join('');
   $('tab-content').innerHTML = `<h2 class="section">All // ${es.length}</h2>
     ${unassigned.length ? `<div class="section">Helpers / Raum</div>${entityTable(unassigned)}` : ''}
     ${gridHtml}

@@ -90,24 +90,29 @@ function amAllStyles() {
   return `
     :is(am-lcars-room-all){display:block;background:#000;overflow:hidden}
     .grid{flex-direction:column;flex-wrap:nowrap;}
-    .all-grid-group{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;min-width:0;max-width:100%;height:auto;}
+    .all-grid-group{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;width:100%;min-width:0;max-width:100%;height:auto;}
     .all-grid-title{display:flex;align-items:center;height:20px;min-height:20px;padding:0 8px;background:#000;color:var(--am-room-color-3,#9999ff);border-left:15px solid var(--am-room-color-3,#9999ff);border-right:15px solid var(--am-room-color-3,#9999ff);font:700 20px/20px 'Antonio',monospace,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;border-radius:10px;}
-    .all-grid-cards{display:flex;flex-wrap:wrap;gap:4px;min-width:0;max-width:100%;}
-    .all-grid-cards>*{flex:1 1 135px;min-width:0;max-width:100%;}
+    .all-grid-cards{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;width:100%;min-width:0;max-width:100%;}
+    .all-grid-cards>*{flex:0 0 auto;width:100%;min-width:0;max-width:100%;}
     .all-grid-cards *{min-width:0;max-width:100%;}
+    .all-grid-cards .sensor,.all-grid-cards .temp-sensor,.all-grid-cards .humidity-sensor,.all-grid-cards .slider-sensor,.all-grid-cards .binary-sensor,.all-grid-cards .air-sensor,.all-grid-cards .am-entity,.all-grid-cards .slider,.all-grid-cards .climate,.all-grid-cards .cover,.all-grid-cards .lock,.all-grid-cards .media{width:100%;max-width:100%;min-width:0;overflow:hidden;}
     .allcards{display:flex;flex-wrap:wrap;gap:6px;}
     .allcards>*{flex:1 1 135px;min-width:0;max-width:100%;}
     .devices{display:flex;flex-direction:column;gap:4px;}
-    .device{position:relative;padding:0 24px 10px 0;background:var(--am-room-color-3,#9999ff);border:0;border-radius:25px 0 25px 0;}
-    .device::after{content:"";position:absolute;top:25px;left:0;width:calc(100% - 20px);height:calc(100% - 31px);background:#000;border-radius:20px 0 10px 0;pointer-events:none;}
-    .device-header,.device-entities{position:relative;z-index:1;}
-    .device-header{display:flex;align-items:stretch;gap:4px;margin-right:-24px;background:#000;}
+    .device{display:grid;grid-template-columns:minmax(0,1fr) 70px;grid-template-rows:auto 1fr auto;gap:4px;padding:0;background:#000;border:0;border-radius:0;}
+    .device-elbow{position:relative;min-width:0;background:var(--am-room-color-3,#9999ff);overflow:hidden;}
+    .device-elbow-top{grid-column:2;grid-row:1 / span 2;border-top-right-radius:35px 25px;}
+    .device-elbow-top::after{content:"";position:absolute;right:35px;top:18px;left:0;bottom:0;background:#000;border-top-right-radius:18px 12px;}
+    .device-elbow-bottom{grid-column:2;grid-row:3;min-height:35px;border-bottom-right-radius:35px 25px;}
+    .device-elbow-bottom::after{content:"";position:absolute;right:35px;bottom:18px;left:0;top:0;background:#000;border-bottom-right-radius:18px 12px;}
+    .device-header{grid-column:1;grid-row:1;display:flex;align-items:stretch;gap:4px;background:#000;}
     .device-header button{min-height:35px;border:0;border-radius:0;background:var(--am-room-color-3,#9999ff);color:#000;font:700 14px 'Antonio',monospace,Arial,sans-serif;cursor:pointer;}
     .device-toggle{flex:0 0 auto;padding:0 10px;background:var(--am-room-color-1,#cc6699)!important;}
     .device-open{flex:1;min-width:0;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;}
-    .device-entities{display:flex;flex-direction:column;gap:4px;margin-top:4px;}
+    .device-entities{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:4px;min-width:0;}
     .device-entities[hidden]{display:none;}
     .device-entities>*{min-width:0;max-width:100%;}
+    .device-footer{grid-column:1;grid-row:3;align-self:end;height:10px;background:var(--am-room-color-3,#9999ff);border-bottom-left-radius:25px 0;}
   `;
 }
 
@@ -186,7 +191,16 @@ class AmLcarsRoomAll extends AmLcarsRoom {
     entitiesContainer.className = 'device-entities';
     entitiesContainer.id = `am-device-entities-${this._deviceSequence++}`;
     toggle.setAttribute('aria-controls', entitiesContainer.id);
-    container.append(header, entitiesContainer);
+    const topElbow = document.createElement('div');
+    topElbow.className = 'device-elbow device-elbow-top';
+    topElbow.setAttribute('aria-hidden', 'true');
+    const bottomElbow = document.createElement('div');
+    bottomElbow.className = 'device-elbow device-elbow-bottom';
+    bottomElbow.setAttribute('aria-hidden', 'true');
+    const footer = document.createElement('div');
+    footer.className = 'device-footer';
+    footer.setAttribute('aria-hidden', 'true');
+    container.append(header, topElbow, entitiesContainer, bottomElbow, footer);
     this.querySelector('.devices').appendChild(container);
     const deviceEntities = allEntities.filter(entity =>
       String(entity.device_id) === device.id && !amHasAnyLabel(entity, amAllSpecialLabels)

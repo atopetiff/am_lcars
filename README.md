@@ -52,7 +52,7 @@ strategy:
 - Raum-Config-View mit denselben Karten, Config-Gruppen und optionaler Scheduler Card (nur bei installierter `scheduler-card` aktivierbar)
 - All-View mit allen Raum-Entities: nicht speziellierte Entities in Helpers, Scenes, Scripts, Automations oder der aufklappbaren Geräteliste; Control-/Config-Speziallabels werden gruppiert im Grid angezeigt. Aufklappbare Geräte verwenden einen LCARS-Rahmen mit Elbows; der Gerätename bietet den direkten Sprung zu `/config/devices/device/<id>`
 - Statistik-View mit History-/Logbook-Sprüngen und optionaler Plotly-Darstellung (`use_plotly_card`, nur bei installierter `plotly-graph`); Diagramme für Climate, Batteries, Luftqualität, VOC und CO2
-- Direkte Navigation zwischen Control, Config, All und Statistik sowie der Räume-Button mit `16px`-Uppercase-Beschriftungen rechts unten; der Räume-Button füllt seinen Bereich und die Ansichten nutzen Raumfarben für aktive und inaktive Zustände
+- Direkte Navigation zwischen Control, Config, Statistik und All sowie der Räume-Button mit `16px`-Uppercase-Beschriftungen rechts unten; der Räume-Button füllt seinen Bereich und die Ansichten nutzen Raumfarben für aktive und inaktive Zustände
 - Feingranulare Updates: nur geänderte Entity-Karten und deren geänderte DOM-Werte
 - Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`), `base_height_sensor` (Standard `30px`), `alarm_color` (Standard `#cc0000`) sowie den globalen Raumfarben `color1`–`color4` und `color_overwrite`
 - Globaler `sensor_caps`-Schalter für Capped/Non-Capped-Sensoren in Control, Config und All; `grid_caps` bleibt optionaler Grid-Override. `number`, `input_number` und Slider-Labels verwenden die LCARS-Slider-Komponente mit Min, Max und Step aus der HA-Entity
@@ -179,8 +179,8 @@ Die folgenden Werte sind Orientierungen für die Anzeige, keine Gesundheitsdiagn
 - **Raum-Detailansicht mit 4 Tabs**:
   - **Steuerung** — Schalter der Raum-Entitäten nach `spec/switch-*`
   - **Config** — Raumzuordnung (Area), Labels, Szenen, Automationen
-  - **All** — vollständige Liste aller Entitäten mit gruppiertem Speziallabel-Grid, aufklappbarer Geräteliste und Direktsprung zu den Geräten
   - **Statistik** — Historie aller Entitäten des Raums (Energie, Temperatur, …)
+  - **All** — vollständige Liste aller Entitäten mit gruppiertem Speziallabel-Grid, aufklappbarer Geräteliste und Direktsprung zu den Geräten
 - **Entitäten-Laden kombiniert**: über Raumzuordnung (`area`) **und** Labels aus Home Assistant
 
 ## Technik

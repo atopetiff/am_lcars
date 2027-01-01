@@ -389,8 +389,8 @@ class AmLcarsRoom extends HTMLElement {
     const base = `${this._config.basepath}/room-${this._config.area_id}`;
     this._addNav('.actionborder', 'Control', base, this._view === 'control');
     this._addNav('.actionborder', 'Config', `${base}-config`, this._view === 'config');
-    this._addNav('.actionborder', 'All', `${base}-all`, this._view === 'all');
     this._addNav('.actionborder', 'Statistik', `${base}-stats`, this._view === 'stats');
+    this._addNav('.actionborder', 'All', `${base}-all`, this._view === 'all');
   }
 
   _trackCard(entityId, card) {

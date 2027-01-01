@@ -82,18 +82,18 @@ class AmLcarsDashboardStrategy extends HTMLElement {
         cards: [roomCard(room, 'config')]
       });
       views.push({
-        title: `${room.name} All`,
-        path: `${roomPath(room)}-all`,
-        icon: 'mdi:format-list-bulleted',
-        type: 'panel',
-        cards: [roomCard(room, 'all')]
-      });
-      views.push({
         title: `${room.name} Statistik`,
         path: `${roomPath(room)}-stats`,
         icon: 'mdi:chart-timeline',
         type: 'panel',
         cards: [roomCard(room, 'stats')]
+      });
+      views.push({
+        title: `${room.name} All`,
+        path: `${roomPath(room)}-all`,
+        icon: 'mdi:format-list-bulleted',
+        type: 'panel',
+        cards: [roomCard(room, 'all')]
       });
     }
 

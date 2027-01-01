@@ -12,8 +12,10 @@ class AmLcarsDashboardStrategy extends HTMLElement {
     const baseHeightSensor = Number(config.base_height_sensor) || amDefaultBaseHeightSensor;
     const absoluteFullscreen = config.absolute_fullscreen ?? true;
     const roomCard = (room, view = 'control') => ({
-      type: view === 'config' ? 'custom:am-lcars-room-config' : 'custom:am-lcars-room',
-      ...(view === 'config' ? { view } : {}),
+      type: view === 'config'
+        ? 'custom:am-lcars-room-config'
+        : view === 'stats' ? 'custom:am-lcars-room-stats' : 'custom:am-lcars-room',
+      ...(view !== 'control' ? { view } : {}),
       room: room.name,
       area_id: room.area_id,
       floor_id: room.floor_id,
@@ -77,6 +79,13 @@ class AmLcarsDashboardStrategy extends HTMLElement {
         icon: 'mdi:cog',
         type: 'panel',
         cards: [roomCard(room, 'config')]
+      });
+      views.push({
+        title: `${room.name} Statistik`,
+        path: `${roomPath(room)}-stats`,
+        icon: 'mdi:chart-timeline',
+        type: 'panel',
+        cards: [roomCard(room, 'stats')]
       });
     }
 

@@ -50,6 +50,7 @@ strategy:
 - Jeder Raum öffnet eine eigene Raumseite
 - Raum-Control-View mit wiederverwendbaren Entity-Karten
 - Raum-Config-View mit denselben Karten, Config-Gruppen und optionaler Scheduler Card (nur bei installierter `scheduler-card` aktivierbar)
+- Statistik-View mit History-/Logbook-Sprüngen und optionaler Plotly-Darstellung (`use_plotly_card`, nur bei installierter `plotly-graph`); Diagramme für Climate, Batteries, Luftqualität, VOC und CO2
 - Direkte Navigation zwischen Control und Config sowie der Räume-Button mit `16px`-Uppercase-Beschriftungen rechts unten; der Räume-Button füllt seinen Bereich und die Ansichten nutzen Raumfarben für aktive und inaktive Zustände
 - Feingranulare Updates: nur geänderte Entity-Karten und deren geänderte DOM-Werte
 - Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`), `base_height_sensor` (Standard `30px`), `alarm_color` (Standard `#cc0000`) sowie den globalen Raumfarben `color1`–`color4` und `color_overwrite`

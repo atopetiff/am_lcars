@@ -19,6 +19,7 @@ import './components/binary-card.js';
 
 import './room.js';
 import './room-config.js';
+import './room-stats.js';
 import './strategy.js';
 
 amEnsureGlobalStyles();

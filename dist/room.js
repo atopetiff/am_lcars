@@ -76,6 +76,7 @@ function amRoomStyles(c, absoluteFullscreen = true, layout = {}) {
     .footer:after{width:calc(100% - 30px);left:30px;bottom:8px;right:0;border-bottom-left-radius:50px}
     .header:after{width:calc(100% - 80px);left:80px;top:8px;border-top-left-radius:50px}
     .am-nav{width:100%;height:45px;border:0;border-radius:22.5px;background:var(--am-room-color-3,${c.color3});color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-weight:700;letter-spacing:1px;cursor:pointer;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 8px 6px;font-size:16px;line-height:1;text-transform:uppercase;text-align:right}
+    .am-nav ha-icon{width:20px;height:20px;--mdc-icon-size:20px;flex-shrink:0;}
     .actionborder>.am-nav{flex:1 1 0;height:auto;min-height:0;border-radius:0;}
     .actionborder>.am-nav.active{background:var(--am-room-color-1,${c.color1});color:#000;}
     .am-section-header{display:flex;align-items:center;height:20px;min-height:20px;padding:0 8px;background:#000;color:var(--am-room-color-2,${c.color2});border-left:15px solid var(--am-room-color-2,${c.color2});border-right:15px solid var(--am-room-color-2,${c.color2});font-family:'Antonio',monospace,Arial,sans-serif;font-size:20px;line-height:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:10px;}
@@ -188,8 +189,8 @@ function amIsSliderEntity(entity) {
 
 function amCardTagFor(entity, state, options = {}) {
   const domain = entity.entity_id.split('.')[0];
-  if (amIsSliderEntity(entity)) return 'am-lcars-slider-card';
   if (options.asSensor && !['sensor', 'binary_sensor'].includes(domain)) return 'am-lcars-sensor-card';
+  if (amIsSliderEntity(entity)) return 'am-lcars-slider-card';
   const attrs = state?.attributes || {};
   const deviceClass = attrs.device_class;
   if (domain === 'light' && attrs.brightness !== undefined && attrs.brightness !== null) return 'am-lcars-slider-card';
@@ -218,8 +219,8 @@ class AmLcarsRoom extends HTMLElement {
     const wasReady = this._roomReady;
     this._config = config;
     this.config = config;
-    this._view = config.view === 'config' ? 'config' : 'control';
-    this._dc = { absolute_fullscreen: true, sensor_caps: false, grid_as_sensor: false, ...(config.dashboardConfig || {}) };
+    this._view = ['config', 'stats'].includes(config.view) ? config.view : 'control';
+    this._dc = { absolute_fullscreen: true, sensor_caps: false, grid_as_sensor: false, use_plotly_card: false, ...(config.dashboardConfig || {}) };
     this.colors = this._hass
       ? amResolveRoomColors(this._hass, config.area_id, this._dc)
       : { ...amDefaultColors };
@@ -230,6 +231,7 @@ class AmLcarsRoom extends HTMLElement {
       previousDc.sensor_caps !== this._dc.sensor_caps
       || previousDc.grid_caps !== this._dc.grid_caps
       || previousDc.grid_as_sensor !== this._dc.grid_as_sensor
+      || previousDc.use_plotly_card !== this._dc.use_plotly_card
     );
     if (capsChanged && this._hass) this._render();
   }
@@ -386,6 +388,7 @@ class AmLcarsRoom extends HTMLElement {
     const base = `${this._config.basepath}/room-${this._config.area_id}`;
     this._addNav('.actionborder', 'Control', base, this._view === 'control');
     this._addNav('.actionborder', 'Config', `${base}-config`, this._view === 'config');
+    this._addNav('.actionborder', 'Statistik', `${base}-stats`, this._view === 'stats');
   }
 
   _trackCard(entityId, card) {
@@ -426,15 +429,24 @@ class AmLcarsRoom extends HTMLElement {
       redActive ? (this._dc.alarm_color || amDefaultAlarmColor) : (this.colors?.color2 || amAlarmRoomColor));
   }
 
-  _addNav(selector, label, path, active = false) {
+  _addNav(selector, label, path, active = false, icon = null) {
     const container = this.querySelector(selector);
     if (!container) return;
     const button = document.createElement('button');
     button.className = `am-nav${active ? ' active' : ''}`;
     if (active) button.setAttribute('aria-current', 'page');
-    button.textContent = label;
+    if (icon) {
+      const iconElement = document.createElement('ha-icon');
+      iconElement.setAttribute('icon', icon);
+      iconElement.hass = this._hass;
+      button.appendChild(iconElement);
+    }
+    const text = document.createElement('span');
+    text.textContent = label;
+    button.appendChild(text);
     button.addEventListener('click', () => amNavigate(button, path));
     container.appendChild(button);
+    return button;
   }
 
   getCardSize() {

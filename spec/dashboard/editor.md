@@ -11,6 +11,8 @@
   - `grid_as_sensor`: Boolean, Standardwert `false`; `true` stellt Entitäten anderer Domains im Grid als Sensor dar, ausgenommen `sensor` und `binary_sensor`
 - Config-Gruppe:
   - `use_scheduler_card`: Boolean, Standardwert `false`; schaltet die Scheduler Card in der Config-Ansicht ein. Das Feld ist disabled, solange `scheduler-card` nicht installiert ist; die Runtime rendert sie nur bei verfügbarer Komponente.
+- Statistik-Gruppe:
+  - `use_plotly_card`: Boolean, Standardwert `false`; schaltet Plotly-Diagramme in der Statistik-Ansicht ein. Das Feld ist disabled, solange `plotly-graph` nicht installiert ist; die Runtime erzeugt dann keine Plotly-Cards.
 - Alarm-Gruppe:
   - `alarm_color`: Alarmfarbe für RedAlert-Button, Elbow und rechten Rahmen, Standardwert `#cc0000` als Farbfeld
 - Gruppe `Raumfarben (global)`:
@@ -21,4 +23,4 @@
   - `color_overwrite`: Boolean, Standard `false`; bei `true` haben die globalen Farben immer Vorrang vor dem Raum-Helper
 - Die vier Raumfarben werden als Farbfelder angeboten. Das Setzen eines Standardwerts entfernt den Config-Eintrag.
 - Änderungen werden als `config-changed` an Home Assistant gemeldet.
-- Die Werte werden an die Raumkarte weitergereicht; Höhen werden als CSS-Variablen, Farben als Raumvariablen, `alarm_color` an Alarm-Karte und Rahmen, `sensor_caps` an allen Sensor-Karten und `grid_caps` als Grid-Override verwendet.
+- Die Werte werden an die Raumkarte weitergereicht; Höhen werden als CSS-Variablen, Farben als Raumvariablen, `alarm_color` an Alarm-Karte und Rahmen, `sensor_caps` an allen Sensor-Karten, `grid_caps` als Grid-Override und `use_plotly_card` an der Statistik-Ansicht verwendet.

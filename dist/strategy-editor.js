@@ -30,6 +30,12 @@ const amEditorGroups = [
     ]
   },
   {
+    title: 'Statistik',
+    options: [
+      { key: 'use_plotly_card', label: 'Plotly Graph Card in Statistik verwenden', defaultValue: false, type: 'checkbox', dependencies: ['plotly-graph'] }
+    ]
+  },
+  {
     title: 'Alarm',
     options: [
       { key: 'alarm_color', label: 'Alarm Farbe', defaultValue: amDefaultAlarmColor, type: 'color' }
@@ -57,9 +63,11 @@ class AmLcarsStrategyEditor extends HTMLElement {
   set hass(hass) {
     const firstHass = !this._hass;
     const schedulerInstalled = amDependenciesInstalled(['scheduler-card']);
+    const plotlyInstalled = amDependenciesInstalled(['plotly-graph']);
     this._hass = hass;
-    if (firstHass || schedulerInstalled !== this._schedulerInstalled) {
+    if (firstHass || schedulerInstalled !== this._schedulerInstalled || plotlyInstalled !== this._plotlyInstalled) {
       this._schedulerInstalled = schedulerInstalled;
+      this._plotlyInstalled = plotlyInstalled;
       this._render();
     }
   }
@@ -67,6 +75,7 @@ class AmLcarsStrategyEditor extends HTMLElement {
   _render() {
     if (!this._config) return;
     this._schedulerInstalled = amDependenciesInstalled(['scheduler-card']);
+    this._plotlyInstalled = amDependenciesInstalled(['plotly-graph']);
     this.innerHTML = `
       <style>
         am-lcars-strategy-editor{display:block;font-family:'Antonio',monospace,Arial,sans-serif}

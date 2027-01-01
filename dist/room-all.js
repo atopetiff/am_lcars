@@ -108,7 +108,7 @@ function amAllStyles() {
     .device-header button{min-height:35px;border:0;border-radius:0;background:var(--am-room-color-3,#9999ff);color:#000;font:700 14px 'Antonio',monospace,Arial,sans-serif;cursor:pointer;}
     .device-toggle{flex:0 0 auto;padding:0 10px;background:var(--am-room-color-1,#cc6699)!important;}
     .device-open{flex:1;min-width:0;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;}
-    .device-entities{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:4px;min-width:0;}
+    .device-entities{grid-column:1 / span 2;grid-row:2;position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;width:calc(100% - 29px);min-width:0;max-width:calc(100% - 29px);}
     .device-entities[hidden]{display:none;}
     .device-entities>*{min-width:0;max-width:100%;}
     .device-footer{grid-column:1;grid-row:3;align-self:end;height:10px;background:var(--am-room-color-3,#9999ff);border-bottom-left-radius:18px 0;}

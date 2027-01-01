@@ -125,7 +125,7 @@
   .device-header button{border:0;border-radius:0;background:var(--tan);color:#000;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px 10px;}
   .device-toggle{background:var(--orange)!important;}
   .device-open{flex:1;text-align:left;}
-  .device-entities{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:4px;width:100%;min-width:0;max-width:100%;overflow-x:hidden;}
+  .device-entities{grid-column:1 / span 2;grid-row:2;position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;width:calc(100% - 29px);min-width:0;max-width:calc(100% - 29px);overflow-x:hidden;}
   .device-entities[hidden]{display:none;}
   .device-entities .ent-scroll{width:100%;overflow-x:hidden;}
   .device-entities .ent-head,.device-entities .ent-row{min-width:0;max-width:100%;}

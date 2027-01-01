@@ -15,21 +15,25 @@ function amHasAlarmLabel(entity, label) {
   return amHasLabel(entity, label);
 }
 
-function amRoomStyles(c, absoluteFullscreen = true) {
+function amRoomStyles(c, absoluteFullscreen = true, layout = {}) {
   const fullscreen = absoluteFullscreen !== false;
+  const leftWidth = layout.leftWidth || '300px';
+  const contentHeight = layout.contentHeight || '1.3fr';
+  const showGraph = layout.showGraph !== false;
+  const graph = showGraph ? 'graph' : 'grid';
   const roomWidth = fullscreen ? '100vw' : 'calc(100% - var(--ha-sidebar-width, var(--mdc-drawer-width, 0px)))';
   const roomMaxHeight = fullscreen ? '100vh' : 'calc(100vh - var(--header-height))';
   const roomPosition = fullscreen ? 'position:fixed;top:0;left:0;' : '';
   return `
-    am-lcars-room{display:block;background:black;overflow:hidden}
+    :is(am-lcars-room,am-lcars-room-config){display:block;background:black;overflow:hidden}
     .room{height:${roomMaxHeight};width:${roomWidth};max-height:${roomMaxHeight};${roomPosition}margin:0;background:black;
       display:grid;overflow:hidden;
       grid-template-columns:30px 50px 6px 1fr 1fr 6px 24px 20px 4px 10px;
-      grid-template-rows:calc(env(safe-area-inset-top) * 0.6) 0.7fr 0.3fr 22px 8px 4px 8px 22px 1.3fr 30px 30px;
+      grid-template-rows:calc(env(safe-area-inset-top) * 0.6) 0.7fr 0.3fr 22px 8px 4px 8px 22px ${contentHeight} 30px 30px;
       gap:0;grid-auto-flow:row;
       grid-template-areas:
         "infoborder . . . . . . . . side"
-        "infoborder graph graph graph graph graph graph graph . side"
+        "infoborder ${graph} ${graph} ${graph} ${graph} ${graph} ${graph} ${graph} . side"
         "infoborder grid grid grid grid grid grid grid . side"
         "footer footer footer footer . . . . . side"
         "footer footer footer footer title title title title . side"
@@ -71,16 +75,16 @@ function amRoomStyles(c, absoluteFullscreen = true) {
     .footer:after{width:calc(100% - 30px);left:30px;bottom:8px;right:0;border-bottom-left-radius:50px}
     .header:after{width:calc(100% - 80px);left:80px;top:8px;border-top-left-radius:50px}
     .am-nav{width:100%;height:45px;border:0;border-radius:22.5px;background:var(--am-room-color-3,${c.color3});color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-weight:700;letter-spacing:1px;cursor:pointer}
-    .view-nav{display:flex;flex-direction:column;gap:4px;margin-top:auto;}
-    .view-nav .am-nav.active{background:var(--am-room-color-1,${c.color1});color:#000;}
+    .actionborder>.am-nav{flex:1 1 0;height:auto;min-height:0;border-radius:0;}
+    .actionborder>.am-nav.active{background:var(--am-room-color-1,${c.color1});color:#000;}
     .am-section-header{display:flex;align-items:center;min-height:25px;padding:0 8px;background:var(--am-room-color-3,${c.color3});color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:12.5px;}
 
     @media (width > 450px){
       .room{
         grid-template-areas:
           "infoborder . . . . . . . . side"
-          "infoborder graph graph graph grid grid grid grid . side"
-          "infoborder graph graph graph grid grid grid grid . side"
+          "infoborder ${graph} ${graph} ${graph} grid grid grid grid . side"
+          "infoborder ${graph} ${graph} ${graph} grid grid grid grid . side"
           "footer footer footer footer . . . . . side"
           "footer footer footer footer title title title title . side"
           ". . . . title title title title . side"
@@ -90,17 +94,17 @@ function amRoomStyles(c, absoluteFullscreen = true) {
           "rooms rooms . . . . corner corner corner corner"
           "rooms rooms . buttons buttons . corner corner corner corner";
       }
-      .grid{align-content:space-between;border-radius:0}
+      .grid{align-content:space-between;${showGraph ? '' : 'margin-top:-16px;'}border-radius:0}
     }
 
     @media (width > 550px){
       .room{
-        grid-template-columns:calc(env(safe-area-inset-left) * 0.6) 300px 30px 4px 46px 4px 1fr 1fr 6px 24px 20px 4px 10px;
+        grid-template-columns:calc(env(safe-area-inset-left) * 0.6) ${leftWidth} 30px 4px 46px 4px 1fr 1fr 6px 24px 20px 4px 10px;
         grid-template-rows:20px 22px 1fr 1fr 30px 4px 26px 4px 30px;
         grid-template-areas:
           "footer footer footer . header header header title title title title . side"
           "footer footer footer . header header header . . . . . side"
-          ". graph actionborder actionborder actionborder . content content content content content . side"
+          ". ${graph} actionborder actionborder actionborder . content content content content content . side"
           ". grid actionborder actionborder actionborder . content content content content content . side"
           ". grid rooms rooms rooms . content content content content content . side"
           ". grid rooms rooms rooms . . . . . . . side"
@@ -117,7 +121,7 @@ function amRoomStyles(c, absoluteFullscreen = true) {
       .infoborder:after{content:"";background:black;position:absolute;width:calc(100% - 80px);height:calc(100% - 8px);top:0;left:0;border-bottom-right-radius:20px}
       .buttons>*{order:2}
       .buttons:before{content:"";height:100%;width:20px;background:var(--am-room-color-2,${c.color2});order:1;border-radius:15px 0 0 15px}
-      .grid{align-content:space-between;border-radius:0 0 25px 0}
+      .grid{align-content:space-between;${showGraph ? '' : 'margin-top:-16px;'}border-radius:0 0 25px 0}
     }
   `;
 }
@@ -135,7 +139,7 @@ function amRoomHtml(roomName, contentHtml = null) {
       <div class="rooms"></div>
       <div class="side"></div>
       <div class="corner"></div>
-      <div class="actionborder"><div class="view-nav"></div></div>
+      <div class="actionborder"></div>
       <div class="content">${content}</div>
       <div class="infoborder"></div>
       <div class="footer"></div>
@@ -233,12 +237,16 @@ class AmLcarsRoom extends HTMLElement {
     return '';
   }
 
+  _layout() {
+    return {};
+  }
+
   _render() {
     if (!this._config || !this._hass) return;
     this.colors = amResolveRoomColors(this._hass, this._config.area_id, this._dc);
     this._applyColorConfig();
     this._applyHeightConfig();
-    this.innerHTML = `<style>${amRoomStyles(this.colors, this._dc.absolute_fullscreen)}${this._additionalStyles()}\n${amComponentStyles()}</style>${this._roomHtml()}`;
+    this.innerHTML = `<style>${amRoomStyles(this.colors, this._dc.absolute_fullscreen, this._layout())}${this._additionalStyles()}\n${amComponentStyles()}</style>${this._roomHtml()}`;
     this._cards = new Map();
     this._fillSegments();
     this._addNav('.rooms', 'Räume', `${this._config.basepath}/floor-${this._config.floor_id}`);
@@ -344,8 +352,8 @@ class AmLcarsRoom extends HTMLElement {
 
   _addViewNavigation() {
     const base = `${this._config.basepath}/room-${this._config.area_id}`;
-    this._addNav('.view-nav', 'Control', base, this._view === 'control');
-    this._addNav('.view-nav', 'Config', `${base}-config`, this._view === 'config');
+    this._addNav('.actionborder', 'Control', base, this._view === 'control');
+    this._addNav('.actionborder', 'Config', `${base}-config`, this._view === 'config');
   }
 
   _trackCard(entityId, card) {

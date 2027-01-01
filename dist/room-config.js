@@ -56,6 +56,10 @@ class AmLcarsRoomConfig extends AmLcarsRoom {
     return amConfigStyles();
   }
 
+  _layout() {
+    return { leftWidth: '150px', showGraph: false, contentHeight: '2fr' };
+  }
+
   _fillSegments() {
     const allEntities = Object.values(this._hass.entities || {});
     const roomEntities = amRoomEntities(this._hass, this._config.area_id);

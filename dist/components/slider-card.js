@@ -17,6 +17,7 @@ amAddComponentStyles(`
     background:transparent;color:#000;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;z-index:3;}
   .slider-value::-webkit-outer-spin-button,.slider-value::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
   .slider-value[type=number]{-moz-appearance:textfield;appearance:textfield;}
+  .slider-name{position:absolute;right:12px;bottom:4px;z-index:3;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;color:#000;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:1px;line-height:1;text-transform:uppercase;}
   .slider,.slider *{color:#000;}
 `);
 
@@ -75,6 +76,7 @@ function amSliderHtml(info) {
       <div class="slider-thumb"></div>
       <input type="range" class="slider-range" min="${bounds.min}" max="${bounds.max}" step="${bounds.step}" value="${clamped}" aria-label="${amEscape(name)}"${disabled}>
       <input type="number" class="slider-value" min="${bounds.min}" max="${bounds.max}" step="${bounds.step}" value="${amFormatNumber(clamped, info.displayPrecision)}" aria-label="${amEscape(name)}"${disabled}>
+      <div class="slider-name">${amEscape(name)}</div>
     </div>
   </div>`;
 }

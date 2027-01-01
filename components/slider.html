@@ -48,6 +48,7 @@
   .slider-value::-webkit-outer-spin-button,.slider-value::-webkit-inner-spin-button{
     -webkit-appearance:none;margin:0;}
   .slider-value[type=number]{-moz-appearance:textfield;appearance:textfield;}
+  .slider-name{position:absolute;right:12px;bottom:4px;z-index:3;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;color:#000;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:1px;line-height:1;text-transform:uppercase;}
   .slider.right{flex-direction:row-reverse;border-radius:22.5px;}
   .slider,.slider *{color:#000;}
 </style>
@@ -60,6 +61,7 @@
   Höhe: <b>45px</b> — Icon-Segment: <b>45px</b>, links (Default) oder rechts<br>
   Icon-Hintergrund: <b>immer Aktiv</b> — 4px schwarzer Trennbalken<br>
   Zahlenwert: <b>oben links im Textfeld</b> — numerische Eingabe, Slider synchron<br>
+  Entitätsname: <b>unten rechts im Textfeld</b> — Uppercase, ohne Slider-Bedienung zu blockieren<br>
   Farben: <b>Aktiv Raumfarbe 1 #cc6699</b> / <b>Inaktiv Raumfarbe 3 #9999ff</b><br>
   Track über <b>komplette Höhe</b> — Thumb: <b>schwarzer Balken, 4px</b><br>  Rechtsrand <b>gerundet</b> — eckige Variante später<br>
   Icon-Klick: <b>HA More-Info</b> (Demo: Alert) — Texte und Icons immer schwarz<br>
@@ -90,6 +92,7 @@ function sliderHtml(d){
         <div class="slider-thumb"></div>
         <input type="range" class="slider-range" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.value}" oninput="updateFromRange(this)">
         <input type="number" class="slider-value" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.value}" oninput="updateFromNumber(this)">
+        <div class="slider-name">${d.name}</div>
       </div>
     </div>
     <div class="entity-id">${d.id} // ${d.name}</div>

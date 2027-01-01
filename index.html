@@ -74,7 +74,7 @@
   .tab[data-tab=control]{background:var(--orange);}
   .tab[data-tab=config]{background:var(--purple);}
   .tab[data-tab=stats]{background:var(--blue);}
-  .tab[data-tab=entities]{background:var(--tan);}
+  .tab[data-tab=all]{background:var(--tan);}
   .tab.active{box-shadow:inset 0 -7px 0 #000;}
   .panel{border-left:10px solid var(--tan);padding:6px 0 6px 16px;margin-top:12px;}
   .control-item{margin-bottom:14px;}
@@ -114,6 +114,11 @@
   .ent-row{padding:8px 12px;border-left:6px solid var(--bc,var(--orange));margin-top:6px;
     font-size:14px;color:var(--peach);}
   .ent-row .eid{color:var(--tan);font-size:12px;}
+  .device-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+  .device-details{border-left:6px solid var(--tan);background:#111;padding:6px;}
+  .device-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-weight:700;}
+  .device-details summary button{border:0;border-radius:0;background:var(--tan);color:#000;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px 10px;}
+  .device-details[open] summary{margin-bottom:6px;}
   .state-on{color:var(--green);} .state-off{color:var(--red);}
   .badge{display:inline-block;border-radius:999px;padding:1px 12px;font-size:12px;
     font-weight:700;}
@@ -169,8 +174,8 @@
       <div class="tabs" id="tabs">
         <button class="tab active" data-tab="control">Steuerung</button>
         <button class="tab" data-tab="config">Config</button>
+        <button class="tab" data-tab="all">All</button>
         <button class="tab" data-tab="stats">Statistik</button>
-        <button class="tab" data-tab="entities">Entitäten</button>
       </div>
       <div class="panel" id="tab-content"></div>
     </section>
@@ -252,6 +257,13 @@ entities.push(
   {id:'sensor.office_temp',name:'Temperatur',domain:'sensor',state:'20.7 °C',area:'office',labels:['klima'],component:'temperature',temp:20.7},
   {id:'binary.office_motion',name:'Bewegung',domain:'binary_sensor',state:'on',area:'office',labels:[],component:'binary',on:true}
 );
+const demoDevices = {
+  living: [
+    {id:'living_lights',name:'Licht Wohnzimmer',entities:['light.living_ceiling','light.living_floor']},
+    {id:'living_media',name:'Multimedia Wohnzimmer',entities:['media.living_tv']},
+    {id:'living_climate',name:'Klima Wohnzimmer',entities:['sensor.living_temp','sensor.living_power']}
+  ]
+};
 const icons = {
   light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>',
   power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>',
@@ -321,7 +333,7 @@ function renderTab(){
   if(currentTab === 'control') renderControl();
   if(currentTab === 'config') renderConfig();
   if(currentTab === 'stats') renderStats();
-  if(currentTab === 'entities') renderEntities();
+  if(currentTab === 'all') renderAll();
 }
 function controlItemHtml(e){
   const html = (!e.component || e.component === 'switch') && ['light','switch'].includes(e.domain)
@@ -380,21 +392,39 @@ function stateClass(e){
   if(!isAvailable(e)) return 'state-off';
   return isActive(e) ? 'state-on' : 'state-off';
 }
-function renderEntities(){
+function entityRow(e){
+  const src = sourceOf(e,currentRoom);
+  const color = src === 'AREA' ? 'var(--orange)' : 'var(--blue)';
+  return `<div class="ent-row" style="--bc:${color}">
+    <span>${e.name}</span><span class="eid">${e.id}</span><span>${e.domain}</span>
+    <span class="${stateClass(e)}">${e.state}</span>
+    <span>${e.labels.map(l => `<span class="chip small">${l}</span>`).join('') || '<span class="muted">—</span>'}</span>
+    <span><span class="badge ${src.toLowerCase()}">${src}</span></span>
+  </div>`;
+}
+function entityTable(items){
+  return `<div class="ent-scroll"><div class="ent-head"><span>Name</span><span>Entity-ID</span><span>Domain</span><span>State</span><span>Labels</span><span>Quelle</span></div>${items.map(entityRow).join('')}</div>`;
+}
+function deviceOpen(id){
+  alert('HA Device // /config/devices/device/' + id);
+}
+function renderAll(){
   const es = entitiesForRoom(currentRoom);
-  const rows = es.map(e => {
-    const src = sourceOf(e,currentRoom);
-    const color = src === 'AREA' ? 'var(--orange)' : 'var(--blue)';
-    return `<div class="ent-row" style="--bc:${color}">
-      <span>${e.name}</span><span class="eid">${e.id}</span><span>${e.domain}</span>
-      <span class="${stateClass(e)}">${e.state}</span>
-      <span>${e.labels.map(l => `<span class="chip small">${l}</span>`).join('') || '<span class="muted">—</span>'}</span>
-      <span><span class="badge ${src.toLowerCase()}">${src}</span></span>
-    </div>`;
-  }).join('');
-  $('tab-content').innerHTML = `<h2 class="section">Alle Entitäten // ${es.length}</h2>
-    <div class="ent-scroll"><div class="ent-head"><span>Name</span><span>Entity-ID</span><span>Domain</span><span>State</span><span>Labels</span><span>Quelle</span></div>${rows}</div>
-    <p class="muted">AREA = RAUMZUORDNUNG // LABEL = ÜBER RAUM-LABEL GELADEN</p>`;
+  const groups = (demoDevices[currentRoom.id] || []).map(device => ({
+    ...device,
+    entities: device.entities.map(id => es.find(entity => entity.id === id)).filter(Boolean)
+  }));
+  const groupedIds = new Set(groups.flatMap(group => group.entities.map(entity => entity.id)));
+  const unassigned = es.filter(entity => !groupedIds.has(entity.id));
+  const deviceHtml = groups.map(device => `<details class="device-details">
+    <summary><span>${device.name} // ${device.entities.length}</span><button type="button" onclick="event.stopPropagation();deviceOpen('${device.id}')">Gerät öffnen</button></summary>
+    ${entityTable(device.entities)}
+  </details>`).join('');
+  $('tab-content').innerHTML = `<h2 class="section">All // ${es.length}</h2>
+    ${unassigned.length ? `<div class="section">Helpers / Raum</div>${entityTable(unassigned)}` : ''}
+    <div class="section">Devices</div>
+    <div class="device-list">${deviceHtml || '<p class="muted">KEINE GERÄTE VORHANDEN.</p>'}</div>
+    <p class="muted">GERÄTE SIND STANDARDMÄSSIG ZUGEKLAPPT // GERÄT ÖFFNEN = DIREKTER SPRUNG NACH /config/devices/device/&lt;id&gt;</p>`;
 }
 function tick(){
   $('clock').textContent = new Date().toLocaleTimeString('de-DE');

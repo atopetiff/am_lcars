@@ -29,4 +29,5 @@ Das Gesamtmockup ist [index.html](../index.html) und lädt [dashboard.css](dashb
 | Alarm | [alarm.html](alarm.html) | [Alarm-Buttons und Rahmen](../spec/dashboard/alarms.md) |
 | Raumfarben | [room-colors.html](room-colors.html) | [Raumfarben](../spec/dashboard/room-colors.md) |
 | Raum-Config | [room-config.html](room-config.html) | [Raum-Config und Scheduler](../spec/dashboard/room-config.md) |
+| Raum-All | [room-all.html](room-all.html) | [All-Ansicht](../spec/dashboard/all.md) |
 | Raum-Statistik | [room-stats.html](room-stats.html) | [Statistik](../spec/dashboard/statistics.md) |

@@ -219,7 +219,7 @@ class AmLcarsRoom extends HTMLElement {
     const wasReady = this._roomReady;
     this._config = config;
     this.config = config;
-    this._view = ['config', 'stats'].includes(config.view) ? config.view : 'control';
+    this._view = ['config', 'stats', 'all'].includes(config.view) ? config.view : 'control';
     this._dc = { absolute_fullscreen: true, sensor_caps: false, grid_as_sensor: false, use_plotly_card: false, ...(config.dashboardConfig || {}) };
     this.colors = this._hass
       ? amResolveRoomColors(this._hass, config.area_id, this._dc)
@@ -388,6 +388,7 @@ class AmLcarsRoom extends HTMLElement {
     const base = `${this._config.basepath}/room-${this._config.area_id}`;
     this._addNav('.actionborder', 'Control', base, this._view === 'control');
     this._addNav('.actionborder', 'Config', `${base}-config`, this._view === 'config');
+    this._addNav('.actionborder', 'All', `${base}-all`, this._view === 'all');
     this._addNav('.actionborder', 'Statistik', `${base}-stats`, this._view === 'stats');
   }
 
@@ -456,4 +457,4 @@ class AmLcarsRoom extends HTMLElement {
 
 customElements.define('am-lcars-room', AmLcarsRoom);
 
-export { AmLcarsRoom, amCardTagFor, amIsSliderEntity, amRoomHtml };
+export { AmLcarsRoom, amCardTagFor, amIsSliderEntity, amNavigate, amRoomHtml };

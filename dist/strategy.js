@@ -14,6 +14,7 @@ class AmLcarsDashboardStrategy extends HTMLElement {
     const roomCard = (room, view = 'control') => ({
       type: view === 'config'
         ? 'custom:am-lcars-room-config'
+        : view === 'all' ? 'custom:am-lcars-room-all'
         : view === 'stats' ? 'custom:am-lcars-room-stats' : 'custom:am-lcars-room',
       ...(view !== 'control' ? { view } : {}),
       room: room.name,
@@ -79,6 +80,13 @@ class AmLcarsDashboardStrategy extends HTMLElement {
         icon: 'mdi:cog',
         type: 'panel',
         cards: [roomCard(room, 'config')]
+      });
+      views.push({
+        title: `${room.name} All`,
+        path: `${roomPath(room)}-all`,
+        icon: 'mdi:format-list-bulleted',
+        type: 'panel',
+        cards: [roomCard(room, 'all')]
       });
       views.push({
         title: `${room.name} Statistik`,

@@ -50,11 +50,12 @@ strategy:
 - Jeder Raum öffnet eine eigene Raumseite
 - Raum-Control-View mit wiederverwendbaren Entity-Karten
 - Raum-Config-View mit denselben Karten, Config-Gruppen und optionaler Scheduler Card (nur bei installierter `scheduler-card` aktivierbar)
+- All-View mit Helpers, Config, Scenes, Scripts, Automations und aufklappbarer Geräteliste; Entity-Karten werden erst beim Aufklappen eines Geräts erzeugt, der Gerätename bietet den direkten Sprung zu `/config/devices/device/<id>`
 - Statistik-View mit History-/Logbook-Sprüngen und optionaler Plotly-Darstellung (`use_plotly_card`, nur bei installierter `plotly-graph`); Diagramme für Climate, Batteries, Luftqualität, VOC und CO2
-- Direkte Navigation zwischen Control und Config sowie der Räume-Button mit `16px`-Uppercase-Beschriftungen rechts unten; der Räume-Button füllt seinen Bereich und die Ansichten nutzen Raumfarben für aktive und inaktive Zustände
+- Direkte Navigation zwischen Control, Config, All und Statistik sowie der Räume-Button mit `16px`-Uppercase-Beschriftungen rechts unten; der Räume-Button füllt seinen Bereich und die Ansichten nutzen Raumfarben für aktive und inaktive Zustände
 - Feingranulare Updates: nur geänderte Entity-Karten und deren geänderte DOM-Werte
 - Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`), `base_height_sensor` (Standard `30px`), `alarm_color` (Standard `#cc0000`) sowie den globalen Raumfarben `color1`–`color4` und `color_overwrite`
-- Globaler `sensor_caps`-Schalter für Capped/Non-Capped-Sensoren in Control, Config und später All; `grid_caps` bleibt optionaler Grid-Override. `number`, `input_number` und Slider-Labels verwenden die LCARS-Slider-Komponente mit Min, Max und Step aus der HA-Entity
+- Globaler `sensor_caps`-Schalter für Capped/Non-Capped-Sensoren in Control, Config und All; `grid_caps` bleibt optionaler Grid-Override. `number`, `input_number` und Slider-Labels verwenden die LCARS-Slider-Komponente mit Min, Max und Step aus der HA-Entity
 - Kiosk Mode über `input_boolean.lcars_kiosk` für `hide_header` (Fallback `false`)
 - Absoluter Fullscreen (Standard `true`) mit Sidebar-Breitenberücksichtigung im nicht-fullscreen Modus
 - Responsive Raumlayout mit Graph-/Grid-Scrolling und Breakpoints bei `450px` und `550px`
@@ -177,8 +178,8 @@ Die folgenden Werte sind Orientierungen für die Anzeige, keine Gesundheitsdiagn
 - **Raum-Detailansicht mit 4 Tabs**:
   - **Steuerung** — Schalter der Raum-Entitäten nach `spec/switch-*`
   - **Config** — Raumzuordnung (Area), Labels, Szenen, Automationen
+  - **All** — vollständige Liste aller Entitäten mit aufklappbarer Geräteliste und Direktsprung zu den Geräten
   - **Statistik** — Historie aller Entitäten des Raums (Energie, Temperatur, …)
-  - **Entitäten** — vollständige Liste aller Entitäten mit Status
 - **Entitäten-Laden kombiniert**: über Raumzuordnung (`area`) **und** Labels aus Home Assistant
 
 ## Technik
@@ -195,6 +196,7 @@ Die folgenden Werte sind Orientierungen für die Anzeige, keine Gesundheitsdiagn
 - `dist/components/` — eine Moduldatei pro Komponente
 - `dist/core.js` — gemeinsame Helpers und Styles
 - `dist/room.js` — Raumlayout, Label-Segmente und Domain-Auswahl
+- `dist/room-all.js` — All-Ansicht mit aufklappbarer Geräteliste
 - `dist/strategy.js` — Dashboard-Strategy
 - `dist/Antonio.woff2` — Antonio-Schrift
 - `hacs.json` — Marketplace-Manifest

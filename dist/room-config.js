@@ -1,6 +1,7 @@
 import { AmLcarsRoom, amRoomHtml } from './room.js';
 import {
   amHasLabel,
+  amConfigContentEntities,
   amUniqueEntities,
   amRoomEntities,
   amInfoEntities,
@@ -49,7 +50,7 @@ class AmLcarsRoomConfig extends AmLcarsRoom {
   }
 
   _roomHtml() {
-    return amRoomHtml(this.config.room, amConfigContentHtml());
+    return amRoomHtml(this.config.room, amConfigContentHtml(), this._layout());
   }
 
   _additionalStyles() {
@@ -63,7 +64,13 @@ class AmLcarsRoomConfig extends AmLcarsRoom {
   _fillSegments() {
     const allEntities = Object.values(this._hass.entities || {});
     const roomEntities = amRoomEntities(this._hass, this._config.area_id);
-    const groups = amConfigEntityGroups(roomEntities, allEntities);
+    const contentEntities = amConfigContentEntities(roomEntities);
+    const roomEntityIds = new Set(roomEntities.map(entity => entity.entity_id));
+    const contentEntityIds = new Set(contentEntities.map(entity => entity.entity_id));
+    const globalEntities = allEntities.filter(entity =>
+      !roomEntityIds.has(entity.entity_id) || contentEntityIds.has(entity.entity_id)
+    );
+    const groups = amConfigEntityGroups(contentEntities, globalEntities);
     this._fillAlarmSegments(allEntities);
 
     this._addSectionHeader('.everyroomconfigheader', 'Global');
@@ -77,9 +84,9 @@ class AmLcarsRoomConfig extends AmLcarsRoom {
     this._addSectionHeader('.automationsheader', 'Automations');
     this._addCards('.automations', groups.automations);
 
-    this._addCards('.climate', amUniqueEntities(roomEntities.filter(entity => amHasLabel(entity, 'thermostat'))));
-    this._addCards('.trv', amUniqueEntities(roomEntities.filter(entity => amHasLabel(entity, 'heizung'))));
-    this._addCards('.covers', amUniqueEntities(roomEntities.filter(entity => amHasLabel(entity, 'cover'))));
+    this._addCards('.climate', amUniqueEntities(contentEntities.filter(entity => amHasLabel(entity, 'thermostat'))));
+    this._addCards('.trv', amUniqueEntities(contentEntities.filter(entity => amHasLabel(entity, 'heizung'))));
+    this._addCards('.covers', amUniqueEntities(contentEntities.filter(entity => amHasLabel(entity, 'cover'))));
 
     this._addSchedulerCard();
 

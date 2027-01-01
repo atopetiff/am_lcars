@@ -1,4 +1,5 @@
 const amSchedulerLabels = ['everyroom', 'globalconfig', 'everyconfig', 'lcars_everyroom'];
+const amConfigContentLabels = ['config', 'lcars_config', 'hiddenbutton'];
 
 function amHasLabel(entity, label) {
   return (entity.labels || []).some(entry => String(entry).toLowerCase() === label);
@@ -10,6 +11,10 @@ function amHasAnyLabel(entity, labels) {
 
 function amUniqueEntities(entities) {
   return [...new Map(entities.map(entity => [typeof entity === 'string' ? entity : entity.entity_id, entity])).values()];
+}
+
+function amConfigContentEntities(entities) {
+  return entities.filter(entity => amHasAnyLabel(entity, amConfigContentLabels));
 }
 
 function amRoomDeviceIds(hass, areaId) {
@@ -71,7 +76,7 @@ function amSchedulerConfig(entities, title = '') {
 }
 
 function amConfigEntityGroups(roomEntities, allEntities) {
-  const roomConfigs = roomEntities.filter(entity => amHasLabel(entity, 'config'));
+  const roomConfigs = amConfigContentEntities(roomEntities);
   const roomConfigIds = new Set(roomConfigs.map(entity => entity.entity_id));
   const global = allEntities.filter(entity =>
     amHasAnyLabel(entity, ['everyconfig', 'globalconfig']) && !roomConfigIds.has(entity.entity_id)
@@ -96,6 +101,8 @@ function amConfigEntityGroups(roomEntities, allEntities) {
 
 export {
   amSchedulerLabels,
+  amConfigContentLabels,
+  amConfigContentEntities,
   amHasLabel,
   amHasAnyLabel,
   amUniqueEntities,

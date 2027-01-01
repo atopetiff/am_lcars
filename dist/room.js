@@ -75,9 +75,9 @@ function amRoomStyles(c, absoluteFullscreen = true, layout = {}) {
     .footer:after{width:calc(100% - 30px);left:30px;bottom:8px;right:0;border-bottom-left-radius:50px}
     .header:after{width:calc(100% - 80px);left:80px;top:8px;border-top-left-radius:50px}
     .am-nav{width:100%;height:45px;border:0;border-radius:22.5px;background:var(--am-room-color-3,${c.color3});color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-weight:700;letter-spacing:1px;cursor:pointer}
-    .actionborder>.am-nav{flex:1 1 0;height:auto;min-height:0;border-radius:0;}
+    .actionborder>.am-nav{flex:1 1 0;height:auto;min-height:0;border-radius:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 8px 6px;font-size:20px;line-height:1;text-transform:uppercase;text-align:right;}
     .actionborder>.am-nav.active{background:var(--am-room-color-1,${c.color1});color:#000;}
-    .am-section-header{display:flex;align-items:center;min-height:25px;padding:0 8px;background:var(--am-room-color-3,${c.color3});color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:12.5px;}
+    .am-section-header{display:flex;align-items:center;min-height:25px;padding:0 8px;background:#000;color:var(--am-room-color-2,${c.color2});border-left:15px solid var(--am-room-color-2,${c.color2});border-right:15px solid var(--am-room-color-2,${c.color2});font-family:'Antonio',monospace,Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:12.5px;}
 
     @media (width > 450px){
       .room{
@@ -126,7 +126,8 @@ function amRoomStyles(c, absoluteFullscreen = true, layout = {}) {
   `;
 }
 
-function amRoomHtml(roomName, contentHtml = null) {
+function amRoomHtml(roomName, contentHtml = null, layout = {}) {
+  const graph = layout.showGraph === false ? '' : '<div class="graph"></div>';
   const content = contentHtml || `
         <div class="locks"></div>
         <div class="power"></div>
@@ -145,7 +146,7 @@ function amRoomHtml(roomName, contentHtml = null) {
       <div class="footer"></div>
       <div class="header"></div>
       <div class="title"><div class="fill"></div><span>${amEscape(roomName)}</span><div class="end"></div></div>
-      <div class="graph"></div>
+      ${graph}
       <div class="grid"></div>
       <div class="buttons"></div>
     </ha-card>
@@ -230,7 +231,7 @@ class AmLcarsRoom extends HTMLElement {
   }
 
   _roomHtml() {
-    return amRoomHtml(this.config.room);
+    return amRoomHtml(this.config.room, null, this._layout());
   }
 
   _additionalStyles() {

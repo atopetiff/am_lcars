@@ -220,7 +220,7 @@ class AmLcarsRoom extends HTMLElement {
     this._config = config;
     this.config = config;
     this._view = ['config', 'stats', 'all'].includes(config.view) ? config.view : 'control';
-    this._dc = { absolute_fullscreen: true, sensor_caps: false, grid_as_sensor: false, use_plotly_card: false, ...(config.dashboardConfig || {}) };
+    this._dc = { absolute_fullscreen: true, sensor_caps: false, grid_as_sensor: false, all_grid_as_sensor: false, use_plotly_card: false, ...(config.dashboardConfig || {}) };
     this.colors = this._hass
       ? amResolveRoomColors(this._hass, config.area_id, this._dc)
       : { ...amDefaultColors };
@@ -231,6 +231,7 @@ class AmLcarsRoom extends HTMLElement {
       previousDc.sensor_caps !== this._dc.sensor_caps
       || previousDc.grid_caps !== this._dc.grid_caps
       || previousDc.grid_as_sensor !== this._dc.grid_as_sensor
+      || previousDc.all_grid_as_sensor !== this._dc.all_grid_as_sensor
       || previousDc.use_plotly_card !== this._dc.use_plotly_card
     );
     if (capsChanged && this._hass) this._render();
@@ -407,7 +408,10 @@ class AmLcarsRoom extends HTMLElement {
   _addCards(selector, entities, config = {}, tag = null) {
     const container = this.querySelector(selector);
     if (!container) return;
-    const asSensor = (selector === '.grid' || selector.startsWith('.grid ')) && this._dc?.grid_as_sensor === true;
+    const gridSelector = selector === '.grid' || selector.startsWith('.grid ');
+    const asSensor = gridSelector && (this._view === 'all'
+      ? this._dc?.all_grid_as_sensor === true
+      : this._dc?.grid_as_sensor === true);
     for (const entity of entities) {
       const state = this._hass.states[entity.entity_id];
       const cardTag = tag || amCardTagFor(entity, state, { asSensor });

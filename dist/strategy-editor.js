@@ -20,7 +20,8 @@ const amEditorGroups = [
     title: 'Grid',
     options: [
       { key: 'grid_caps', label: 'Grid-Capped-Variante verwenden', defaultValue: false, type: 'checkbox' },
-      { key: 'grid_as_sensor', label: 'Nicht-Sensoren im Grid als Sensor darstellen', defaultValue: false, type: 'checkbox' }
+      { key: 'grid_as_sensor', label: 'Nicht-Sensoren im Grid als Sensor darstellen', defaultValue: false, type: 'checkbox' },
+      { key: 'all_grid_as_sensor', label: 'All-Grid Overwrite: Nicht-Sensoren als Sensor darstellen', defaultValue: false, type: 'checkbox' }
     ]
   },
   {

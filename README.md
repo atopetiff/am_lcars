@@ -50,12 +50,13 @@ strategy:
 - Jeder Raum öffnet eine eigene Raumseite
 - Raum-Control-View mit wiederverwendbaren Entity-Karten
 - Raum-Config-View mit denselben Karten, Config-Gruppen und optionaler Scheduler Card (nur bei installierter `scheduler-card` aktivierbar)
-- All-View mit allen Raum-Entities: nicht speziellierte Entities in Helpers, Scenes, Scripts, Automations oder der aufklappbaren Geräteliste; Control-/Config-Speziallabels werden gruppiert im Grid angezeigt. Der Gerätename bietet den direkten Sprung zu `/config/devices/device/<id>`
+- All-View mit allen Raum-Entities: nicht speziellierte Entities in Helpers, Scenes, Scripts, Automations oder der aufklappbaren Geräteliste; Control-/Config-Speziallabels werden gruppiert im Grid angezeigt. Aufklappbare Geräte verwenden einen LCARS-Rahmen mit Elbows; der Gerätename bietet den direkten Sprung zu `/config/devices/device/<id>`
 - Statistik-View mit History-/Logbook-Sprüngen und optionaler Plotly-Darstellung (`use_plotly_card`, nur bei installierter `plotly-graph`); Diagramme für Climate, Batteries, Luftqualität, VOC und CO2
 - Direkte Navigation zwischen Control, Config, All und Statistik sowie der Räume-Button mit `16px`-Uppercase-Beschriftungen rechts unten; der Räume-Button füllt seinen Bereich und die Ansichten nutzen Raumfarben für aktive und inaktive Zustände
 - Feingranulare Updates: nur geänderte Entity-Karten und deren geänderte DOM-Werte
 - Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`), `base_height_sensor` (Standard `30px`), `alarm_color` (Standard `#cc0000`) sowie den globalen Raumfarben `color1`–`color4` und `color_overwrite`
 - Globaler `sensor_caps`-Schalter für Capped/Non-Capped-Sensoren in Control, Config und All; `grid_caps` bleibt optionaler Grid-Override. `number`, `input_number` und Slider-Labels verwenden die LCARS-Slider-Komponente mit Min, Max und Step aus der HA-Entity
+- Separater All-Grid-Overwrite `all_grid_as_sensor` (Standard `false`): Nicht-Sensoren werden im All-Grid nur bei aktiviertem Schalter als Sensor dargestellt, unabhängig von `grid_as_sensor`
 - Kiosk Mode über `input_boolean.lcars_kiosk` für `hide_header` (Fallback `false`)
 - Absoluter Fullscreen (Standard `true`) mit Sidebar-Breitenberücksichtigung im nicht-fullscreen Modus
 - Responsive Raumlayout mit Graph-/Grid-Scrolling und Breakpoints bei `450px` und `550px`

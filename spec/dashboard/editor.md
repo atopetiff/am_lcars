@@ -8,7 +8,8 @@
   - `sensor_caps`: Boolean, Standardwert `false`; steuert Capped (`true`) oder Non-Capped (`false`) Sensor-Karten in Control, Config und All
 - Grid-Gruppe:
   - `grid_caps`: Boolean, optionaler Grid-Override; `true` verwendet die Capped-Variante im Grid, `false` die Non-Capped-Variante. Ohne diesen expliziten Wert gilt `sensor_caps`.
-  - `grid_as_sensor`: Boolean, Standardwert `false`; `true` stellt Entitäten anderer Domains im Grid als Sensor dar, ausgenommen `sensor` und `binary_sensor`
+  - `grid_as_sensor`: Boolean, Standardwert `false`; `true` stellt Entitäten anderer Domains im Grid als Sensor dar, ausgenommen `sensor` und `binary_sensor`. Gilt in Control, Config und Statistik.
+  - `all_grid_as_sensor`: Boolean, Standardwert `false`; separater Overwrite nur für das All-Grid. `true` stellt Nicht-Sensoren dort als Sensor dar; das globale `grid_as_sensor` überschreibt diese All-Einstellung nicht.
 - Config-Gruppe:
   - `use_scheduler_card`: Boolean, Standardwert `false`; schaltet die Scheduler Card in der Config-Ansicht ein. Das Feld ist disabled, solange `scheduler-card` nicht installiert ist; die Runtime rendert sie nur bei verfügbarer Komponente.
 - Statistik-Gruppe:
@@ -23,4 +24,4 @@
   - `color_overwrite`: Boolean, Standard `false`; bei `true` haben die globalen Farben immer Vorrang vor dem Raum-Helper
 - Die vier Raumfarben werden als Farbfelder angeboten. Das Setzen eines Standardwerts entfernt den Config-Eintrag.
 - Änderungen werden als `config-changed` an Home Assistant gemeldet.
-- Die Werte werden an die Raumkarte weitergereicht; Höhen werden als CSS-Variablen, Farben als Raumvariablen, `alarm_color` an Alarm-Karte und Rahmen, `sensor_caps` an allen Sensor-Karten, `grid_caps` als Grid-Override und `use_plotly_card` an der Statistik-Ansicht verwendet.
+- Die Werte werden an die Raumkarte weitergereicht; Höhen werden als CSS-Variablen, Farben als Raumvariablen, `alarm_color` an Alarm-Karte und Rahmen, `sensor_caps` an allen Sensor-Karten, `grid_caps` als Grid-Override, `all_grid_as_sensor` als separater All-Grid-Overwrite und `use_plotly_card` an der Statistik-Ansicht verwendet.

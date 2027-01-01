@@ -35,6 +35,7 @@ function amConfigContentHtml() {
 
 function amConfigStyles() {
   return `
+    .content{gap:4px;}
     .content>.everyroomconfig,.content>.config,.content>.scenes,.content>.scripts,
     .content>.automations,.content>.hiddenbtn,.content>.color{display:flex;flex-wrap:wrap;gap:6px;}
     .content>.everyroomconfig>*,.content>.config>*,.content>.scenes>*,.content>.scripts>*,

@@ -44,7 +44,8 @@ function amRoomStyles(c, absoluteFullscreen = true, layout = {}) {
         "rooms rooms . . . . corner corner corner corner"
         "rooms rooms . buttons buttons . corner corner corner corner";
     }
-    .rooms{grid-area:rooms;background-color:var(--am-room-color-3,${c.color3});overflow:hidden}
+    .rooms{grid-area:rooms;background-color:var(--am-room-color-3,${c.color3});overflow:hidden;display:flex;flex-direction:column}
+    .rooms>.am-nav{flex:1 1 0;height:auto;min-height:0;}
     .side{grid-area:side;background-color:var(--am-alert-frame-color,${amAlarmRoomColor})}
     .corner{grid-area:corner;z-index:1;position:relative;overflow:hidden;background-color:var(--am-alert-frame-color,${amAlarmRoomColor});border-bottom-right-radius:50px}
     .corner:after{content:"";position:absolute;top:0;left:0;width:calc(100% - 10px);height:calc(100% - 30px);background:black;border-bottom-right-radius:30px}
@@ -77,7 +78,7 @@ function amRoomStyles(c, absoluteFullscreen = true, layout = {}) {
     .am-nav{width:100%;height:45px;border:0;border-radius:22.5px;background:var(--am-room-color-3,${c.color3});color:#000;font-family:'Antonio',monospace,Arial,sans-serif;font-weight:700;letter-spacing:1px;cursor:pointer;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 8px 6px;font-size:16px;line-height:1;text-transform:uppercase;text-align:right}
     .actionborder>.am-nav{flex:1 1 0;height:auto;min-height:0;border-radius:0;}
     .actionborder>.am-nav.active{background:var(--am-room-color-1,${c.color1});color:#000;}
-    .am-section-header{display:flex;align-items:center;min-height:25px;padding:0 8px;background:#000;color:var(--am-room-color-2,${c.color2});border-left:15px solid var(--am-room-color-2,${c.color2});border-right:15px solid var(--am-room-color-2,${c.color2});font-family:'Antonio',monospace,Arial,sans-serif;font-size:25px;line-height:25px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:12.5px;}
+    .am-section-header{display:flex;align-items:center;height:20px;min-height:20px;padding:0 8px;background:#000;color:var(--am-room-color-2,${c.color2});border-left:15px solid var(--am-room-color-2,${c.color2});border-right:15px solid var(--am-room-color-2,${c.color2});font-family:'Antonio',monospace,Arial,sans-serif;font-size:20px;line-height:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:10px;}
 
     @media (width > 450px){
       .room{

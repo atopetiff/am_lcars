@@ -2,11 +2,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LCARS — Etagen-Design-Entwürfe</title>
+<title>LCARS — Etagenübersicht</title>
 <link rel="stylesheet" href="dashboard.css">
 <style>
   @font-face{font-family:Antonio;src:url('../dist/Antonio.woff2') format('woff2');font-display:swap;}
-  :root{--orange:#ff9c00;--peach:#ffcc99;--purple:#cc99cc;--lavender:#b68bc7;--tan:#ccaa99;--blue:#99ccff;--c1:#cc6699;--c2:#cc99cc;--c3:#9999ff;--c4:#9999cc;--alarm:#cc0000;--yellow:#d2bf50;--room:#cc99cc;}
+  :root{--orange:#ff9c00;--peach:#ffcc99;--purple:#cc99cc;--tan:#ccaa99;--blue:#99ccff;--c1:#cc6699;--c2:#cc99cc;--c3:#9999ff;--c4:#9999cc;--alarm:#cc0000;--yellow:#d2bf50;--room:#cc99cc;}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:#000;color:var(--peach);font-family:Antonio,'Arial Narrow',Arial,sans-serif;}
   button,input{font:inherit}
@@ -20,68 +20,45 @@
   #preview[data-viewport=phone]{width:390px;max-width:100%;}
   #preview[data-viewport=tablet]{width:800px;max-width:100%;}
   #preview[data-viewport=desktop]{width:1024px;max-width:100%;}
-  .design{min-width:0;}
-  #app{display:grid;grid-template-columns:190px minmax(0,1fr);grid-template-rows:190px minmax(0,1fr);gap:10px;padding:10px;min-height:600px;}
-  .elbow{width:190px;height:190px;border-radius:190px 0 0 0;position:relative;background:var(--orange);}
-  .elbow::after{content:'';position:absolute;width:145px;height:145px;background:#000;border-radius:145px 0 0 0;right:0;bottom:0;}
-  .header{display:flex;flex-direction:column;gap:10px;min-width:0;}
-  .hbar{display:flex;justify-content:space-between;align-items:center;color:#000;min-width:0;}
-  .hbar.small{background:var(--orange);height:45px;padding:0 20px;font-size:14px;font-weight:700;letter-spacing:2px;border-radius:0 22px 22px 0;text-transform:uppercase;}
-  .hbar.big{background:var(--peach);height:64px;padding:0 26px;border-radius:32px;}
-  .hbar.big .title{font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;}
-  .hbar.big .clock{font-size:28px;font-weight:700;letter-spacing:2px;white-space:nowrap;}
-  .hbar.thin{background:var(--purple);height:18px;border-radius:9px;}
-  .sidecol{display:flex;gap:10px;min-height:0;min-width:0;}
-  .conduit{width:45px;background:var(--orange);border-radius:0 0 0 22px;flex-shrink:0;}
-  .sideblocks{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;}
-  .side-block{border:0;border-radius:17px 0 0 17px;min-height:42px;height:auto;display:flex;align-items:center;padding:6px 14px;color:#000;font:700 14px Antonio,'Arial Narrow',Arial,sans-serif;letter-spacing:1px;text-align:left;text-transform:uppercase;width:100%;}
-  .side-block.active{background:var(--c1)!important;}
-  main{display:flex;flex-direction:column;gap:10px;min-width:0;}
-  .floor-workspace{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px;align-items:start;min-width:0;}
+  .floor-shell{position:relative;display:grid;grid-template-columns:20px 180px minmax(0,1fr) 36px;grid-template-rows:20px minmax(0,1fr) 44px minmax(160px,auto) 24px;gap:6px;min-height:680px;padding:0;background:#000;}
+  .top-frame{grid-column:1/5;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;height:20px;padding:0 10px 0 90px;background:var(--c2);color:#000;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+  .left-rail{grid-column:1;grid-row:1/6;background:var(--c3);}
+  .right-rail{grid-column:4;grid-row:1/6;background:var(--c2);border-left:4px solid var(--c1);}
+  .left-status{grid-column:2;grid-row:2;margin:0;}
+  .room-grid-wrap{grid-column:3;grid-row:2;min-width:0;}
+  .middle-bar{grid-column:1/5;grid-row:3;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-width:0;height:44px;padding:4px 8px;background:var(--c4);color:#000;border-radius:20px 0 0 20px;}
+  .middle-label{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+  .outside-group{grid-column:2;grid-row:4;margin:0;min-width:0;}
+  .bottom-frame{grid-column:3/5;grid-row:4;min-width:0;}
+  .bottom-frame .frame-inner{display:flex;flex-direction:column;gap:8px;}
+  .footer{grid-column:1/5;grid-row:5;}
+  .floor-elbow{position:absolute;top:0;left:0;z-index:4;width:80px;height:80px;border-radius:40px 0 0 0;pointer-events:none;}
+  .floor-elbow::after{content:'';position:absolute;right:0;bottom:0;width:60px;height:60px;background:#000;border-radius:30px 0 0 0;}
   .frame{background:var(--frame,var(--orange));padding:14px;border-radius:0 60px 0 0;min-width:0;}
   .frame-inner{background:#000;border-radius:0 48px 0 0;padding:16px;min-width:0;}
   h2.section{color:var(--orange);font-size:20px;letter-spacing:3px;margin:0 0 14px;text-transform:uppercase;font-weight:700;}
   .muted{color:var(--tan);font-size:14px;letter-spacing:1px;}
+  .panel{border-left:10px solid var(--tan);padding:6px 0 6px 16px;margin-top:12px;min-width:0;}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
   .tab{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:15px;letter-spacing:2px;padding:8px 26px;color:#000;border-radius:20px 0 0 20px;text-transform:uppercase;background:var(--c3);}
   .tab.active{background:var(--c1);box-shadow:inset 0 -7px 0 #000;}
-  .panel{border-left:10px solid var(--tan);padding:6px 0 6px 16px;margin-top:12px;min-width:0;}
   .control-item{margin-bottom:14px;min-width:0;max-width:100%;}
   .entity-id{color:var(--tan);font-size:12px;margin-top:4px;letter-spacing:1px;}
   .statusbar{background:var(--purple);color:#000;border-radius:14px 0 0 14px;padding:4px 16px;font-size:12px;font-weight:700;letter-spacing:1px;display:flex;justify-content:space-between;gap:8px;margin-top:auto;text-transform:uppercase;}
-  .actionborder{border-left:8px solid var(--c2);padding:8px 0;display:flex;flex-direction:column;gap:8px;min-width:0;}
-  .actionborder>button{flex:0 0 auto;min-height:36px;height:auto;border:0;border-radius:0;background:var(--c3);color:#000;font:700 14px Antonio,'Arial Narrow',Arial,sans-serif;cursor:pointer;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 8px 6px;line-height:1;text-transform:uppercase;text-align:right;}
-  .actionborder>button.active{background:var(--c1);}
-  .outside-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px;}
-  .outside-item{margin-top:0;}
-  .room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
-  .room-card.panel,.room-detail.panel,.console-detail.panel{margin-top:0;}
+  .room-selector{margin:0 0 10px;}
+  .room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;align-items:start;}
+  .room-card.panel{margin:0;}
   .room-card.selected{border-left-color:var(--c1);}
   .room-title{display:flex;justify-content:space-between;gap:6px;align-items:center;margin:0 0 8px;}
   .room-title small{color:var(--tan);font-size:11px;white-space:nowrap;}
-  .room-sensors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0;max-width:100%;}
+  .room-sensors{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%;}
   .room-sensors .control-item{margin-bottom:0;}
-  .room-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;}
-  .control-group{min-width:0;}
-  .control-group.climate,.control-group.cover,.control-group.binary{grid-column:1/-1;}
-  .control-item .sw,.control-item .climate,.control-item .cover,.control-item .binary-sensor,.control-item .temp-sensor,.control-item .humidity-sensor{width:100%;max-width:100%;}
-  .binary-sensor{--active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);}
-  .floor-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:10px;align-items:start;}
-  .floor-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;}
-  .deck{border-left:10px solid var(--dc,var(--orange));padding:4px 0 4px 14px;cursor:pointer;min-width:0;}
-  .deck-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
-  .deck-head{display:inline-block;background:var(--dc,var(--orange));color:#000;font-weight:700;letter-spacing:2px;font-size:17px;padding:5px 20px;border-radius:18px 0 0 18px;text-transform:uppercase;}
-  .deck-code{color:var(--tan);font-size:13px;letter-spacing:2px;}
-  .plan-room{background:#000;color:inherit;text-align:left;}
-  .plan-room.selected{border-left-color:var(--c1);}
-  .plan-room .room-sensors{grid-template-columns:1fr;margin-top:8px;}
-  .console-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:10px;align-items:start;}
-  .room-nav{display:flex;flex-direction:column;gap:8px;min-width:0;}
-  .room-nav-item{min-width:0;margin-top:0;}
-  .room-nav-item>.tab{width:100%;text-align:left;margin-bottom:6px;}
-  .room-nav-item .room-sensors{grid-template-columns:1fr;}
-  .mode-switch{margin:0 0 10px;}
-  .room-selector{margin:0 0 10px;}
+  .room-controls{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px;}
+  .room-controls.light{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .control-item .sw,.control-item .climate,.control-item .cover,.control-item .media,.control-item .temp-sensor,.control-item .humidity-sensor{width:100%;max-width:100%;}
+  .outside-group .room-sensors{display:grid;grid-template-columns:1fr;}
+  .middle-bar .alarm-button{width:240px;flex:0 0 240px;}
+  .bottom-frame .alarm-demo{margin-top:4px;}
   .alarm-demo{position:relative;width:434px;max-width:100%;height:120px;background:#000;overflow:hidden;--button-color:var(--room);--frame-color:var(--room);}
   .buttons{position:absolute;left:4px;right:58px;bottom:0;height:30px;display:flex;gap:6px;}
   .alarm-button{flex:1;min-width:0;display:flex;height:30px;background:var(--button-color);color:#000;cursor:pointer;}
@@ -92,10 +69,8 @@
   .corner{position:absolute;right:0;bottom:0;width:58px;height:60px;background:var(--frame-color);border-bottom-right-radius:50px;overflow:hidden;}
   .corner:after{content:"";position:absolute;top:0;left:0;width:calc(100% - 10px);height:calc(100% - 30px);background:#000;border-bottom-right-radius:30px;}
   .side{position:absolute;right:0;top:0;bottom:0;width:10px;background:var(--frame-color);}
-  .alarm-button.yellow{--button-color:var(--yellow);}
   .red .alarm-button:last-child{--button-color:var(--alarm);}
   .red .corner,.red .side{--frame-color:var(--alarm);}
-  .actionborder .alarm-demo{margin-top:8px;}
   .sw{position:relative;display:flex;align-items:stretch;width:300px;height:45px;border:none;cursor:default;font-family:inherit;padding:0;overflow:hidden;border-radius:22.5px;background:#000;color:#000;--active:var(--am-room-color-1,#cc6699);--inactive:var(--am-room-color-3,#9999ff);}
   .sw .sw-icon{width:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;font-family:inherit;cursor:pointer;background:var(--active);color:#000;}
   .sw .sw-icon svg{width:24px;height:24px;color:#000;}
@@ -108,57 +83,40 @@
   .sw.unavailable .sw-text{cursor:default;}
   .sw,.sw *{color:#000;}
   @container (max-width: 900px){
-    #app{grid-template-columns:140px minmax(0,1fr);grid-template-rows:140px minmax(0,1fr);}
-    .elbow{width:140px;height:140px;}
-    .elbow::after{width:105px;height:105px;}
-    .header{gap:6px;}
-    .hbar.big{height:54px;padding:0 18px;}
-    .hbar.big .title{font-size:20px;}
-    .hbar.big .clock{font-size:22px;}
-    .side-block{min-height:36px;font-size:12px;}
-    .floor-workspace{grid-template-columns:minmax(0,1fr) 130px;}
-    .room-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-    .room-sensors{grid-template-columns:1fr;}
-    .floor-layout{grid-template-columns:1fr;}
-    .console-layout{grid-template-columns:140px minmax(0,1fr);}
+    .floor-shell{grid-template-columns:16px 140px minmax(0,1fr) 28px;grid-template-rows:20px minmax(0,1fr) 40px minmax(160px,auto) 24px;}
+    .top-frame{padding-left:70px;font-size:11px;}
+    .floor-elbow{width:60px;height:60px;}
+    .floor-elbow::after{width:44px;height:44px;}
+    h2.section{font-size:17px;letter-spacing:2px;}
+    .frame{padding:10px;}
+    .frame-inner{padding:10px;}
+    .room-grid{grid-template-columns:1fr;}
+    .middle-bar .alarm-button{width:200px;flex-basis:200px;}
+    .tab{font-size:13px;padding:7px 16px;}
   }
   @container (max-width: 550px){
-    #app{display:flex;flex-direction:column;min-height:0;padding:6px;gap:6px;}
-    .elbow{display:none;}
-    .header{order:1;}
-    .hbar.small{height:34px;padding:0 10px;font-size:11px;}
-    .hbar.big{height:48px;padding:0 12px;border-radius:24px;}
-    .hbar.big .title{font-size:16px;letter-spacing:1px;}
-    .hbar.big .clock{font-size:16px;}
-    .hbar.thin{height:12px;}
-    .sidecol{order:2;display:block;}
-    .conduit{display:none;}
-    .sideblocks{flex-direction:row;overflow-x:auto;}
-    .side-block{flex:0 0 130px;min-height:34px;font-size:11px;}
-    main{order:3;}
-    .floor-workspace{grid-template-columns:1fr;}
+    .floor-shell{display:flex;flex-direction:column;min-height:0;padding:6px;gap:6px;}
+    .top-frame{order:1;height:20px;padding:0 8px;font-size:10px;}
+    .left-rail,.right-rail,.floor-elbow{display:none;}
+    .left-status{order:2;}
+    .room-grid-wrap{order:3;}
+    .middle-bar{order:4;height:44px;border-radius:14px 0 0 14px;}
+    .outside-group{order:5;}
+    .bottom-frame{order:6;}
+    .footer{order:7;}
     .frame{padding:8px;border-radius:0 30px 0 0;}
     .frame-inner{padding:8px;border-radius:0 24px 0 0;}
     h2.section{font-size:16px;letter-spacing:2px;}
     .tab{font-size:12px;padding:7px 12px;letter-spacing:1px;}
-    .actionborder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:0;border-top:6px solid var(--c2);padding:6px 0 0;}
-    .actionborder>button{min-height:34px;font-size:11px;}
-    .actionborder .alarm-demo{grid-column:1/-1;width:100%;}
-    .outside-strip{grid-template-columns:1fr;}
-    .room-grid,.floor-plan,.console-layout{grid-template-columns:1fr;}
-    .room-controls{grid-template-columns:1fr;}
-    .control-group.climate,.control-group.cover,.control-group.binary{grid-column:1;}
-    .room-nav{flex-direction:row;overflow-x:auto;}
-    .room-nav-item{min-width:230px;}
-    .design-a .room-card:not(.selected){display:none;}
-    .design-a .room-controls{display:none;}
-    .design-a[data-mode=technology] .room-controls{display:grid;}
-    .design-b[data-mode=plan] .room-detail{display:none;}
-    .design-b[data-mode=detail] .floor-plan{display:none;}
-    .design-c[data-mode=sensors] .room-controls{display:none;}
-    .design-c[data-mode=lights] .control-group:not(.lights){display:none;}
-    .design-c[data-mode=climate] .control-group:not(.climate):not(.cover){display:none;}
-    .control-item .cover-actions{width:100px;}
+    .room-selector{flex-wrap:nowrap;overflow-x:auto;}
+    .room-selector .tab{flex:0 0 auto;}
+    .room-grid{grid-template-columns:1fr;}
+    .room-card:not(.selected){display:none;}
+    .room-controls.light{grid-template-columns:1fr;}
+    .middle-label{font-size:11px;}
+    .middle-bar .alarm-button{width:190px;flex-basis:190px;}
+    .middle-bar .alarm-button .label{font-size:10px;}
+    .bottom-frame .alarm-demo{width:100%;}
     .statusbar{font-size:10px;padding:4px 8px;}
   }
 </style>
@@ -166,19 +124,14 @@
 <body>
 <div id="page">
   <div class="toolbar">
-    <h1>Etagen // Design-Entwürfe</h1>
-    <div class="toolbar-group tabs" aria-label="Design auswählen">
-      <button class="tab design-tab active" data-design="A">A · Kacheln</button>
-      <button class="tab design-tab" data-design="B">B · Deckplan</button>
-      <button class="tab design-tab" data-design="C">C · Konsole</button>
-    </div>
+    <h1>Etagen // Übersicht</h1>
     <div class="toolbar-group tabs" aria-label="Viewport simulieren">
       <button class="tab viewport-button" data-viewport="phone">iPhone 12</button>
       <button class="tab viewport-button" data-viewport="tablet">Pi 7&quot;</button>
       <button class="tab viewport-button active" data-viewport="desktop">Desktop</button>
     </div>
   </div>
-  <p class="hint">Statische Klick-Dummies mit Ritos-orientierter Navigation und ausschließlich vorhandenen Dashboard-Komponenten. Exakte Labels sind noch offen.</p>
+  <p class="hint">Neue statische Klick-Vorlage: Raum-Grid statt Schiffsanzeige, Außensensoren separat, Alarmmodus in der Mittelzeile und Ansichts-Umschalter im unteren Rahmen.</p>
   <div id="preview" data-viewport="desktop">
     <div id="design-content"></div>
   </div>
@@ -186,9 +139,9 @@
 <script src="dashboard.js"></script>
 <script>
 const rooms = [
-  {id:'living',name:'Wohnzimmer',deck:'DECK 01',temp:21.5,humidity:45,actual:21,target:22,light:true,switchOn:false,cover:0},
-  {id:'bedroom',name:'Schlafzimmer',deck:'DECK 02',temp:19.8,humidity:55,actual:19,target:20,light:false,switchOn:true,cover:100},
-  {id:'kitchen',name:'Küche',deck:'DECK 03',temp:23.5,humidity:42,actual:23,target:24,light:true,switchOn:true,cover:65}
+  {id:'living',name:'Wohnzimmer',temp:21.5,humidity:45,actual:21,target:22,light:true,switchOn:false,cover:0},
+  {id:'bedroom',name:'Schlafzimmer',temp:19.8,humidity:55,actual:19,target:20,light:false,switchOn:true,cover:100},
+  {id:'kitchen',name:'Küche',temp:23.5,humidity:42,actual:23,target:24,light:true,switchOn:true,cover:65}
 ];
 const outside = [
   {id:'north',name:'Außen Nord',temp:8,humidity:65},
@@ -197,7 +150,7 @@ const outside = [
 const entities = [];
 rooms.forEach(room => {
   room.ids = {
-    light:`light.${room.id}_ceiling`,socket:`switch.${room.id}_socket`,temp:`sensor.${room.id}_temp`,humidity:`sensor.${room.id}_humidity`,climate:`climate.${room.id}`,cover:`cover.${room.id}`,binary:`binary_sensor.${room.id}_window`
+    light:`light.${room.id}_ceiling`,socket:`switch.${room.id}_socket`,temp:`sensor.${room.id}_temp`,humidity:`sensor.${room.id}_humidity`,climate:`climate.${room.id}`,cover:`cover.${room.id}`,media:`media.${room.id}`
   };
   entities.push(
     {id:room.ids.light,name:'Deckenlicht',domain:'light',state:room.light?'on':'off',area:room.id,component:'switch'},
@@ -206,7 +159,7 @@ rooms.forEach(room => {
     {id:room.ids.humidity,name:room.name,domain:'sensor',component:'humidity',value:room.humidity,caps:false,area:room.id},
     {id:room.ids.climate,name:room.name,domain:'climate',component:'climate',actual:room.actual,target:room.target,min:16,max:28,step:0.5,on:true,area:room.id},
     {id:room.ids.cover,name:room.name,domain:'cover',component:'cover',position:room.cover,area:room.id},
-    {id:room.ids.binary,name:'Fenster',domain:'binary_sensor',component:'binary',on:false,area:room.id}
+    {id:room.ids.media,name:'Music',domain:'media_player',component:'media',area:room.id,playing:true,volume:65,trackIndex:0,tracks:[{short:'LCARS',cover:'var(--c3)',title:'Etagen Music',artist:'Demo',album:'Floor'}]}
   );
 });
 outside.forEach(item => {
@@ -216,7 +169,7 @@ outside.forEach(item => {
     {id:item.ids.humidity,name:item.name,domain:'sensor',component:'humidity',value:item.humidity,caps:false,area:'outside',external:true}
   );
 });
-const state = {design:'A',viewport:'desktop',room:'living',alarm:'off',mode:{A:'overview',B:'plan',C:'sensors'}};
+const state = {viewport:'desktop',room:'living',alarm:'off',mode:'light'};
 const $ = selector => document.querySelector(selector);
 const roomById = id => rooms.find(room => room.id === id);
 const icons = {light:dashIcons.light,power:dashIcons.power,heat:dashIcons.heat,fan:dashIcons.fan,tv:dashIcons.light,switch:dashIcons.power};
@@ -248,52 +201,36 @@ function sensorPairHtml(room){
   return `${controlItemHtml(dashEntity(room.ids.temp))}${controlItemHtml(dashEntity(room.ids.humidity))}`;
 }
 function outsideHtml(){
-  return `<div class="outside-strip">${outside.map(item => `<section class="panel outside-item"><h2 class="section">${item.name} // EXTERN</h2><div class="room-sensors">${controlItemHtml(dashEntity(item.ids.temp))}${controlItemHtml(dashEntity(item.ids.humidity))}</div></section>`).join('')}</div>`;
+  return `<aside class="outside-group panel"><h2 class="section">Außen // Extern</h2><div class="room-sensors">${outside.map(item => `<div class="outside-sensor">${controlItemHtml(dashEntity(item.ids.temp))}${controlItemHtml(dashEntity(item.ids.humidity))}</div>`).join('')}</div></aside>`;
+}
+function controlsHtml(room){
+  if(state.mode === 'climate') return controlItemHtml(dashEntity(room.ids.climate));
+  if(state.mode === 'cover') return controlItemHtml(dashEntity(room.ids.cover));
+  if(state.mode === 'music') return controlItemHtml(dashEntity(room.ids.media));
+  return `${controlItemHtml(dashEntity(room.ids.light))}${controlItemHtml(dashEntity(room.ids.socket))}`;
 }
 function roomContentHtml(room){
-  return `<h2 class="section room-title"><span>${room.name}</span><small>INTERN</small></h2><div class="room-sensors">${sensorPairHtml(room)}</div><div class="room-controls"><div class="control-group lights">${controlItemHtml(dashEntity(room.ids.light))}${controlItemHtml(dashEntity(room.ids.socket))}</div><div class="control-group climate">${controlItemHtml(dashEntity(room.ids.climate))}</div><div class="control-group cover">${controlItemHtml(dashEntity(room.ids.cover))}</div><div class="control-group binary">${controlItemHtml(dashEntity(room.ids.binary))}</div></div>`;
+  return `<h2 class="section room-title"><span>${room.name}</span><small>INTERN</small></h2><div class="room-sensors">${sensorPairHtml(room)}</div><div class="room-controls ${state.mode}">${controlsHtml(room)}</div>`;
 }
 function roomCardHtml(room){
-  return `<article class="room-card panel ${state.room === room.id ? 'selected' : ''}">${roomContentHtml(room)}</article>`;
-}
-function planRoomHtml(room){
-  return `<div class="deck plan-room ${state.room === room.id ? 'selected' : ''}" data-room="${room.id}" role="button" tabindex="0" style="--dc:var(--c3)"><div class="deck-top"><span class="deck-head">${room.name}</span><span class="deck-code">${room.deck}</span></div><div class="room-sensors">${sensorPairHtml(room)}</div></div>`;
-}
-function navRoomHtml(room){
-  const selected = state.room === room.id;
-  return `<div class="room-nav-item panel ${selected?'selected':''}" data-room="${room.id}"><button class="tab ${selected?'active':''}" data-room="${room.id}">${room.name}</button><div class="room-sensors">${sensorPairHtml(room)}</div></div>`;
-}
-function modeButtons(design){
-  const modes = design === 'A' ? [['overview','Übersicht'],['technology','Technik']] : design === 'B' ? [['plan','Plan'],['detail','Details']] : [['sensors','Sensoren'],['lights','Licht'],['climate','Climate/Cover']];
-  return `<div class="tabs mode-switch">${modes.map(([value,label]) => `<button class="tab ${state.mode[design] === value ? 'active' : ''}" data-mode="${value}">${label}</button>`).join('')}</div>`;
+  return `<article class="room-card panel ${state.room === room.id ? 'selected' : ''}" data-room="${room.id}">${roomContentHtml(room)}</article>`;
 }
 function alarmHtml(){
   const red = state.alarm === 'red';
-  const yellow = state.alarm === 'yellow';
-  const color = red ? 'var(--alarm)' : yellow ? 'var(--yellow)' : 'var(--room)';
-  return `<div class="alarm-demo ${red?'red':''}" style="--frame-color:${color};--button-color:${color}"><div class="buttons"><div class="alarm-button ${yellow?'yellow':''}" data-action="alarm"><button class="icon" aria-label="Yellow Alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17v1"/></svg></button><span class="separator"></span><div class="label">Yellow Alert</div></div><div class="alarm-button" data-action="alarm"><button class="icon" aria-label="Red Alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4l2-3Z"/><path d="M10 21h4"/></svg></button><span class="separator"></span><div class="label">Red Alert</div></div></div><div class="corner"></div><div class="side"></div></div>`;
+  const color = red ? 'var(--alarm)' : state.alarm === 'yellow' ? 'var(--yellow)' : 'var(--room)';
+  return `<div class="alarm-demo ${red?'red':''}" style="--frame-color:${color};--button-color:${color}"><div class="buttons"><div class="alarm-button" data-action="alarm"><button class="icon" aria-label="Yellow Alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17v1"/></svg></button><span class="separator"></span><div class="label">Yellow Alert</div></div><div class="alarm-button" data-action="alarm"><button class="icon" aria-label="Red Alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4l2-3Z"/><path d="M10 21h4"/></svg></button><span class="separator"></span><div class="label">Red Alert</div></div></div><div class="corner"></div><div class="side"></div></div>`;
 }
-function designShell(design,title,body){
+function middleAlarmHtml(){
+  const color = state.alarm === 'red' ? 'var(--alarm)' : state.alarm === 'yellow' ? 'var(--yellow)' : 'var(--room)';
+  return `<div class="alarm-button" data-action="alarm" style="--button-color:${color}"><button class="icon" aria-label="Alarmmodus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4l2-3Z"/><path d="M10 21h4"/></svg></button><span class="separator"></span><div class="label">Alarmmodus // ${state.alarm === 'off' ? 'Normal' : state.alarm}</div></div>`;
+}
+function floorShell(){
   const color = state.alarm === 'red' ? 'var(--alarm)' : state.alarm === 'yellow' ? 'var(--yellow)' : 'var(--c2)';
-  const sideButtons = rooms.map(room => `<button class="side-block ${state.room === room.id?'active':''}" data-room="${room.id}" style="background:var(--c3)">${room.name}</button>`).join('');
-  const designButtons = [['A','Kacheln'],['B','Deckplan'],['C','Konsole']].map(([value,label]) => `<button class="${state.design === value?'active':''}" data-design="${value}">${value} // ${label}</button>`).join('');
-  return `<section class="design design-${design.toLowerCase()}" data-alarm="${state.alarm}" data-mode="${state.mode[design]}"><div id="app"><div class="elbow" style="background:${color}"></div><div class="header"><div class="hbar small"><span>RITOS REFERENCE // BESTANDTEILE</span><span>DEMO</span></div><div class="hbar big"><span class="title">ETAGE ${design} // ${title}</span><span class="clock">${state.alarm === 'off' ? 'NORMAL' : state.alarm.toUpperCase()}</span></div><div class="hbar thin"></div></div><div class="sidecol"><div class="conduit"></div><div class="sideblocks">${sideButtons}<button class="side-block" data-action="alarm" style="background:${color}">Alarm // ${state.alarm === 'off' ? 'NORMAL' : state.alarm.toUpperCase()}</button></div></div><main><div class="floor-workspace"><div class="frame" style="--frame:var(--c2)"><div class="frame-inner">${outsideHtml()}<div class="entity-id">INTERN = RAUM-SENSOREN // EXTERN = AUSSEN-SENSOREN</div>${body}</div></div><aside class="actionborder">${designButtons}${alarmHtml()}</aside></div><footer class="statusbar"><span>LCARS // ETAGE ${design}</span><span>${state.alarm === 'off' ? 'NORMAL' : 'ALARM ' + state.alarm.toUpperCase()}</span></footer></main></div></section>`;
+  const modes = [['light','Licht'],['climate','Climate'],['cover','Cover'],['music','Music']];
+  return `<section class="floor-shell" data-alarm="${state.alarm}" data-mode="${state.mode}" style="--button-color:${color};--frame-color:${color}"><div class="top-frame"><span>Etage // Map</span><span>${state.alarm === 'off' ? 'Normal' : 'Alarm ' + state.alarm}</span></div><div class="left-rail"></div><div class="right-rail"></div><div class="elbow floor-elbow" style="background:${color}"></div><aside class="left-status panel"><h2 class="section">Status // Log</h2><div class="entity-id">TASK // RAUM-ÜBERSICHT</div><div class="entity-id">MODUS // ${state.mode.toUpperCase()}</div><div class="entity-id">ALARM // ${state.alarm.toUpperCase()}</div><div class="muted">Links oben: Status und Log<br>Links unten: abgesetzte Außensensoren</div></aside><section class="room-grid-wrap frame" style="--frame:var(--c2)"><div class="frame-inner"><h2 class="section">Räume // Intern</h2><div class="tabs room-selector">${rooms.map(room => `<button class="tab ${state.room === room.id?'active':''}" data-room="${room.id}">${room.name}</button>`).join('')}</div><div class="room-grid">${rooms.map(roomCardHtml).join('')}</div></div></section><div class="middle-bar"><span class="middle-label">Etage // ${state.mode}</span>${middleAlarmHtml()}</div>${outsideHtml()}<section class="bottom-frame frame" style="--frame:var(--c2)"><div class="frame-inner"><div class="tabs bottom-tabs">${modes.map(([value,label]) => `<button class="tab ${state.mode === value?'active':''}" data-mode="${value}">${label}</button>`).join('')}</div>${alarmHtml()}</div></section><footer class="statusbar footer"><span>LCARS // Etagenübersicht</span><span>${state.alarm === 'off' ? 'Normal' : 'Alarm ' + state.alarm}</span></footer></section>`;
 }
 function render(){
-  let body = '';
-  let title = '';
-  if(state.design === 'A'){
-    title = 'Raum-Kacheln';
-    body = `${modeButtons('A')}<div class="tabs room-selector">${rooms.map(room => `<button class="tab ${state.room === room.id?'active':''}" data-room="${room.id}">${room.name}</button>`).join('')}</div><div class="room-grid">${rooms.map(roomCardHtml).join('')}</div>`;
-  }else if(state.design === 'B'){
-    title = 'Deckplan';
-    body = `${modeButtons('B')}<div class="floor-layout"><div class="floor-plan deck-grid">${rooms.map(planRoomHtml).join('')}</div><aside class="room-detail panel">${roomContentHtml(roomById(state.room))}</aside></div>`;
-  }else{
-    title = 'Konsolenliste';
-    body = `${modeButtons('C')}<div class="console-layout"><nav class="room-nav">${rooms.map(navRoomHtml).join('')}</nav><section class="console-detail panel">${roomContentHtml(roomById(state.room))}</section></div>`;
-  }
-  $('#design-content').innerHTML = designShell(state.design,title,body);
-  document.querySelectorAll('[data-design]').forEach(button => button.classList.toggle('active',button.dataset.design === state.design));
+  $('#design-content').innerHTML = floorShell();
 }
 function setViewport(viewport){
   state.viewport = viewport;
@@ -303,12 +240,10 @@ function setViewport(viewport){
   document.querySelectorAll('[data-viewport]').forEach(button => button.classList.toggle('active',button.dataset.viewport === viewport));
 }
 document.addEventListener('click',event => {
-  const designButton = event.target.closest('button[data-design]');
-  if(designButton){ state.design = designButton.dataset.design; render(); return; }
   const viewportButton = event.target.closest('button[data-viewport]');
   if(viewportButton){ setViewport(viewportButton.dataset.viewport); return; }
   const modeButton = event.target.closest('button[data-mode]');
-  if(modeButton){ state.mode[state.design] = modeButton.dataset.mode; render(); return; }
+  if(modeButton){ state.mode = modeButton.dataset.mode; render(); return; }
   const actionButton = event.target.closest('[data-action]');
   if(actionButton){
     if(actionButton.dataset.action === 'alarm') state.alarm = state.alarm === 'off' ? 'yellow' : state.alarm === 'yellow' ? 'red' : 'off';
@@ -316,7 +251,7 @@ document.addEventListener('click',event => {
     return;
   }
   const roomButton = event.target.closest('[data-room]');
-  if(roomButton){ state.room = roomButton.dataset.room; if(state.design === 'B') state.mode.B = 'detail'; render(); }
+  if(roomButton){ state.room = roomButton.dataset.room; render(); }
 });
 setViewport('desktop');
 render();

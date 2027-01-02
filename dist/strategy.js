@@ -1,8 +1,6 @@
 import { amDefaultBaseHeightInput, amDefaultBaseHeightSensor } from './core.js';
 
 class AmLcarsDashboardStrategy extends HTMLElement {
-  static registryDependencies = ['areas', 'floors'];
-
   static async generate(config = {}, hass = {}) {
     const settings = { ...(config.options || {}), ...config };
     delete settings.options;

@@ -44,9 +44,10 @@ strategy:
 
 ## Aktuelle Strategy
 
-- Startseite mit allen Etagen als Shortcut-Kacheln
-- Klick auf eine Etage öffnet die zugehörige Etagenansicht
-- Etagenansicht listet Räume als klickbare Shortcut-Kacheln
+- Startseite mit `group_by_floors`: deaktiviert zeigt die Übersicht alle Räume, aktiviert Etagen als Shortcut-Kacheln mit eigenen Etagenansichten
+- `start_floor` wählt die Etage, die als erste View und damit als Startseite des Dashboards verwendet wird; ohne Auswahl bleibt die Übersicht die Startseite
+- Klick auf eine Etage öffnet die zugehörige Etagenansicht; Etagenansicht listet Räume als klickbare Shortcut-Kacheln
+- Räume ohne zugeordnete oder existierende Etage werden unter `Ohne Etage` geführt
 - Jeder Raum öffnet eine eigene Raumseite
 - Raum-Control-View mit wiederverwendbaren Entity-Karten
 - Raum-Config-View mit denselben Karten, Config-Gruppen und optionaler Scheduler Card (nur bei installierter `scheduler-card` aktivierbar)
@@ -54,7 +55,7 @@ strategy:
 - Statistik-View mit History-/Logbook-Sprüngen und optionaler Plotly-Darstellung (`use_plotly_card`, nur bei installierter `plotly-graph`); Diagramme für Climate, Batteries, Luftqualität, VOC und CO2
 - Direkte Navigation zwischen Control, Config, Statistik und All sowie der Räume-Button mit `16px`-Uppercase-Beschriftungen rechts unten; der Räume-Button füllt seinen Bereich und die Ansichten nutzen Raumfarben für aktive und inaktive Zustände
 - Feingranulare Updates: nur geänderte Entity-Karten und deren geänderte DOM-Werte
-- Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`), `base_height_sensor` (Standard `30px`), `alarm_color` (Standard `#cc0000`) sowie den globalen Raumfarben `color1`–`color4` und `color_overwrite`
+- Konfigurationsdialog über Dashboard-Bearbeiten mit `base_height_input` (Standard `45px`), `base_height_sensor` (Standard `30px`), `alarm_color` (Standard `#cc0000`), `group_by_floors` (Standard `false`), `start_floor` sowie den globalen Raumfarben `color1`–`color4` und `color_overwrite`
 - Globaler `sensor_caps`-Schalter für Capped/Non-Capped-Sensoren in Control, Config und All; `grid_caps` bleibt optionaler Grid-Override. `number`, `input_number` und Slider-Labels verwenden die LCARS-Slider-Komponente mit Min, Max und Step aus der HA-Entity
 - Separater All-Grid-Overwrite `all_grid_as_sensor` (Standard `false`): Nicht-Sensoren werden im All-Grid nur bei aktiviertem Schalter als Sensor dargestellt, unabhängig von `grid_as_sensor`
 - Kiosk Mode über `input_boolean.lcars_kiosk` für `hide_header` (Fallback `false`)

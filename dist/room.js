@@ -284,7 +284,7 @@ class AmLcarsRoom extends HTMLElement {
     this.innerHTML = `<style>${amRoomStyles(this.colors, this._dc.absolute_fullscreen, this._layout())}${this._additionalStyles()}\n${amComponentStyles()}</style>${this._roomHtml()}`;
     this._cards = new Map();
     this._fillSegments();
-    this._addNav('.rooms', 'Räume', `${this._config.basepath}/floor-${this._config.floor_id}`);
+    this._addNav('.rooms', 'Räume', `${this._config.basepath}/floor-${this._config.floor_id || 'none'}`);
     this._addViewNavigation();
     this._updateAlarmFrame();
     this._lastStates = {};

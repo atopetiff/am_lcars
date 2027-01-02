@@ -1,13 +1,33 @@
 import { amDefaultBaseHeightInput, amDefaultBaseHeightSensor } from './core.js';
 
 class AmLcarsDashboardStrategy extends HTMLElement {
-  static async generate(config = {}, hass) {
-    const floors = Object.values(hass.floors || {}).sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
+  static registryDependencies = ['areas', 'floors'];
+
+  static async generate(config = {}, hass = {}) {
+    const floors = Object.values(hass.floors || {}).sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || a.name.localeCompare(b.name, 'de'));
     const areas = Object.values(hass.areas || {});
     const segment = document.location.pathname.split('/').filter(Boolean)[0];
     const base = segment ? `/${segment}` : '/lovelace';
+    const groupByFloors = config.group_by_floors === true;
+    const requestedStartFloor = config.start_floor ?? config.start_floor_id ?? '';
     const floorPath = floor => `floor-${floor.floor_id}`;
     const roomPath = area => `room-${area.area_id}`;
+    const floorIds = new Set(floors.map(floor => floor.floor_id));
+    const byName = (a, b) => a.name.localeCompare(b.name, 'de');
+    const floorGroups = floors.map(floor => ({
+      ...floor,
+      rooms: areas.filter(area => area.floor_id === floor.floor_id).sort(byName)
+    }));
+    const unassignedAreas = areas.filter(area => !area.floor_id || !floorIds.has(area.floor_id)).sort(byName);
+    if (unassignedAreas.length) {
+      floorGroups.push({ floor_id: 'none', name: 'Ohne Etage', icon: 'mdi:floor-plan', rooms: unassignedAreas });
+    }
+    const areaFloors = new Map();
+    for (const floor of floorGroups) {
+      for (const room of floor.rooms) areaFloors.set(room.area_id, floor.floor_id);
+    }
+    const startFloor = floorGroups.find(floor => floor.floor_id === requestedStartFloor);
+    const startFloorId = startFloor?.floor_id || '';
     const baseHeightInput = Number(config.base_height_input) || amDefaultBaseHeightInput;
     const baseHeightSensor = Number(config.base_height_sensor) || amDefaultBaseHeightSensor;
     const absoluteFullscreen = config.absolute_fullscreen ?? true;
@@ -19,83 +39,92 @@ class AmLcarsDashboardStrategy extends HTMLElement {
       ...(view !== 'control' ? { view } : {}),
       room: room.name,
       area_id: room.area_id,
-      floor_id: room.floor_id,
+      floor_id: areaFloors.get(room.area_id) || 'none',
       basepath: base,
       base_height_input: baseHeightInput,
       base_height_sensor: baseHeightSensor,
       dashboardConfig: { ...config, absolute_fullscreen: absoluteFullscreen }
     });
-    const views = [
-      {
-        title: 'Etagen',
-        path: 'home',
-        icon: 'mdi:home',
-        cards: floors.length
-          ? floors.map(floor => ({
-              type: 'shortcut',
-              label: floor.name,
-              icon: floor.icon || 'mdi:floor-plan',
-              tap_action: {
-                action: 'navigate',
-                navigation_path: `${base}/${floorPath(floor)}`
-              }
-            }))
-          : [{ type: 'markdown', content: 'Keine Etagen vorhanden.' }]
+    const roomShortcut = room => ({
+      type: 'shortcut',
+      label: room.name,
+      icon: room.icon || 'mdi:door',
+      tap_action: {
+        action: 'navigate',
+        navigation_path: `${base}/${roomPath(room)}`
       }
-    ];
-
-    for (const floor of floors) {
-      const rooms = areas
-        .filter(area => area.floor_id === floor.floor_id)
-        .sort((a, b) => a.name.localeCompare(b.name, 'de'));
-      views.push({
-        title: floor.name,
-        path: floorPath(floor),
-        icon: floor.icon || 'mdi:floor-plan',
-        cards: rooms.length
-          ? rooms.map(room => ({
-              type: 'shortcut',
-              label: room.name,
-              icon: room.icon || 'mdi:door',
-              tap_action: {
-                action: 'navigate',
-                navigation_path: `${base}/${roomPath(room)}`
-              }
-            }))
-          : [{ type: 'markdown', content: 'Keine Räume auf dieser Etage.' }]
-      });
-    }
-
+    });
+    const floorShortcut = floor => ({
+      type: 'shortcut',
+      label: floor.name,
+      icon: floor.icon || 'mdi:floor-plan',
+      tap_action: {
+        action: 'navigate',
+        navigation_path: `${base}/${floorPath(floor)}`
+      }
+    });
+    const sortedAreas = [...areas].sort(byName);
+    const homeCards = groupByFloors
+      ? floorGroups.length
+        ? floorGroups.map(floorShortcut)
+        : [{ type: 'markdown', content: 'Keine Etagen vorhanden.' }]
+      : sortedAreas.length
+        ? sortedAreas.map(roomShortcut)
+        : [{ type: 'markdown', content: 'Keine Räume vorhanden.' }];
+    const homeView = {
+      title: groupByFloors ? 'Etagen' : 'Räume',
+      path: 'home',
+      icon: 'mdi:home',
+      cards: homeCards
+    };
+    const floorViews = floorGroups.map(floor => ({
+      title: floor.name,
+      path: floorPath(floor),
+      icon: floor.icon || 'mdi:floor-plan',
+      ...(!groupByFloors && floor.floor_id !== startFloorId ? { subview: true } : {}),
+      cards: floor.rooms.length
+        ? floor.rooms.map(roomShortcut)
+        : [{ type: 'markdown', content: 'Keine Räume auf dieser Etage.' }]
+    }));
+    const roomViews = [];
     for (const room of areas) {
-      views.push({
-        title: room.name,
-        path: roomPath(room),
-        icon: room.icon || 'mdi:door',
-        type: 'panel',
-        cards: [roomCard(room)]
-      });
-      views.push({
-        title: `${room.name} Config`,
-        path: `${roomPath(room)}-config`,
-        icon: 'mdi:cog',
-        type: 'panel',
-        cards: [roomCard(room, 'config')]
-      });
-      views.push({
-        title: `${room.name} Statistik`,
-        path: `${roomPath(room)}-stats`,
-        icon: 'mdi:chart-timeline',
-        type: 'panel',
-        cards: [roomCard(room, 'stats')]
-      });
-      views.push({
-        title: `${room.name} All`,
-        path: `${roomPath(room)}-all`,
-        icon: 'mdi:format-list-bulleted',
-        type: 'panel',
-        cards: [roomCard(room, 'all')]
-      });
+      roomViews.push(
+        {
+          title: room.name,
+          path: roomPath(room),
+          icon: room.icon || 'mdi:door',
+          type: 'panel',
+          cards: [roomCard(room)]
+        },
+        {
+          title: `${room.name} Config`,
+          path: `${roomPath(room)}-config`,
+          icon: 'mdi:cog',
+          type: 'panel',
+          cards: [roomCard(room, 'config')]
+        },
+        {
+          title: `${room.name} Statistik`,
+          path: `${roomPath(room)}-stats`,
+          icon: 'mdi:chart-timeline',
+          type: 'panel',
+          cards: [roomCard(room, 'stats')]
+        },
+        {
+          title: `${room.name} All`,
+          path: `${roomPath(room)}-all`,
+          icon: 'mdi:format-list-bulleted',
+          type: 'panel',
+          cards: [roomCard(room, 'all')]
+        }
+      );
     }
+    const selectedFloorView = startFloor
+      ? floorViews.find(view => view.path === floorPath(startFloor))
+      : null;
+    const views = selectedFloorView
+      ? [selectedFloorView, homeView, ...floorViews.filter(view => view !== selectedFloorView), ...roomViews]
+      : [homeView, ...floorViews, ...roomViews];
 
     return {
       kiosk_mode: {

@@ -6,6 +6,10 @@
   - `base_height_sensor`: Base Height Sensor, Standardwert `30px`
   - `absolute_fullscreen`: Absoluter Fullscreen, Standardwert `true`
   - `sensor_caps`: Boolean, Standardwert `false`; steuert Capped (`true`) oder Non-Capped (`false`) Sensor-Karten in Control, Config und All
+- Etagen-Gruppe:
+  - `group_by_floors`: Boolean, Standardwert `false`; `false` zeigt alle Räume in der Startübersicht, `true` gruppiert die Übersicht nach Etagen und zeigt Etagen-Views
+  - `start_floor`: Optionale Etagen-ID; wählt die Etagen-View als erste View und damit als Startseite. Der leere Standard wählt die Übersicht. `start_floor_id` wird als Alias akzeptiert
+  - Räume ohne gültige Etagenzuordnung werden unter der synthetischen Etage `none` (`Ohne Etage`) geführt
 - Grid-Gruppe:
   - `grid_caps`: Boolean, optionaler Grid-Override; `true` verwendet die Capped-Variante im Grid, `false` die Non-Capped-Variante. Ohne diesen expliziten Wert gilt `sensor_caps`.
   - `grid_as_sensor`: Boolean, Standardwert `false`; `true` stellt Entitäten anderer Domains im Grid als Sensor dar, ausgenommen `sensor` und `binary_sensor`. Gilt in Control, Config und Statistik.
@@ -25,3 +29,4 @@
 - Die vier Raumfarben werden als Farbfelder angeboten. Das Setzen eines Standardwerts entfernt den Config-Eintrag.
 - Änderungen werden als `config-changed` an Home Assistant gemeldet.
 - Die Werte werden an die Raumkarte weitergereicht; Höhen werden als CSS-Variablen, Farben als Raumvariablen, `alarm_color` an Alarm-Karte und Rahmen, `sensor_caps` an allen Sensor-Karten, `grid_caps` als Grid-Override, `all_grid_as_sensor` als separater All-Grid-Overwrite und `use_plotly_card` an der Statistik-Ansicht verwendet.
+- `group_by_floors` und `start_floor` steuern die von der Strategy erzeugte View-Struktur; bei deaktivierter Gruppierung bleiben Etagen-Views als Subviews und damit über ihre Pfade erreichbar.

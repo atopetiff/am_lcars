@@ -27,6 +27,7 @@
   - `color4`: Standard `#9999cc`
   - `color_overwrite`: Boolean, Standard `false`; bei `true` haben die globalen Farben immer Vorrang vor dem Raum-Helper
 - Die vier Raumfarben werden als Farbfelder angeboten. Das Setzen eines Standardwerts entfernt den Config-Eintrag.
+- strategy-spezifische Optionen werden sowohl direkt als auch im `options`-Block akzeptiert; direkte Werte haben Vorrang
 - Änderungen werden als `config-changed` an Home Assistant gemeldet.
 - Die Werte werden an die Raumkarte weitergereicht; Höhen werden als CSS-Variablen, Farben als Raumvariablen, `alarm_color` an Alarm-Karte und Rahmen, `sensor_caps` an allen Sensor-Karten, `grid_caps` als Grid-Override, `all_grid_as_sensor` als separater All-Grid-Overwrite und `use_plotly_card` an der Statistik-Ansicht verwendet.
 - `group_by_floors` und `start_floor` steuern die von der Strategy erzeugte View-Struktur; bei deaktivierter Gruppierung bleiben Etagen-Views als Subviews und damit über ihre Pfade erreichbar.

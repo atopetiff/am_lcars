@@ -81,7 +81,9 @@ const amEditorOptions = amEditorGroups.flatMap(group => group.options);
 
 class AmLcarsStrategyEditor extends HTMLElement {
   setConfig(config) {
-    this._config = config || {};
+    const source = config || {};
+    this._config = { ...(source.options || {}), ...source };
+    delete this._config.options;
     if (!this._isUpdatingConfig) this._render();
   }
 

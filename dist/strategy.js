@@ -4,12 +4,14 @@ class AmLcarsDashboardStrategy extends HTMLElement {
   static registryDependencies = ['areas', 'floors'];
 
   static async generate(config = {}, hass = {}) {
+    const settings = { ...(config.options || {}), ...config };
+    delete settings.options;
     const floors = Object.values(hass.floors || {}).sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || a.name.localeCompare(b.name, 'de'));
     const areas = Object.values(hass.areas || {});
     const segment = document.location.pathname.split('/').filter(Boolean)[0];
     const base = segment ? `/${segment}` : '/lovelace';
-    const groupByFloors = config.group_by_floors === true;
-    const requestedStartFloor = config.start_floor ?? config.start_floor_id ?? '';
+    const groupByFloors = settings.group_by_floors === true;
+    const requestedStartFloor = settings.start_floor ?? settings.start_floor_id ?? '';
     const floorPath = floor => `floor-${floor.floor_id}`;
     const roomPath = area => `room-${area.area_id}`;
     const floorIds = new Set(floors.map(floor => floor.floor_id));
@@ -28,9 +30,9 @@ class AmLcarsDashboardStrategy extends HTMLElement {
     }
     const startFloor = floorGroups.find(floor => floor.floor_id === requestedStartFloor);
     const startFloorId = startFloor?.floor_id || '';
-    const baseHeightInput = Number(config.base_height_input) || amDefaultBaseHeightInput;
-    const baseHeightSensor = Number(config.base_height_sensor) || amDefaultBaseHeightSensor;
-    const absoluteFullscreen = config.absolute_fullscreen ?? true;
+    const baseHeightInput = Number(settings.base_height_input) || amDefaultBaseHeightInput;
+    const baseHeightSensor = Number(settings.base_height_sensor) || amDefaultBaseHeightSensor;
+    const absoluteFullscreen = settings.absolute_fullscreen ?? true;
     const roomCard = (room, view = 'control') => ({
       type: view === 'config'
         ? 'custom:am-lcars-room-config'
@@ -43,7 +45,7 @@ class AmLcarsDashboardStrategy extends HTMLElement {
       basepath: base,
       base_height_input: baseHeightInput,
       base_height_sensor: baseHeightSensor,
-      dashboardConfig: { ...config, absolute_fullscreen: absoluteFullscreen }
+      dashboardConfig: { ...settings, absolute_fullscreen: absoluteFullscreen }
     });
     const roomShortcut = room => ({
       type: 'shortcut',
@@ -131,7 +133,7 @@ class AmLcarsDashboardStrategy extends HTMLElement {
         hide_header: '{{ states("input_boolean.lcars_kiosk") == "on" }}',
         hide_sidebar: false
       },
-      title: config.title || 'LCARS',
+      title: settings.title || 'LCARS',
       views
     };
   }
